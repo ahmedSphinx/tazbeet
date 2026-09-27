@@ -46,7 +46,15 @@ class TaskListSection extends StatelessWidget {
     }
 
     final l10n = AppLocalizations.of(context)!;
-    final groupOrder = ['Overdue', 'Today', 'Tomorrow', 'This Week', 'Later', 'No Date', 'Completed'];
+    final groupOrder = [
+      'Overdue',
+      'Today',
+      'Tomorrow',
+      'This Week',
+      'Later',
+      'No Date',
+      'Completed',
+    ];
     final groupTitles = {
       'Overdue': l10n.overdueTasks,
       'Today': l10n.todayTasks,
@@ -74,7 +82,9 @@ class TaskListSection extends StatelessWidget {
 
     return Column(
       children: [
-        for (final groupKey in groupOrder.where((k) => groups.containsKey(k) && groups[k]!.isNotEmpty))
+        for (final groupKey in groupOrder.where(
+          (k) => groups.containsKey(k) && groups[k]!.isNotEmpty,
+        ))
           Column(
             key: ValueKey(groupKey),
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -85,14 +95,28 @@ class TaskListSection extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: Theme.of(context).colorScheme.surface,
                   borderRadius: BorderRadius.circular(12),
-                  boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 4, offset: const Offset(0, 2))],
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.1),
+                      blurRadius: 4,
+                      offset: const Offset(0, 2),
+                    ),
+                  ],
                 ),
                 child: Row(
                   children: [
-                    Icon(_getGroupIcon(groupKey), color: _getGroupColor(context, groupKey)),
+                    Icon(
+                      _getGroupIcon(groupKey),
+                      color: _getGroupColor(context, groupKey),
+                    ),
                     const SizedBox(width: 12),
                     Expanded(
-                      child: Text(groupTitles[groupKey] ?? groupKey, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+                      child: Text(
+                        groupTitles[groupKey] ?? groupKey,
+                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -117,7 +141,9 @@ class TaskListSection extends StatelessWidget {
                   }
 
                   if (updatedTasks.isNotEmpty) {
-                    context.read<TaskListBloc>().add(ReorderTasks(updatedTasks));
+                    context.read<TaskListBloc>().add(
+                      ReorderTasks(updatedTasks),
+                    );
                   }
                 },
                 children: [
@@ -141,7 +167,9 @@ class TaskListSection extends StatelessWidget {
   }
 
   Map<String, List<Task>> _applyFilters(List<Task> tasks) {
-    var filteredTasks = selectedCategoryId == null ? tasks : tasks.where((task) => task.categoryId == selectedCategoryId).toList();
+    var filteredTasks = selectedCategoryId == null
+        ? tasks
+        : tasks.where((task) => task.categoryId == selectedCategoryId).toList();
 
     // Apply search filter
     if (searchQuery.isNotEmpty) {
@@ -149,18 +177,23 @@ class TaskListSection extends StatelessWidget {
       filteredTasks = filteredTasks.where((task) {
         final titleLower = task.title.toLowerCase();
         final descLower = task.description?.toLowerCase() ?? '';
-        return titleLower.contains(queryLower) || descLower.contains(queryLower);
+        return titleLower.contains(queryLower) ||
+            descLower.contains(queryLower);
       }).toList();
     }
 
     // Apply priority filter
     if (filterPriority != null) {
-      filteredTasks = filteredTasks.where((task) => task.priority == filterPriority).toList();
+      filteredTasks = filteredTasks
+          .where((task) => task.priority == filterPriority)
+          .toList();
     }
 
     // Apply completion filter
     if (filterCompleted != null) {
-      filteredTasks = filteredTasks.where((task) => task.isCompleted == filterCompleted).toList();
+      filteredTasks = filteredTasks
+          .where((task) => task.isCompleted == filterCompleted)
+          .toList();
     }
 
     // Group tasks by due date categories

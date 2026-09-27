@@ -45,7 +45,8 @@ class HomeTaskListContainer extends StatefulWidget {
   State<HomeTaskListContainer> createState() => _HomeTaskListContainerState();
 }
 
-class _HomeTaskListContainerState extends State<HomeTaskListContainer> with AutomaticKeepAliveClientMixin {
+class _HomeTaskListContainerState extends State<HomeTaskListContainer>
+    with AutomaticKeepAliveClientMixin {
   @override
   bool get wantKeepAlive => true;
 
@@ -103,9 +104,11 @@ class _HomeTaskListContainerState extends State<HomeTaskListContainer> with Auto
         searchQuery: widget.searchQuery,
         filterPriority: widget.filterPriority,
         filterCompleted: widget.filterCompleted,
-        onTaskToggle: (taskId) => context.read<TaskListBloc>().add(ToggleTaskCompletion(taskId)),
+        onTaskToggle: (taskId) =>
+            context.read<TaskListBloc>().add(ToggleTaskCompletion(taskId)),
         onTaskEdit: widget.onTaskEdit ?? (task) {},
-        onTaskDelete: (taskId) => context.read<TaskListBloc>().add(DeleteTask(taskId)),
+        onTaskDelete: (taskId) =>
+            context.read<TaskListBloc>().add(DeleteTask(taskId)),
         batchSelectionMode: widget.batchSelectionMode,
         onTaskSelected: widget.onTaskSelected,
         selectedTaskIds: widget.selectedTaskIds,
@@ -125,7 +128,9 @@ class _HomeTaskListContainerState extends State<HomeTaskListContainer> with Auto
 
     // Apply category filter
     if (selectedCategoryId != null) {
-      filtered = filtered.where((t) => t.categoryId == selectedCategoryId).toList();
+      filtered = filtered
+          .where((t) => t.categoryId == selectedCategoryId)
+          .toList();
     }
 
     // Apply date filter
@@ -151,7 +156,10 @@ class _HomeTaskListContainerState extends State<HomeTaskListContainer> with Auto
     final theme = Theme.of(context);
 
     // Determine message and icon based on active filters
-    final (String message, IconData icon) = switch ((selectedDate, selectedCategoryId)) {
+    final (String message, IconData icon) = switch ((
+      selectedDate,
+      selectedCategoryId,
+    )) {
       (DateTime _, String _) => (l10n.noTasksForThisDay, Icons.event_available),
       (DateTime _, null) => (l10n.noTasksForThisDay, Icons.event_available),
       (null, String _) => (l10n.noTasksInCategory, Icons.folder_open),
@@ -177,7 +185,9 @@ class _HomeTaskListContainerState extends State<HomeTaskListContainer> with Auto
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: theme.colorScheme.primaryContainer.withValues(alpha: 0.3),
+                color: theme.colorScheme.primaryContainer.withValues(
+                  alpha: 0.3,
+                ),
                 shape: BoxShape.circle,
               ),
               child: Icon(

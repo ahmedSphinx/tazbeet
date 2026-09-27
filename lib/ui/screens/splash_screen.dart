@@ -21,7 +21,8 @@ class SplashScreen extends StatefulWidget {
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMixin {
+class _SplashScreenState extends State<SplashScreen>
+    with TickerProviderStateMixin {
   late AnimationController _logoController;
   late AnimationController _textController;
   late AnimationController _fadeController;
@@ -35,24 +36,45 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
   void initState() {
     super.initState();
 
-    _logoController = AnimationController(duration: const Duration(milliseconds: 2000), vsync: this);
+    _logoController = AnimationController(
+      duration: const Duration(milliseconds: 2000),
+      vsync: this,
+    );
 
-    _textController = AnimationController(duration: const Duration(milliseconds: 1500), vsync: this);
+    _textController = AnimationController(
+      duration: const Duration(milliseconds: 1500),
+      vsync: this,
+    );
 
-    _fadeController = AnimationController(duration: const Duration(milliseconds: 1000), vsync: this);
+    _fadeController = AnimationController(
+      duration: const Duration(milliseconds: 1000),
+      vsync: this,
+    );
 
     // Logo animations
-    _logoScaleAnimation = Tween<double>(begin: 0.3, end: 1.0).animate(CurvedAnimation(parent: _logoController, curve: Curves.elasticOut));
+    _logoScaleAnimation = Tween<double>(begin: 0.3, end: 1.0).animate(
+      CurvedAnimation(parent: _logoController, curve: Curves.elasticOut),
+    );
 
-    _logoRotationAnimation = Tween<double>(begin: -0.5, end: 0.0).animate(CurvedAnimation(parent: _logoController, curve: Curves.elasticOut));
+    _logoRotationAnimation = Tween<double>(begin: -0.5, end: 0.0).animate(
+      CurvedAnimation(parent: _logoController, curve: Curves.elasticOut),
+    );
 
     // Text animations
-    _textOpacityAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(CurvedAnimation(parent: _textController, curve: Curves.easeIn));
+    _textOpacityAnimation = Tween<double>(
+      begin: 0.0,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _textController, curve: Curves.easeIn));
 
-    _textSlideAnimation = Tween<Offset>(begin: const Offset(0, 0.5), end: Offset.zero).animate(CurvedAnimation(parent: _textController, curve: Curves.easeOutCubic));
+    _textSlideAnimation =
+        Tween<Offset>(begin: const Offset(0, 0.5), end: Offset.zero).animate(
+          CurvedAnimation(parent: _textController, curve: Curves.easeOutCubic),
+        );
 
     // Fade animation
-    _fadeAnimation = Tween<double>(begin: 1.0, end: 0.0).animate(CurvedAnimation(parent: _fadeController, curve: Curves.easeInOut));
+    _fadeAnimation = Tween<double>(begin: 1.0, end: 0.0).animate(
+      CurvedAnimation(parent: _fadeController, curve: Curves.easeInOut),
+    );
 
     // Start animations
     _logoController.forward();
@@ -95,16 +117,24 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
         // Check if user is admin
         final userState = context.read<UserBloc>().state;
         if (userState is UserLoaded && userState.user.isAdmin!) {
-          AppLogging.logInfo('🔧 Maintenance mode active, but user is admin - allowing access');
+          AppLogging.logInfo(
+            '🔧 Maintenance mode active, but user is admin - allowing access',
+          );
           // Continue to normal flow
         } else {
           // Show maintenance screen for non-admin users
-          AppLogging.logInfo('🔧 Maintenance mode active - showing maintenance screen');
+          AppLogging.logInfo(
+            '🔧 Maintenance mode active - showing maintenance screen',
+          );
           _hasNavigated = true;
 
           Future.delayed(const Duration(milliseconds: 3000), () {
             if (!mounted) return;
-            Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => MaintenanceScreen(settings: settings)));
+            Navigator.of(context).pushReplacement(
+              MaterialPageRoute(
+                builder: (context) => MaintenanceScreen(settings: settings),
+              ),
+            );
           });
           return;
         }
@@ -120,7 +150,9 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
 
       // Check if navigation already happened
       if (_hasNavigated) {
-        AppLogging.logInfo('✅ Navigation already completed, fallback not needed');
+        AppLogging.logInfo(
+          '✅ Navigation already completed, fallback not needed',
+        );
         return;
       }
 
@@ -130,8 +162,12 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
       // If still in initial or loading state, force navigation to login
       if (authState is AuthInitial || authState is AuthLoading) {
         _hasNavigated = true;
-        AppLogging.logWarning('⚠️ Auth stuck in ${authState.runtimeType}, forcing navigation to LoginScreen');
-        Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => const LoginScreen()));
+        AppLogging.logWarning(
+          '⚠️ Auth stuck in ${authState.runtimeType}, forcing navigation to LoginScreen',
+        );
+        Navigator.of(context).pushReplacement(
+          MaterialPageRoute(builder: (context) => const LoginScreen()),
+        );
       }
     });
   }
@@ -153,7 +189,10 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
         AppLogging.logInfo('🔔 Auth State Changed: ${state.runtimeType}');
 
         // Navigate based on auth state after splash animation
-        if (state is AuthAuthenticated || state is AuthUnauthenticated || state is AuthProfileIncomplete || state is AuthError) {
+        if (state is AuthAuthenticated ||
+            state is AuthUnauthenticated ||
+            state is AuthProfileIncomplete ||
+            state is AuthError) {
           // Prevent multiple navigation attempts
           if (_hasNavigated) {
             AppLogging.logInfo('⚠️ Navigation already triggered, skipping');
@@ -161,11 +200,15 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
           }
 
           _hasNavigated = true;
-          AppLogging.logInfo('✅ Valid state received, navigating in 3.5 seconds...');
+          AppLogging.logInfo(
+            '✅ Valid state received, navigating in 3.5 seconds...',
+          );
 
           Future.delayed(const Duration(milliseconds: 3500), () {
             if (!mounted) {
-              AppLogging.logWarning('⚠️ Widget not mounted, skipping navigation');
+              AppLogging.logWarning(
+                '⚠️ Widget not mounted, skipping navigation',
+              );
               return;
             }
 
@@ -188,28 +231,42 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
 
             Navigator.of(context).pushReplacement(
               PageRouteBuilder(
-                pageBuilder: (context, animation, secondaryAnimation) => nextScreen,
-                transitionsBuilder: (context, animation, secondaryAnimation, child) {
-                  const begin = Offset(1.0, 0.0);
-                  const end = Offset.zero;
-                  const curve = Curves.easeInOutCubic;
+                pageBuilder: (context, animation, secondaryAnimation) =>
+                    nextScreen,
+                transitionsBuilder:
+                    (context, animation, secondaryAnimation, child) {
+                      const begin = Offset(1.0, 0.0);
+                      const end = Offset.zero;
+                      const curve = Curves.easeInOutCubic;
 
-                  var tween = Tween(begin: begin, end: end).chain(CurveTween(curve: curve));
-                  var offsetAnimation = animation.drive(tween);
+                      var tween = Tween(
+                        begin: begin,
+                        end: end,
+                      ).chain(CurveTween(curve: curve));
+                      var offsetAnimation = animation.drive(tween);
 
-                  return SlideTransition(position: offsetAnimation, child: child);
-                },
+                      return SlideTransition(
+                        position: offsetAnimation,
+                        child: child,
+                      );
+                    },
                 transitionDuration: const Duration(milliseconds: 800),
               ),
             );
           });
         } else {
-          AppLogging.logInfo('⏳ Waiting for valid auth state (current: ${state.runtimeType})');
+          AppLogging.logInfo(
+            '⏳ Waiting for valid auth state (current: ${state.runtimeType})',
+          );
         }
       },
       child: Scaffold(
         body: AnimatedBuilder(
-          animation: Listenable.merge([_logoController, _textController, _fadeController]),
+          animation: Listenable.merge([
+            _logoController,
+            _textController,
+            _fadeController,
+          ]),
           builder: (context, child) {
             return Opacity(
               opacity: _fadeAnimation.value,
@@ -218,7 +275,17 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
                   gradient: LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
-                    colors: [Theme.of(context).colorScheme.primary.withValues(alpha: 0.8), Theme.of(context).colorScheme.secondary.withValues(alpha: 0.6), Theme.of(context).colorScheme.tertiary.withValues(alpha: 0.4)],
+                    colors: [
+                      Theme.of(
+                        context,
+                      ).colorScheme.primary.withValues(alpha: 0.8),
+                      Theme.of(
+                        context,
+                      ).colorScheme.secondary.withValues(alpha: 0.6),
+                      Theme.of(
+                        context,
+                      ).colorScheme.tertiary.withValues(alpha: 0.4),
+                    ],
                   ),
                 ),
                 child: Stack(
@@ -226,15 +293,23 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
                     // Animated background particles
                     ...List.generate(15, (index) {
                       return Positioned(
-                        left: (index * 60.0) % MediaQuery.of(context).size.width,
-                        top: (index * 80.0) % MediaQuery.of(context).size.height,
+                        left:
+                            (index * 60.0) % MediaQuery.of(context).size.width,
+                        top:
+                            (index * 80.0) % MediaQuery.of(context).size.height,
                         child: AnimatedOpacity(
-                          opacity: (_logoController.value * 0.3).clamp(0.0, 1.0),
+                          opacity: (_logoController.value * 0.3).clamp(
+                            0.0,
+                            1.0,
+                          ),
                           duration: const Duration(milliseconds: 500),
                           child: Container(
                             width: 4 + (index % 3) * 2.0,
                             height: 4 + (index % 3) * 2.0,
-                            decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.2), shape: BoxShape.circle),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withValues(alpha: 0.2),
+                              shape: BoxShape.circle,
+                            ),
                           ),
                         ),
                       );
@@ -255,10 +330,27 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
                                 height: 120,
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
-                                  gradient: LinearGradient(colors: [Colors.white.withValues(alpha: 0.9), Colors.white.withValues(alpha: 0.7)]),
-                                  boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.2), blurRadius: 20, spreadRadius: 5)],
+                                  gradient: LinearGradient(
+                                    colors: [
+                                      Colors.white.withValues(alpha: 0.9),
+                                      Colors.white.withValues(alpha: 0.7),
+                                    ],
+                                  ),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black.withValues(
+                                        alpha: 0.2,
+                                      ),
+                                      blurRadius: 20,
+                                      spreadRadius: 5,
+                                    ),
+                                  ],
                                 ),
-                                child: Icon(Icons.task_alt, size: 60, color: Theme.of(context).colorScheme.primary),
+                                child: Icon(
+                                  Icons.task_alt,
+                                  size: 60,
+                                  color: Theme.of(context).colorScheme.primary,
+                                ),
                               ),
                             ),
                           ),
@@ -277,7 +369,15 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
                                   fontWeight: FontWeight.bold,
                                   color: Colors.white,
                                   letterSpacing: 2,
-                                  shadows: [Shadow(color: Colors.black.withValues(alpha: 0.3), offset: const Offset(2, 2), blurRadius: 4)],
+                                  shadows: [
+                                    Shadow(
+                                      color: Colors.black.withValues(
+                                        alpha: 0.3,
+                                      ),
+                                      offset: const Offset(2, 2),
+                                      blurRadius: 4,
+                                    ),
+                                  ],
                                 ),
                               ),
                             ),
@@ -287,24 +387,41 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
 
                           // Tagline
                           SlideTransition(
-                            position: Tween<Offset>(begin: const Offset(0, 0.3), end: Offset.zero).animate(
-                              CurvedAnimation(
-                                parent: _textController,
-                                curve: const Interval(0.3, 1.0, curve: Curves.easeOutCubic),
-                              ),
-                            ),
+                            position:
+                                Tween<Offset>(
+                                  begin: const Offset(0, 0.3),
+                                  end: Offset.zero,
+                                ).animate(
+                                  CurvedAnimation(
+                                    parent: _textController,
+                                    curve: const Interval(
+                                      0.3,
+                                      1.0,
+                                      curve: Curves.easeOutCubic,
+                                    ),
+                                  ),
+                                ),
                             child: Opacity(
                               opacity: Tween<double>(begin: 0.0, end: 1.0)
                                   .animate(
                                     CurvedAnimation(
                                       parent: _textController,
-                                      curve: const Interval(0.3, 1.0, curve: Curves.easeIn),
+                                      curve: const Interval(
+                                        0.3,
+                                        1.0,
+                                        curve: Curves.easeIn,
+                                      ),
                                     ),
                                   )
                                   .value,
                               child: Text(
                                 AppLocalizations.of(context)!.splashTagline,
-                                style: TextStyle(fontSize: 18, color: Colors.white.withValues(alpha: 0.9), fontWeight: FontWeight.w300, letterSpacing: 1),
+                                style: TextStyle(
+                                  fontSize: 18,
+                                  color: Colors.white.withValues(alpha: 0.9),
+                                  fontWeight: FontWeight.w300,
+                                  letterSpacing: 1,
+                                ),
                               ),
                             ),
                           ),
@@ -317,7 +434,11 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
                                 .animate(
                                   CurvedAnimation(
                                     parent: _textController,
-                                    curve: const Interval(0.6, 1.0, curve: Curves.easeIn),
+                                    curve: const Interval(
+                                      0.6,
+                                      1.0,
+                                      curve: Curves.easeIn,
+                                    ),
                                   ),
                                 )
                                 .value,
@@ -326,11 +447,24 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
                                   .animate(
                                     CurvedAnimation(
                                       parent: _textController,
-                                      curve: const Interval(0.6, 1.0, curve: Curves.elasticOut),
+                                      curve: const Interval(
+                                        0.6,
+                                        1.0,
+                                        curve: Curves.elasticOut,
+                                      ),
                                     ),
                                   )
                                   .value,
-                              child: SizedBox(width: 40, height: 40, child: CircularProgressIndicator(strokeWidth: 3, valueColor: AlwaysStoppedAnimation<Color>(Colors.white.withValues(alpha: 0.8)))),
+                              child: SizedBox(
+                                width: 40,
+                                height: 40,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 3,
+                                  valueColor: AlwaysStoppedAnimation<Color>(
+                                    Colors.white.withValues(alpha: 0.8),
+                                  ),
+                                ),
+                              ),
                             ),
                           ),
                         ],
@@ -349,13 +483,21 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
                                 .animate(
                                   CurvedAnimation(
                                     parent: _textController,
-                                    curve: const Interval(0.7, 1.0, curve: Curves.easeIn),
+                                    curve: const Interval(
+                                      0.7,
+                                      1.0,
+                                      curve: Curves.easeIn,
+                                    ),
                                   ),
                                 )
                                 .value,
                             child: Text(
                               AppLocalizations.of(context)!.splashBranding,
-                              style: TextStyle(fontSize: 14, color: Colors.white.withValues(alpha: 0.7), fontWeight: FontWeight.w300),
+                              style: TextStyle(
+                                fontSize: 14,
+                                color: Colors.white.withValues(alpha: 0.7),
+                                fontWeight: FontWeight.w300,
+                              ),
                             ),
                           ),
 
@@ -366,11 +508,23 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
                                 .animate(
                                   CurvedAnimation(
                                     parent: _textController,
-                                    curve: const Interval(0.8, 1.0, curve: Curves.easeIn),
+                                    curve: const Interval(
+                                      0.8,
+                                      1.0,
+                                      curve: Curves.easeIn,
+                                    ),
                                   ),
                                 )
                                 .value,
-                            child: Text(AppLocalizations.of(context)!.version(packageInfo), style: TextStyle(fontSize: 12, color: Colors.white.withValues(alpha: 0.5))),
+                            child: Text(
+                              AppLocalizations.of(
+                                context,
+                              )!.version(packageInfo),
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: Colors.white.withValues(alpha: 0.5),
+                              ),
+                            ),
                           ),
                         ],
                       ),

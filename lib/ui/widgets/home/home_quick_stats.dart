@@ -17,7 +17,12 @@ class HomeQuickStats extends StatelessWidget {
   final VoidCallback? onHighPriorityTap;
   final VoidCallback? onUndatedTap;
 
-  const HomeQuickStats({super.key, this.onOverdueTap, this.onHighPriorityTap, this.onUndatedTap});
+  const HomeQuickStats({
+    super.key,
+    this.onOverdueTap,
+    this.onHighPriorityTap,
+    this.onUndatedTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +32,11 @@ class HomeQuickStats extends StatelessWidget {
         final isNarrow = constraints.maxWidth < 300;
         final spacing = isNarrow ? 8.0 : 12.0;
 
-        final cards = [_OverdueCard(onTap: onOverdueTap), _HighPriorityCard(onTap: onHighPriorityTap), _UndatedCard(onTap: onUndatedTap)];
+        final cards = [
+          _OverdueCard(onTap: onOverdueTap),
+          _HighPriorityCard(onTap: onHighPriorityTap),
+          _UndatedCard(onTap: onUndatedTap),
+        ];
 
         if (isNarrow) {
           return Column(
@@ -45,7 +54,10 @@ class HomeQuickStats extends StatelessWidget {
 
         return Row(
           children: [
-            for (int i = 0; i < cards.length; i++) ...[Expanded(child: cards[i]), if (i < cards.length - 1) SizedBox(width: spacing)],
+            for (int i = 0; i < cards.length; i++) ...[
+              Expanded(child: cards[i]),
+              if (i < cards.length - 1) SizedBox(width: spacing),
+            ],
           ],
         );
       },
@@ -62,21 +74,35 @@ class _StatCard extends StatefulWidget {
   final String semanticLabel;
   final VoidCallback? onTap;
 
-  const _StatCard({required this.icon, required this.value, required this.label, required this.color, required this.semanticLabel, this.onTap});
+  const _StatCard({
+    required this.icon,
+    required this.value,
+    required this.label,
+    required this.color,
+    required this.semanticLabel,
+    this.onTap,
+  });
 
   @override
   State<_StatCard> createState() => _StatCardState();
 }
 
-class _StatCardState extends State<_StatCard> with SingleTickerProviderStateMixin {
+class _StatCardState extends State<_StatCard>
+    with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _scaleAnimation;
 
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(duration: const Duration(milliseconds: 100), vsync: this);
-    _scaleAnimation = Tween<double>(begin: 1.0, end: 0.95).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
+    _controller = AnimationController(
+      duration: const Duration(milliseconds: 100),
+      vsync: this,
+    );
+    _scaleAnimation = Tween<double>(
+      begin: 1.0,
+      end: 0.95,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
   }
 
   @override
@@ -106,14 +132,18 @@ class _StatCardState extends State<_StatCard> with SingleTickerProviderStateMixi
         onTap: widget.onTap,
         child: AnimatedBuilder(
           animation: _scaleAnimation,
-          builder: (context, child) => Transform.scale(scale: _scaleAnimation.value, child: child),
+          builder: (context, child) =>
+              Transform.scale(scale: _scaleAnimation.value, child: child),
           child: Container(
             padding: const EdgeInsets.all(DSSpacing.md),
             constraints: const BoxConstraints(minHeight: 120),
             decoration: BoxDecoration(
               color: widget.color.withValues(alpha: 0.08),
               borderRadius: DSBorderRadius.lgRadius,
-              border: Border.all(color: widget.color.withValues(alpha: 0.25), width: 1.5),
+              border: Border.all(
+                color: widget.color.withValues(alpha: 0.25),
+                width: 1.5,
+              ),
               boxShadow: DSElevation.getBoxShadow(context, DSElevation.level2),
             ),
             child: Column(
@@ -121,11 +151,18 @@ class _StatCardState extends State<_StatCard> with SingleTickerProviderStateMixi
               children: [
                 Icon(widget.icon, color: widget.color, size: 32),
                 const SizedBox(height: DSSpacing.sm),
-                Text(widget.value, style: DSTypography.headline(context).copyWith(color: widget.color)),
+                Text(
+                  widget.value,
+                  style: DSTypography.headline(
+                    context,
+                  ).copyWith(color: widget.color),
+                ),
                 const SizedBox(height: DSSpacing.xs),
                 Text(
                   widget.label,
-                  style: DSTypography.label(context).copyWith(color: DSColors.getOnSurfaceColor(context)),
+                  style: DSTypography.label(
+                    context,
+                  ).copyWith(color: DSColors.getOnSurfaceColor(context)),
                   textAlign: TextAlign.center,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -150,9 +187,23 @@ class _OverdueCard extends StatelessWidget {
       selector: (state) {
         if (state is! TaskListLoaded) return 0;
         final now = DateTime.now();
-        return state.tasks.where((t) => !t.isCompleted && t.dueDate != null && t.dueDate!.isBefore(now)).length;
+        return state.tasks
+            .where(
+              (t) =>
+                  !t.isCompleted &&
+                  t.dueDate != null &&
+                  t.dueDate!.isBefore(now),
+            )
+            .length;
       },
-      builder: (context, count) => _StatCard(icon: Icons.warning_amber_rounded, value: '$count', label: l10n.overdue, color: DSColors.getOverdueColor(context), semanticLabel: 'Overdue tasks: $count', onTap: onTap),
+      builder: (context, count) => _StatCard(
+        icon: Icons.warning_amber_rounded,
+        value: '$count',
+        label: l10n.overdue,
+        color: DSColors.getOverdueColor(context),
+        semanticLabel: 'Overdue tasks: $count',
+        onTap: onTap,
+      ),
     );
   }
 }
@@ -167,10 +218,18 @@ class _HighPriorityCard extends StatelessWidget {
     return BlocSelector<TaskListBloc, TaskListState, int>(
       selector: (state) {
         if (state is! TaskListLoaded) return 0;
-        return state.tasks.where((t) => !t.isCompleted && t.priority == TaskPriority.high).length;
+        return state.tasks
+            .where((t) => !t.isCompleted && t.priority == TaskPriority.high)
+            .length;
       },
-      builder: (context, count) =>
-          _StatCard(icon: Icons.priority_high, value: '$count', label: l10n.highPriorityLabel, color: DSColors.getHighPriorityColor(context), semanticLabel: 'High priority tasks: $count', onTap: onTap),
+      builder: (context, count) => _StatCard(
+        icon: Icons.priority_high,
+        value: '$count',
+        label: l10n.highPriorityLabel,
+        color: DSColors.getHighPriorityColor(context),
+        semanticLabel: 'High priority tasks: $count',
+        onTap: onTap,
+      ),
     );
   }
 }
@@ -187,7 +246,14 @@ class _UndatedCard extends StatelessWidget {
         if (state is! TaskListLoaded) return 0;
         return state.tasks.where((t) => t.dueDate == null).length;
       },
-      builder: (context, count) => _StatCard(icon: Icons.event_busy, value: '$count', label: l10n.noDueDate, color: DSColors.getUndatedColor(context), semanticLabel: 'Undated tasks: $count', onTap: onTap),
+      builder: (context, count) => _StatCard(
+        icon: Icons.event_busy,
+        value: '$count',
+        label: l10n.noDueDate,
+        color: DSColors.getUndatedColor(context),
+        semanticLabel: 'Undated tasks: $count',
+        onTap: onTap,
+      ),
     );
   }
 }

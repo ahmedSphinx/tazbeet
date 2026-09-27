@@ -36,7 +36,9 @@ class _FilterDialogState extends State<FilterDialog> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.of(context).viewInsets.bottom,
+      ),
       child: Wrap(
         children: [
           ListTile(
@@ -68,7 +70,9 @@ class _FilterDialogState extends State<FilterDialog> {
                       },
                     ),
                     ChoiceChip(
-                      label: Text(AppLocalizations.of(context)!.highPriorityLabel),
+                      label: Text(
+                        AppLocalizations.of(context)!.highPriorityLabel,
+                      ),
                       selected: _selectedPriority == TaskPriority.high,
                       onSelected: (selected) {
                         setState(() => _selectedPriority = TaskPriority.high);
@@ -76,7 +80,9 @@ class _FilterDialogState extends State<FilterDialog> {
                       },
                     ),
                     ChoiceChip(
-                      label: Text(AppLocalizations.of(context)!.mediumPriorityLabel),
+                      label: Text(
+                        AppLocalizations.of(context)!.mediumPriorityLabel,
+                      ),
                       selected: _selectedPriority == TaskPriority.medium,
                       onSelected: (selected) {
                         setState(() => _selectedPriority = TaskPriority.medium);
@@ -84,7 +90,9 @@ class _FilterDialogState extends State<FilterDialog> {
                       },
                     ),
                     ChoiceChip(
-                      label: Text(AppLocalizations.of(context)!.lowPriorityLabel),
+                      label: Text(
+                        AppLocalizations.of(context)!.lowPriorityLabel,
+                      ),
                       selected: _selectedPriority == TaskPriority.low,
                       onSelected: (selected) {
                         setState(() => _selectedPriority = TaskPriority.low);
@@ -111,7 +119,9 @@ class _FilterDialogState extends State<FilterDialog> {
                       },
                     ),
                     ChoiceChip(
-                      label: Text(AppLocalizations.of(context)!.incompleteLabel),
+                      label: Text(
+                        AppLocalizations.of(context)!.incompleteLabel,
+                      ),
                       selected: _selectedCompleted == false,
                       onSelected: (selected) {
                         setState(() => _selectedCompleted = false);

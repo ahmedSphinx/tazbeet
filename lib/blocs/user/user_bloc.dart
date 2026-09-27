@@ -24,7 +24,10 @@ class UserBloc extends Bloc<UserEvent, UserState> {
         emit(UserError('No logged in user'));
         return;
       }
-      final user = await userRepository.getUser(firebaseUser.uid, forceRefresh: event.forceRefresh);
+      final user = await userRepository.getUser(
+        firebaseUser.uid,
+        forceRefresh: event.forceRefresh,
+      );
       if (user == null) {
         // Create user from Firebase user info
         // For development/testing: set first user as admin
@@ -52,13 +55,15 @@ class UserBloc extends Bloc<UserEvent, UserState> {
         final firebaseEmail = firebaseUser.email ?? '';
 
         // For social auth users, update name if Firebase has a non-empty display name
-        if (firebaseDisplayName.isNotEmpty && user.name != firebaseDisplayName) {
+        if (firebaseDisplayName.isNotEmpty &&
+            user.name != firebaseDisplayName) {
           updatedUser = updatedUser.copyWith(name: firebaseDisplayName);
           updated = true;
         }
 
         // For social auth users, update profile image if Firebase has a non-empty photo URL
-        if (firebasePhotoUrl.isNotEmpty && user.profileImageUrl != firebasePhotoUrl) {
+        if (firebasePhotoUrl.isNotEmpty &&
+            user.profileImageUrl != firebasePhotoUrl) {
           updatedUser = updatedUser.copyWith(profileImageUrl: firebasePhotoUrl);
           updated = true;
         }

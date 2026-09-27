@@ -12,7 +12,13 @@ class NotificationQuickActions extends StatelessWidget {
   final bool showClearButton;
   final bool showSettingsButton;
 
-  const NotificationQuickActions({super.key, this.showDNDToggle = true, this.showTestButton = true, this.showClearButton = true, this.showSettingsButton = true});
+  const NotificationQuickActions({
+    super.key,
+    this.showDNDToggle = true,
+    this.showTestButton = true,
+    this.showClearButton = true,
+    this.showSettingsButton = true,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +36,12 @@ class NotificationQuickActions extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Quick Actions', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+                Text(
+                  'Quick Actions',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
                 const SizedBox(height: 16),
                 Wrap(
                   spacing: 12,
@@ -53,16 +64,31 @@ class NotificationQuickActions extends StatelessWidget {
   }
 
   Widget _buildDNDButton(BuildContext context, NotificationLoaded state) {
-    final isDNDActive = state.isDoNotDisturbActive || state.preferences.quietHours.isQuietTimeNow();
+    final isDNDActive =
+        state.isDoNotDisturbActive ||
+        state.preferences.quietHours.isQuietTimeNow();
 
     return ActionChip(
-      avatar: Icon(isDNDActive ? Icons.do_not_disturb_on : Icons.do_not_disturb_off, size: 20),
+      avatar: Icon(
+        isDNDActive ? Icons.do_not_disturb_on : Icons.do_not_disturb_off,
+        size: 20,
+      ),
       label: Text(isDNDActive ? 'DND On' : 'DND Off'),
       backgroundColor: isDNDActive ? Colors.red.withOpacity(0.1) : null,
-      side: BorderSide(color: isDNDActive ? Colors.red : Theme.of(context).colorScheme.outline),
+      side: BorderSide(
+        color: isDNDActive ? Colors.red : Theme.of(context).colorScheme.outline,
+      ),
       onPressed: () {
         context.read<NotificationBloc>().add(ToggleDoNotDisturb(!isDNDActive));
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(isDNDActive ? 'Do Not Disturb disabled' : 'Do Not Disturb enabled')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              isDNDActive
+                  ? 'Do Not Disturb disabled'
+                  : 'Do Not Disturb enabled',
+            ),
+          ),
+        );
       },
     );
   }
@@ -72,8 +98,12 @@ class NotificationQuickActions extends StatelessWidget {
       avatar: const Icon(Icons.send, size: 20),
       label: const Text('Test'),
       onPressed: () {
-        context.read<NotificationBloc>().add(const SendTestNotification(NotificationType.system, immediate: true));
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Test notification sent')));
+        context.read<NotificationBloc>().add(
+          const SendTestNotification(NotificationType.system, immediate: true),
+        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('Test notification sent')));
       },
     );
   }
@@ -81,7 +111,11 @@ class NotificationQuickActions extends StatelessWidget {
   Widget _buildClearButton(BuildContext context, NotificationLoaded state) {
     final hasNotifications = state.allNotifications.isNotEmpty;
 
-    return ActionChip(avatar: const Icon(Icons.clear_all, size: 20), label: const Text('Clear All'), onPressed: hasNotifications ? () => _showClearDialog(context) : null);
+    return ActionChip(
+      avatar: const Icon(Icons.clear_all, size: 20),
+      label: const Text('Clear All'),
+      onPressed: hasNotifications ? () => _showClearDialog(context) : null,
+    );
   }
 
   Widget _buildSettingsButton(BuildContext context) {
@@ -106,19 +140,30 @@ class NotificationQuickActions extends StatelessWidget {
     );
   }
 
-  Widget _buildPermissionsButton(BuildContext context, NotificationLoaded state) {
+  Widget _buildPermissionsButton(
+    BuildContext context,
+    NotificationLoaded state,
+  ) {
     final granted = state.permissionsGranted;
 
     return ActionChip(
       avatar: Icon(granted ? Icons.check_circle : Icons.error, size: 20),
       label: Text(granted ? 'Permissions OK' : 'Grant Permissions'),
-      backgroundColor: granted ? Colors.green.withOpacity(0.1) : Colors.orange.withOpacity(0.1),
+      backgroundColor: granted
+          ? Colors.green.withOpacity(0.1)
+          : Colors.orange.withOpacity(0.1),
       side: BorderSide(color: granted ? Colors.green : Colors.orange),
       onPressed: () {
         if (granted) {
-          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Notification permissions are granted')));
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Notification permissions are granted'),
+            ),
+          );
         } else {
-          context.read<NotificationBloc>().add(const RequestNotificationPermissions());
+          context.read<NotificationBloc>().add(
+            const RequestNotificationPermissions(),
+          );
         }
       },
     );
@@ -129,15 +174,26 @@ class NotificationQuickActions extends StatelessWidget {
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: const Text('Clear All Notifications'),
-        content: const Text('This will cancel all pending notifications and clear history. Are you sure?'),
+        content: const Text(
+          'This will cancel all pending notifications and clear history. Are you sure?',
+        ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Cancel'),
+          ),
           TextButton(
             onPressed: () {
               Navigator.pop(dialogContext);
-              context.read<NotificationBloc>().add(const CancelAllNotifications());
-              context.read<NotificationBloc>().add(const ClearNotificationHistory());
-              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('All notifications cleared')));
+              context.read<NotificationBloc>().add(
+                const CancelAllNotifications(),
+              );
+              context.read<NotificationBloc>().add(
+                const ClearNotificationHistory(),
+              );
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('All notifications cleared')),
+              );
             },
             child: const Text('Clear All', style: TextStyle(color: Colors.red)),
           ),

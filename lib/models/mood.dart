@@ -113,15 +113,15 @@ class Mood extends Equatable {
 
   @override
   List<Object?> get props => [
-        id,
-        level,
-        note,
-        date,
-        createdAt,
-        updatedAt,
-        tags,
-        energyLevel,
-        focusLevel,
-        stressLevel,
-      ];
+    id,
+    level,
+    note,
+    date,
+    createdAt,
+    updatedAt,
+    tags,
+    energyLevel,
+    focusLevel,
+    stressLevel,
+  ];
 }

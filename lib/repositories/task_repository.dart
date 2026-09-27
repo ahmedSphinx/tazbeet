@@ -56,7 +56,9 @@ class TaskRepository {
     return box.values.where((task) {
       if (task.dueDate == null) return false;
       // Include tasks due exactly at start of day (>= startOfDay AND < endOfDay)
-      return (task.dueDate!.isAfter(startOfDay) || task.dueDate!.isAtSameMomentAs(startOfDay)) && task.dueDate!.isBefore(endOfDay);
+      return (task.dueDate!.isAfter(startOfDay) ||
+              task.dueDate!.isAtSameMomentAs(startOfDay)) &&
+          task.dueDate!.isBefore(endOfDay);
     }).toList();
   }
 
@@ -92,7 +94,12 @@ class TaskAdapter extends TypeAdapter<Task> {
       return Task.fromJson(convertedJson);
     } catch (e) {
       // If deserialization fails, create a basic task
-      return Task(id: DateTime.now().millisecondsSinceEpoch.toString(), title: 'Error Loading Task', createdAt: DateTime.now(), updatedAt: DateTime.now());
+      return Task(
+        id: DateTime.now().millisecondsSinceEpoch.toString(),
+        title: 'Error Loading Task',
+        createdAt: DateTime.now(),
+        updatedAt: DateTime.now(),
+      );
     }
   }
 

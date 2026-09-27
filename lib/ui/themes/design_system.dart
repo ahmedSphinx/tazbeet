@@ -49,13 +49,37 @@ class AppTypography {
 }
 
 class AppShadows {
-  static List<BoxShadow> get card => [BoxShadow(color: Colors.black.withValues(alpha: 0.08), blurRadius: 8, offset: const Offset(0, 2))];
+  static List<BoxShadow> get card => [
+    BoxShadow(
+      color: Colors.black.withValues(alpha: 0.08),
+      blurRadius: 8,
+      offset: const Offset(0, 2),
+    ),
+  ];
 
-  static List<BoxShadow> get cardHover => [BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 12, offset: const Offset(0, 4))];
+  static List<BoxShadow> get cardHover => [
+    BoxShadow(
+      color: Colors.black.withValues(alpha: 0.12),
+      blurRadius: 12,
+      offset: const Offset(0, 4),
+    ),
+  ];
 
-  static List<BoxShadow> get elevated => [BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 16, offset: const Offset(0, 4))];
+  static List<BoxShadow> get elevated => [
+    BoxShadow(
+      color: Colors.black.withValues(alpha: 0.12),
+      blurRadius: 16,
+      offset: const Offset(0, 4),
+    ),
+  ];
 
-  static List<BoxShadow> get fab => [BoxShadow(color: Colors.black.withValues(alpha: 0.24), blurRadius: 16, offset: const Offset(0, 6))];
+  static List<BoxShadow> get fab => [
+    BoxShadow(
+      color: Colors.black.withValues(alpha: 0.24),
+      blurRadius: 16,
+      offset: const Offset(0, 6),
+    ),
+  ];
 }
 
 class AppColors {
@@ -136,34 +160,62 @@ class AppButtonStyles {
     foregroundColor: Theme.of(context).colorScheme.onPrimary,
     elevation: 0,
     shadowColor: Colors.transparent,
-    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.md),
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.sm)),
-    textStyle: Theme.of(context).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600),
+    padding: const EdgeInsets.symmetric(
+      horizontal: AppSpacing.lg,
+      vertical: AppSpacing.md,
+    ),
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(AppRadius.sm),
+    ),
+    textStyle: Theme.of(
+      context,
+    ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600),
   );
 
-  static ButtonStyle secondary(BuildContext context) => OutlinedButton.styleFrom(
-    side: BorderSide(color: Theme.of(context).colorScheme.outline, width: 1.5),
-    foregroundColor: Theme.of(context).colorScheme.onSurface,
-    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.md),
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.sm)),
-    textStyle: Theme.of(context).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w500),
-  );
+  static ButtonStyle secondary(BuildContext context) =>
+      OutlinedButton.styleFrom(
+        side: BorderSide(
+          color: Theme.of(context).colorScheme.outline,
+          width: 1.5,
+        ),
+        foregroundColor: Theme.of(context).colorScheme.onSurface,
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.lg,
+          vertical: AppSpacing.md,
+        ),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.sm),
+        ),
+        textStyle: Theme.of(
+          context,
+        ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w500),
+      );
 
   static ButtonStyle text(BuildContext context) => TextButton.styleFrom(
     foregroundColor: Theme.of(context).colorScheme.primary,
-    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.sm)),
-    textStyle: Theme.of(context).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w500),
+    padding: const EdgeInsets.symmetric(
+      horizontal: AppSpacing.md,
+      vertical: AppSpacing.sm,
+    ),
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(AppRadius.sm),
+    ),
+    textStyle: Theme.of(
+      context,
+    ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w500),
   );
 
-  static ButtonStyle icon(BuildContext context, {Color? backgroundColor}) => IconButton.styleFrom(
-    backgroundColor: backgroundColor,
-    foregroundColor: Theme.of(context).colorScheme.onSurface,
-    iconSize: AppSizes.iconMedium,
-    minimumSize: const Size(AppSizes.touchTarget, AppSizes.touchTarget),
-    padding: const EdgeInsets.all(AppSpacing.sm),
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.sm)),
-  );
+  static ButtonStyle icon(BuildContext context, {Color? backgroundColor}) =>
+      IconButton.styleFrom(
+        backgroundColor: backgroundColor,
+        foregroundColor: Theme.of(context).colorScheme.onSurface,
+        iconSize: AppSizes.iconMedium,
+        minimumSize: const Size(AppSizes.touchTarget, AppSizes.touchTarget),
+        padding: const EdgeInsets.all(AppSpacing.sm),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.sm),
+        ),
+      );
 }
 
 // Consistent card styles
@@ -172,14 +224,24 @@ class AppCardStyles {
     color: Theme.of(context).colorScheme.surface,
     borderRadius: BorderRadius.circular(AppRadius.md),
     boxShadow: AppShadows.card,
-    border: Border.all(color: Theme.of(context).colorScheme.outlineVariant.withValues(alpha: 0.5), width: 0.5),
+    border: Border.all(
+      color: Theme.of(
+        context,
+      ).colorScheme.outlineVariant.withValues(alpha: 0.5),
+      width: 0.5,
+    ),
   );
 
   static BoxDecoration elevated(BuildContext context) => BoxDecoration(
     color: Theme.of(context).colorScheme.surface,
     borderRadius: BorderRadius.circular(AppRadius.md),
     boxShadow: AppShadows.elevated,
-    border: Border.all(color: Theme.of(context).colorScheme.outlineVariant.withValues(alpha: 0.3), width: 0.5),
+    border: Border.all(
+      color: Theme.of(
+        context,
+      ).colorScheme.outlineVariant.withValues(alpha: 0.3),
+      width: 0.5,
+    ),
   );
 
   static BoxDecoration interactive(BuildContext context) =>
@@ -187,7 +249,12 @@ class AppCardStyles {
         color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(AppRadius.md),
         boxShadow: AppShadows.card,
-        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant.withValues(alpha: 0.5), width: 0.5),
+        border: Border.all(
+          color: Theme.of(
+            context,
+          ).colorScheme.outlineVariant.withValues(alpha: 0.5),
+          width: 0.5,
+        ),
       ).copyWith(
         color: MaterialStateColor.resolveWith((states) {
           if (states.contains(MaterialState.hovered)) {
@@ -200,25 +267,43 @@ class AppCardStyles {
 
 // Input field styles
 class AppInputStyles {
-  static InputDecoration standard(BuildContext context, String label) => InputDecoration(
-    labelText: label,
-    labelStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
-    border: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(AppRadius.sm),
-      borderSide: BorderSide(color: Theme.of(context).colorScheme.outline, width: 1.5),
-    ),
-    enabledBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(AppRadius.sm),
-      borderSide: BorderSide(color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.5), width: 1),
-    ),
-    focusedBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(AppRadius.sm),
-      borderSide: BorderSide(color: Theme.of(context).colorScheme.primary, width: 2),
-    ),
-    errorBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(AppRadius.sm),
-      borderSide: BorderSide(color: Theme.of(context).colorScheme.error, width: 1.5),
-    ),
-    contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.md),
-  );
+  static InputDecoration standard(BuildContext context, String label) =>
+      InputDecoration(
+        labelText: label,
+        labelStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
+        ),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadius.sm),
+          borderSide: BorderSide(
+            color: Theme.of(context).colorScheme.outline,
+            width: 1.5,
+          ),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadius.sm),
+          borderSide: BorderSide(
+            color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.5),
+            width: 1,
+          ),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadius.sm),
+          borderSide: BorderSide(
+            color: Theme.of(context).colorScheme.primary,
+            width: 2,
+          ),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadius.sm),
+          borderSide: BorderSide(
+            color: Theme.of(context).colorScheme.error,
+            width: 1.5,
+          ),
+        ),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.md,
+          vertical: AppSpacing.md,
+        ),
+      );
 }

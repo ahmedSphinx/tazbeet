@@ -176,7 +176,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get focusAndRelaxation => 'Focus & Relaxation';
 
   @override
-  String get chooseBackgroundSound => 'Choose a background sound to help you concentrate or relax';
+  String get chooseBackgroundSound =>
+      'Choose a background sound to help you concentrate or relax';
 
   @override
   String get volume => 'Volume';
@@ -191,7 +192,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noCategoriesYet => 'No categories yet';
 
   @override
-  String get createCategoriesToOrganize => 'Create categories to organize your tasks';
+  String get createCategoriesToOrganize =>
+      'Create categories to organize your tasks';
 
   @override
   String get createCategory => 'Create Category';
@@ -378,7 +380,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get save => 'Save';
 
   @override
-  String get noCategoriesYetDescription => 'Create categories to organize your tasks';
+  String get noCategoriesYetDescription =>
+      'Create categories to organize your tasks';
 
   @override
   String get editButton => 'Edit';
@@ -396,7 +399,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emergencyMode => 'Emergency Mode';
 
   @override
-  String get activateEmergencyMode => 'Activate emergency mode to suspend all reminders and timers';
+  String get activateEmergencyMode =>
+      'Activate emergency mode to suspend all reminders and timers';
 
   @override
   String get emergencyModeActive => 'Emergency Mode Active';
@@ -408,7 +412,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emergencyModeInactive => 'Emergency Mode';
 
   @override
-  String get suspendRemindersTimers => 'Suspend all reminders and timers immediately';
+  String get suspendRemindersTimers =>
+      'Suspend all reminders and timers immediately';
 
   @override
   String get quickControls => 'Quick Controls';
@@ -440,7 +445,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noMoodEntriesYet => 'No mood entries yet';
 
   @override
-  String get startLoggingMoods => 'Start logging your moods to see your history';
+  String get startLoggingMoods =>
+      'Start logging your moods to see your history';
 
   @override
   String percent(int value) {
@@ -640,7 +646,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signInWithApple => 'Sign in with Apple';
 
   @override
-  String get termsAndPrivacy => 'By signing in, you agree to our Terms of Service and Privacy Policy';
+  String get termsAndPrivacy =>
+      'By signing in, you agree to our Terms of Service and Privacy Policy';
 
   @override
   String get moodTracking => 'Mood Tracking';
@@ -856,7 +863,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteSubtask => 'Delete Subtask';
 
   @override
-  String get confirmDeleteSubtask => 'Are you sure you want to delete this subtask?';
+  String get confirmDeleteSubtask =>
+      'Are you sure you want to delete this subtask?';
 
   @override
   String get collapse => 'Collapse';
@@ -943,7 +951,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pomodoroFocus => 'Pomodoro Focus';
 
   @override
-  String get pomodoroDescription => 'Choose a task to focus on and customize your session';
+  String get pomodoroDescription =>
+      'Choose a task to focus on and customize your session';
 
   @override
   String get sessionProgress => 'Session Progress';
@@ -976,7 +985,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noDateTasks => 'Tasks without a specific date';
 
   @override
-  String get receiveNotificationsForTasksAndReminders => 'Receive notifications for tasks and reminders';
+  String get receiveNotificationsForTasksAndReminders =>
+      'Receive notifications for tasks and reminders';
 
   @override
   String get playSoundForNotifications => 'Play sound for notifications';
@@ -1028,19 +1038,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get moodCheckInNotificationTitle => 'Mood Check-In';
 
   @override
-  String get moodCheckInNotificationBody => 'How are you feeling right now? Tap to record your mood.';
+  String get moodCheckInNotificationBody =>
+      'How are you feeling right now? Tap to record your mood.';
 
   @override
   String get testMoodNotificationTitle => 'Test Mood Notification';
 
   @override
-  String get testMoodNotificationBody => 'This is a test mood check-in notification.';
+  String get testMoodNotificationBody =>
+      'This is a test mood check-in notification.';
 
   @override
   String get testReminderIn10Seconds => 'Test Reminder in 10s';
 
   @override
-  String get testReminderScheduled => 'Test reminder scheduled for 10 seconds from now';
+  String get testReminderScheduled =>
+      'Test reminder scheduled for 10 seconds from now';
 
   @override
   String get upcoming => 'Upcoming';
@@ -1266,13 +1279,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get testingTips => 'Testing Tips';
 
   @override
-  String get grantNotificationPermissions => '1. Grant notification permissions when prompted';
+  String get grantNotificationPermissions =>
+      '1. Grant notification permissions when prompted';
 
   @override
-  String get keepAppInBackground => '2. Keep app in background after scheduling';
+  String get keepAppInBackground =>
+      '2. Keep app in background after scheduling';
 
   @override
-  String get checkHistoryAfterDelivery => '3. Check notification history after delivery';
+  String get checkHistoryAfterDelivery =>
+      '3. Check notification history after delivery';
 
   @override
   String get tryActionButtons => '4. Try action buttons on task notifications';
@@ -1281,19 +1297,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get testDNDMode => '5. Test DND mode in preferences';
 
   @override
-  String get notificationScheduledFor10Seconds => '⏰ Notification scheduled for 10 seconds';
+  String get notificationScheduledFor10Seconds =>
+      '⏰ Notification scheduled for 10 seconds';
 
   @override
-  String get taskNotificationIn15Seconds => '⏰ Task notification in 15 seconds (has action buttons!)';
+  String get taskNotificationIn15Seconds =>
+      '⏰ Task notification in 15 seconds (has action buttons!)';
 
   @override
   String get moodNotificationIn20Seconds => '⏰ Mood notification in 20 seconds';
 
   @override
-  String get highPriorityNotificationIn10Seconds => '⏰ High priority notification in 10 seconds';
+  String get highPriorityNotificationIn10Seconds =>
+      '⏰ High priority notification in 10 seconds';
 
   @override
-  String get lowPriorityNotificationIn10Seconds => '⏰ Low priority (silent) notification in 10 seconds';
+  String get lowPriorityNotificationIn10Seconds =>
+      '⏰ Low priority (silent) notification in 10 seconds';
 
   @override
   String get testNotificationTitle => '✅ Test Notification';
@@ -1368,7 +1388,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scheduledQuietHours => 'Scheduled Quiet Hours';
 
   @override
-  String get allowUrgentNotifications => 'Allow Urgent Notifications During DND';
+  String get allowUrgentNotifications =>
+      'Allow Urgent Notifications During DND';
 
   @override
   String get smartScheduling => 'Smart Scheduling';
@@ -1380,7 +1401,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get maxNotificationsPerHour => 'Max Notifications Per Hour';
 
   @override
-  String get minimumMinutesBetweenSameType => 'Minimum Minutes Between Same Type';
+  String get minimumMinutesBetweenSameType =>
+      'Minimum Minutes Between Same Type';
 
   @override
   String get groupSimilarNotifications => 'Group Similar Notifications';
@@ -1416,22 +1438,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get viewHistory => 'View History';
 
   @override
-  String get emergencyAlertsWillBypassQuietHours => 'Emergency alerts will bypass quiet hours';
+  String get emergencyAlertsWillBypassQuietHours =>
+      'Emergency alerts will bypass quiet hours';
 
   @override
-  String get intelligentNotificationManagement => 'Intelligent Notification Management';
+  String get intelligentNotificationManagement =>
+      'Intelligent Notification Management';
 
   @override
-  String get automaticallyOptimizeNotificationTiming => 'Automatically optimize notification timing to avoid interrupting you';
+  String get automaticallyOptimizeNotificationTiming =>
+      'Automatically optimize notification timing to avoid interrupting you';
 
   @override
-  String get combineNotificationsOfTheSameType => 'Combine notifications of the same type into groups';
+  String get combineNotificationsOfTheSameType =>
+      'Combine notifications of the same type into groups';
 
   @override
-  String get honorDeviceDoNotDisturbSettings => 'Honor device Do Not Disturb settings';
+  String get honorDeviceDoNotDisturbSettings =>
+      'Honor device Do Not Disturb settings';
 
   @override
-  String get customizeEachNotificationType => 'Customize each notification type';
+  String get customizeEachNotificationType =>
+      'Customize each notification type';
 
   @override
   String get disabled => 'Disabled';
@@ -1464,19 +1492,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deliveryTracking => 'Delivery Tracking';
 
   @override
-  String get trackWhenNotificationsAreDelivered => 'Track when notifications are delivered and opened';
+  String get trackWhenNotificationsAreDelivered =>
+      'Track when notifications are delivered and opened';
 
   @override
-  String get trackNotificationInteractionStatistics => 'Track notification interaction statistics';
+  String get trackNotificationInteractionStatistics =>
+      'Track notification interaction statistics';
 
   @override
-  String get learnFromYourBehaviorToOptimizeNotificationTiming => 'Learn from your behavior to optimize notification timing';
+  String get learnFromYourBehaviorToOptimizeNotificationTiming =>
+      'Learn from your behavior to optimize notification timing';
 
   @override
   String get moodCheckIn => 'Mood Check-in';
 
   @override
-  String get masterToggleForAllNotifications => 'Master toggle for all notifications';
+  String get masterToggleForAllNotifications =>
+      'Master toggle for all notifications';
 
   @override
   String get activeNotificationsMuted => 'Active - Notifications muted';
@@ -1512,13 +1544,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationPreferencesInfo => 'Notification Preferences Info';
 
   @override
-  String get notificationPreferencesInfoDetails => 'Configure how and when you receive notifications. Customize each notification type, set quiet hours, and control notification behavior.';
+  String get notificationPreferencesInfoDetails =>
+      'Configure how and when you receive notifications. Customize each notification type, set quiet hours, and control notification behavior.';
 
   @override
-  String get smartSchedulingInfo => 'Smart scheduling learns from your usage patterns to deliver notifications at optimal times.';
+  String get smartSchedulingInfo =>
+      'Smart scheduling learns from your usage patterns to deliver notifications at optimal times.';
 
   @override
-  String get dndInfo => 'Do Not Disturb mode silences all notifications except emergencies during specified hours.';
+  String get dndInfo =>
+      'Do Not Disturb mode silences all notifications except emergencies during specified hours.';
 
   @override
   String get manualDND => 'Manual DND';
@@ -1530,7 +1565,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resetSettings => 'Reset Settings';
 
   @override
-  String get resetSettingsConfirmation => 'Are you sure you want to reset all settings to default?';
+  String get resetSettingsConfirmation =>
+      'Are you sure you want to reset all settings to default?';
 
   @override
   String get searchSettings => 'Search Settings';
@@ -1542,7 +1578,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchSettingsHint => 'Search...';
 
   @override
-  String get increaseContrastForBetterVisibility => 'Increase contrast for better visibility';
+  String get increaseContrastForBetterVisibility =>
+      'Increase contrast for better visibility';
 
   @override
   String get taskCompletionSounds => 'Task Completion Sounds';
@@ -1551,7 +1588,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enableTaskCompletionSound => 'Enable Task Completion Sound';
 
   @override
-  String get playSoundWhenTasksAreCompleted => 'Play sound when tasks are completed';
+  String get playSoundWhenTasksAreCompleted =>
+      'Play sound when tasks are completed';
 
   @override
   String get soundSelection => 'Sound Selection';
@@ -1572,10 +1610,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get longBreakDuration => 'Long Break Duration';
 
   @override
-  String get helpImproveTheAppWithUsageData => 'Help improve the app with usage data';
+  String get helpImproveTheAppWithUsageData =>
+      'Help improve the app with usage data';
 
   @override
-  String get sendCrashReportsToHelpFixIssues => 'Send crash reports to help fix issues';
+  String get sendCrashReportsToHelpFixIssues =>
+      'Send crash reports to help fix issues';
 
   @override
   String get failedToCheckForUpdates => 'Failed to check for updates';

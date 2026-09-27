@@ -5,7 +5,11 @@ class RepeatConfigWidget extends StatefulWidget {
   final RepeatRule? initialRepeatRule;
   final Function(RepeatRule?) onRepeatRuleChanged;
 
-  const RepeatConfigWidget({super.key, this.initialRepeatRule, required this.onRepeatRuleChanged});
+  const RepeatConfigWidget({
+    super.key,
+    this.initialRepeatRule,
+    required this.onRepeatRuleChanged,
+  });
 
   @override
   State<RepeatConfigWidget> createState() => _RepeatConfigWidgetState();
@@ -36,7 +40,15 @@ class _RepeatConfigWidgetState extends State<RepeatConfigWidget> {
       _daysOfWeek = [DateTime.now().weekday % 7];
     }
 
-    final repeatRule = RepeatRule(frequency: _frequency, repeatType: _repeatType, daysOfWeek: _daysOfWeek, endDate: _endDate, repeatCount: _repeatCount, startDate: DateTime.now(), includeTime: _includeTime);
+    final repeatRule = RepeatRule(
+      frequency: _frequency,
+      repeatType: _repeatType,
+      daysOfWeek: _daysOfWeek,
+      endDate: _endDate,
+      repeatCount: _repeatCount,
+      startDate: DateTime.now(),
+      includeTime: _includeTime,
+    );
 
     widget.onRepeatRuleChanged(repeatRule);
   }
@@ -54,7 +66,10 @@ class _RepeatConfigWidgetState extends State<RepeatConfigWidget> {
         // Frequency Selection
         DropdownButtonFormField<RepeatFrequency>(
           value: _frequency,
-          decoration: const InputDecoration(labelText: 'Frequency', border: OutlineInputBorder()),
+          decoration: const InputDecoration(
+            labelText: 'Frequency',
+            border: OutlineInputBorder(),
+          ),
           items: RepeatFrequency.values.map((frequency) {
             String label;
             switch (frequency) {
@@ -87,7 +102,15 @@ class _RepeatConfigWidgetState extends State<RepeatConfigWidget> {
           Wrap(
             spacing: 8,
             children: List.generate(7, (index) {
-              final dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+              final dayNames = [
+                'Sun',
+                'Mon',
+                'Tue',
+                'Wed',
+                'Thu',
+                'Fri',
+                'Sat',
+              ];
               final isSelected = _daysOfWeek.contains(index);
 
               return FilterChip(
@@ -112,7 +135,10 @@ class _RepeatConfigWidgetState extends State<RepeatConfigWidget> {
         // Repeat Type Selection
         DropdownButtonFormField<RepeatType>(
           value: _repeatType,
-          decoration: const InputDecoration(labelText: 'Repeat Type', border: OutlineInputBorder()),
+          decoration: const InputDecoration(
+            labelText: 'Repeat Type',
+            border: OutlineInputBorder(),
+          ),
           items: RepeatType.values.map((repeatType) {
             String label;
             switch (repeatType) {
@@ -142,7 +168,13 @@ class _RepeatConfigWidgetState extends State<RepeatConfigWidget> {
         if (_repeatType == RepeatType.untilDate) ...[
           Row(
             children: [
-              Expanded(child: Text(_endDate == null ? 'No end date selected' : 'Ends on: ${_endDate!.toString().split(' ')[0]}')),
+              Expanded(
+                child: Text(
+                  _endDate == null
+                      ? 'No end date selected'
+                      : 'Ends on: ${_endDate!.toString().split(' ')[0]}',
+                ),
+              ),
               TextButton(
                 onPressed: () async {
                   final picked = await showDatePicker(
@@ -169,7 +201,10 @@ class _RepeatConfigWidgetState extends State<RepeatConfigWidget> {
         if (_repeatType == RepeatType.count) ...[
           TextFormField(
             initialValue: _repeatCount?.toString() ?? '',
-            decoration: const InputDecoration(labelText: 'Number of times', border: OutlineInputBorder()),
+            decoration: const InputDecoration(
+              labelText: 'Number of times',
+              border: OutlineInputBorder(),
+            ),
             keyboardType: TextInputType.number,
             onChanged: (value) {
               setState(() {
@@ -199,13 +234,26 @@ class _RepeatConfigWidgetState extends State<RepeatConfigWidget> {
         // Preview
         Container(
           padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.3), borderRadius: BorderRadius.circular(8)),
+          decoration: BoxDecoration(
+            color: theme.colorScheme.surfaceContainerHighest.withValues(
+              alpha: 0.3,
+            ),
+            borderRadius: BorderRadius.circular(8),
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Preview:', style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold)),
+              Text(
+                'Preview:',
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
               const SizedBox(height: 4),
-              Text(_getRepeatRuleDescription(), style: theme.textTheme.bodySmall),
+              Text(
+                _getRepeatRuleDescription(),
+                style: theme.textTheme.bodySmall,
+              ),
             ],
           ),
         ),
@@ -214,7 +262,15 @@ class _RepeatConfigWidgetState extends State<RepeatConfigWidget> {
   }
 
   String _getRepeatRuleDescription() {
-    final repeatRule = RepeatRule(frequency: _frequency, repeatType: _repeatType, daysOfWeek: _daysOfWeek, endDate: _endDate, repeatCount: _repeatCount, startDate: DateTime.now(), includeTime: _includeTime);
+    final repeatRule = RepeatRule(
+      frequency: _frequency,
+      repeatType: _repeatType,
+      daysOfWeek: _daysOfWeek,
+      endDate: _endDate,
+      repeatCount: _repeatCount,
+      startDate: DateTime.now(),
+      includeTime: _includeTime,
+    );
 
     return repeatRule.getDisplayText();
   }

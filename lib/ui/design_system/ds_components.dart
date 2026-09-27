@@ -22,21 +22,36 @@ class DSStatCard extends StatefulWidget {
   final VoidCallback? onTap;
   final String? semanticLabel;
 
-  const DSStatCard({super.key, required this.icon, required this.value, required this.label, required this.color, this.onTap, this.semanticLabel});
+  const DSStatCard({
+    super.key,
+    required this.icon,
+    required this.value,
+    required this.label,
+    required this.color,
+    this.onTap,
+    this.semanticLabel,
+  });
 
   @override
   State<DSStatCard> createState() => _DSStatCardState();
 }
 
-class _DSStatCardState extends State<DSStatCard> with SingleTickerProviderStateMixin {
+class _DSStatCardState extends State<DSStatCard>
+    with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _scaleAnimation;
 
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(duration: const Duration(milliseconds: 100), vsync: this);
-    _scaleAnimation = Tween<double>(begin: 1.0, end: 0.95).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
+    _controller = AnimationController(
+      duration: const Duration(milliseconds: 100),
+      vsync: this,
+    );
+    _scaleAnimation = Tween<double>(
+      begin: 1.0,
+      end: 0.95,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
   }
 
   @override
@@ -66,14 +81,18 @@ class _DSStatCardState extends State<DSStatCard> with SingleTickerProviderStateM
         onTap: widget.onTap,
         child: AnimatedBuilder(
           animation: _scaleAnimation,
-          builder: (context, child) => Transform.scale(scale: _scaleAnimation.value, child: child),
+          builder: (context, child) =>
+              Transform.scale(scale: _scaleAnimation.value, child: child),
           child: Container(
             padding: const EdgeInsets.all(DSSpacing.md),
             constraints: const BoxConstraints(minHeight: 120),
             decoration: BoxDecoration(
               color: widget.color.withValues(alpha: 0.08),
               borderRadius: DSBorderRadius.lgRadius,
-              border: Border.all(color: widget.color.withValues(alpha: 0.25), width: 1.5),
+              border: Border.all(
+                color: widget.color.withValues(alpha: 0.25),
+                width: 1.5,
+              ),
               boxShadow: DSElevation.getBoxShadow(context, DSElevation.level2),
             ),
             child: Column(
@@ -81,11 +100,18 @@ class _DSStatCardState extends State<DSStatCard> with SingleTickerProviderStateM
               children: [
                 Icon(widget.icon, color: widget.color, size: 32),
                 const SizedBox(height: DSSpacing.sm),
-                Text(widget.value, style: DSTypography.headline(context).copyWith(color: widget.color)),
+                Text(
+                  widget.value,
+                  style: DSTypography.headline(
+                    context,
+                  ).copyWith(color: widget.color),
+                ),
                 const SizedBox(height: DSSpacing.xs),
                 Text(
                   widget.label,
-                  style: DSTypography.label(context).copyWith(color: DSColors.getOnSurfaceColor(context)),
+                  style: DSTypography.label(
+                    context,
+                  ).copyWith(color: DSColors.getOnSurfaceColor(context)),
                   textAlign: TextAlign.center,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -112,7 +138,16 @@ class DSTaskCard extends StatelessWidget {
   final bool isSelected;
   final bool showDeleteButton;
 
-  const DSTaskCard({super.key, required this.task, this.onTap, this.onToggle, this.onDelete, this.onLongPress, this.isSelected = false, this.showDeleteButton = false});
+  const DSTaskCard({
+    super.key,
+    required this.task,
+    this.onTap,
+    this.onToggle,
+    this.onDelete,
+    this.onLongPress,
+    this.isSelected = false,
+    this.showDeleteButton = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -121,10 +156,15 @@ class DSTaskCard extends StatelessWidget {
 
     return Card(
       elevation: isSelected ? 4 : 1,
-      margin: const EdgeInsets.symmetric(horizontal: DSSpacing.md, vertical: DSSpacing.xs),
+      margin: const EdgeInsets.symmetric(
+        horizontal: DSSpacing.md,
+        vertical: DSSpacing.xs,
+      ),
       shape: RoundedRectangleBorder(
         borderRadius: DSBorderRadius.mdRadius,
-        side: isSelected ? BorderSide(color: Theme.of(context).colorScheme.primary, width: 2) : BorderSide.none,
+        side: isSelected
+            ? BorderSide(color: Theme.of(context).colorScheme.primary, width: 2)
+            : BorderSide.none,
       ),
       child: InkWell(
         onTap: onTap,
@@ -139,7 +179,11 @@ class DSTaskCard extends StatelessWidget {
               const SizedBox(width: DSSpacing.md),
 
               // Checkbox
-              Checkbox(value: task.isCompleted, onChanged: (_) => onToggle?.call(), shape: const CircleBorder()),
+              Checkbox(
+                value: task.isCompleted,
+                onChanged: (_) => onToggle?.call(),
+                shape: const CircleBorder(),
+              ),
               const SizedBox(width: DSSpacing.sm),
 
               // Task Content
@@ -149,9 +193,14 @@ class DSTaskCard extends StatelessWidget {
                   children: [
                     Text(
                       task.title,
-                      style: DSTypography.body(
-                        context,
-                      ).copyWith(decoration: task.isCompleted ? TextDecoration.lineThrough : null, color: task.isCompleted ? DSColors.getOnSurfaceColor(context, opacity: 0.6) : DSColors.getOnSurfaceColor(context)),
+                      style: DSTypography.body(context).copyWith(
+                        decoration: task.isCompleted
+                            ? TextDecoration.lineThrough
+                            : null,
+                        color: task.isCompleted
+                            ? DSColors.getOnSurfaceColor(context, opacity: 0.6)
+                            : DSColors.getOnSurfaceColor(context),
+                      ),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -159,9 +208,18 @@ class DSTaskCard extends StatelessWidget {
                       const SizedBox(height: DSSpacing.xs),
                       Row(
                         children: [
-                          Icon(Icons.calendar_today, size: 14, color: priorityColor),
+                          Icon(
+                            Icons.calendar_today,
+                            size: 14,
+                            color: priorityColor,
+                          ),
                           const SizedBox(width: DSSpacing.xs),
-                          Text(_formatDate(task.dueDate!), style: DSTypography.caption(context).copyWith(color: priorityColor)),
+                          Text(
+                            _formatDate(task.dueDate!),
+                            style: DSTypography.caption(
+                              context,
+                            ).copyWith(color: priorityColor),
+                          ),
                         ],
                       ),
                     ],
@@ -171,11 +229,19 @@ class DSTaskCard extends StatelessWidget {
 
               // Priority Badge
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: DSSpacing.sm, vertical: DSSpacing.xs),
-                decoration: BoxDecoration(color: priorityColor.withValues(alpha: 0.15), borderRadius: DSBorderRadius.smRadius),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: DSSpacing.sm,
+                  vertical: DSSpacing.xs,
+                ),
+                decoration: BoxDecoration(
+                  color: priorityColor.withValues(alpha: 0.15),
+                  borderRadius: DSBorderRadius.smRadius,
+                ),
                 child: Text(
                   task.priority.name.toUpperCase(),
-                  style: DSTypography.caption(context).copyWith(color: priorityColor, fontWeight: FontWeight.w600),
+                  style: DSTypography.caption(
+                    context,
+                  ).copyWith(color: priorityColor, fontWeight: FontWeight.w600),
                 ),
               ),
 
@@ -187,7 +253,10 @@ class DSTaskCard extends StatelessWidget {
                   onPressed: onDelete,
                   color: Colors.red,
                   tooltip: 'Delete task',
-                  constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+                  constraints: const BoxConstraints(
+                    minWidth: 40,
+                    minHeight: 40,
+                  ),
                   padding: const EdgeInsets.all(DSSpacing.xs),
                 ),
               ],
@@ -220,7 +289,12 @@ class DSPriorityIndicator extends StatelessWidget {
   final double width;
   final double height;
 
-  const DSPriorityIndicator({super.key, required this.priority, this.width = 4, this.height = 40});
+  const DSPriorityIndicator({
+    super.key,
+    required this.priority,
+    this.width = 4,
+    this.height = 40,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -230,7 +304,10 @@ class DSPriorityIndicator extends StatelessWidget {
     return Container(
       width: width,
       height: height,
-      decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(width / 2)),
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(width / 2),
+      ),
     );
   }
 }
@@ -247,7 +324,15 @@ class DSCategoryChip extends StatelessWidget {
   final bool isSelected;
   final VoidCallback onTap;
 
-  const DSCategoryChip({super.key, required this.id, required this.label, required this.icon, required this.color, required this.isSelected, required this.onTap});
+  const DSCategoryChip({
+    super.key,
+    required this.id,
+    required this.label,
+    required this.icon,
+    required this.color,
+    required this.isSelected,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -262,11 +347,22 @@ class DSCategoryChip extends StatelessWidget {
           label: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 18, color: isSelected ? theme.colorScheme.onPrimaryContainer : color),
+              Icon(
+                icon,
+                size: 18,
+                color: isSelected
+                    ? theme.colorScheme.onPrimaryContainer
+                    : color,
+              ),
               const SizedBox(width: DSSpacing.sm),
               Text(
                 label,
-                style: DSTypography.body(context).copyWith(color: isSelected ? theme.colorScheme.onPrimaryContainer : theme.colorScheme.onSurface, fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal),
+                style: DSTypography.body(context).copyWith(
+                  color: isSelected
+                      ? theme.colorScheme.onPrimaryContainer
+                      : theme.colorScheme.onSurface,
+                  fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
+                ),
               ),
             ],
           ),
@@ -275,8 +371,16 @@ class DSCategoryChip extends StatelessWidget {
           showCheckmark: false,
           backgroundColor: color.withValues(alpha: 0.12),
           selectedColor: theme.colorScheme.primaryContainer,
-          side: BorderSide(color: isSelected ? theme.colorScheme.primary : color.withValues(alpha: 0.25), width: isSelected ? 2 : 1),
-          padding: const EdgeInsets.symmetric(horizontal: DSSpacing.md, vertical: DSSpacing.sm),
+          side: BorderSide(
+            color: isSelected
+                ? theme.colorScheme.primary
+                : color.withValues(alpha: 0.25),
+            width: isSelected ? 2 : 1,
+          ),
+          padding: const EdgeInsets.symmetric(
+            horizontal: DSSpacing.md,
+            vertical: DSSpacing.sm,
+          ),
         ),
       ),
     );
@@ -293,7 +397,13 @@ class DSEnhancedFAB extends StatelessWidget {
   final String? label;
   final String tooltip;
 
-  const DSEnhancedFAB({super.key, required this.onPressed, this.icon = Icons.add, this.label, this.tooltip = 'Add'});
+  const DSEnhancedFAB({
+    super.key,
+    required this.onPressed,
+    this.icon = Icons.add,
+    this.label,
+    this.tooltip = 'Add',
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -305,7 +415,13 @@ class DSEnhancedFAB extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           borderRadius: DSBorderRadius.lgRadius,
-          boxShadow: [BoxShadow(color: theme.colorScheme.primary.withValues(alpha: 0.4), blurRadius: 16, offset: const Offset(0, 8))],
+          boxShadow: [
+            BoxShadow(
+              color: theme.colorScheme.primary.withValues(alpha: 0.4),
+              blurRadius: 16,
+              offset: const Offset(0, 8),
+            ),
+          ],
         ),
         child: label != null
             ? FloatingActionButton.extended(
@@ -313,12 +429,20 @@ class DSEnhancedFAB extends StatelessWidget {
                 icon: Icon(icon, size: 24),
                 label: Text(
                   label!,
-                  style: DSTypography.body(context).copyWith(color: theme.colorScheme.onPrimary, fontWeight: FontWeight.w600),
+                  style: DSTypography.body(context).copyWith(
+                    color: theme.colorScheme.onPrimary,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
                 elevation: DSElevation.level4,
                 tooltip: tooltip,
               )
-            : FloatingActionButton(onPressed: onPressed, elevation: DSElevation.level4, tooltip: tooltip, child: Icon(icon, size: 28)),
+            : FloatingActionButton(
+                onPressed: onPressed,
+                elevation: DSElevation.level4,
+                tooltip: tooltip,
+                child: Icon(icon, size: 28),
+              ),
       ),
     );
   }
@@ -335,29 +459,56 @@ class DSSectionHeader extends StatelessWidget {
   final VoidCallback? onActionTap;
   final IconData? actionIcon;
 
-  const DSSectionHeader({super.key, required this.title, this.icon, this.badge, this.onActionTap, this.actionIcon});
+  const DSSectionHeader({
+    super.key,
+    required this.title,
+    this.icon,
+    this.badge,
+    this.onActionTap,
+    this.actionIcon,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: DSSpacing.md, vertical: DSSpacing.sm),
+      padding: const EdgeInsets.symmetric(
+        horizontal: DSSpacing.md,
+        vertical: DSSpacing.sm,
+      ),
       child: Row(
         children: [
-          if (icon != null) ...[Icon(icon, size: 20, color: Theme.of(context).colorScheme.primary), const SizedBox(width: DSSpacing.sm)],
+          if (icon != null) ...[
+            Icon(icon, size: 20, color: Theme.of(context).colorScheme.primary),
+            const SizedBox(width: DSSpacing.sm),
+          ],
           Text(title, style: DSTypography.subtitle(context)),
           if (badge != null) ...[
             const SizedBox(width: DSSpacing.sm),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: DSSpacing.sm, vertical: DSSpacing.xs),
-              decoration: BoxDecoration(color: Theme.of(context).colorScheme.primaryContainer, borderRadius: DSBorderRadius.fullRadius),
+              padding: const EdgeInsets.symmetric(
+                horizontal: DSSpacing.sm,
+                vertical: DSSpacing.xs,
+              ),
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.primaryContainer,
+                borderRadius: DSBorderRadius.fullRadius,
+              ),
               child: Text(
                 badge!,
-                style: DSTypography.caption(context).copyWith(color: Theme.of(context).colorScheme.onPrimaryContainer, fontWeight: FontWeight.w600),
+                style: DSTypography.caption(context).copyWith(
+                  color: Theme.of(context).colorScheme.onPrimaryContainer,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
           ],
           const Spacer(),
-          if (onActionTap != null && actionIcon != null) IconButton(icon: Icon(actionIcon, size: 20), onPressed: onActionTap, tooltip: 'Action'),
+          if (onActionTap != null && actionIcon != null)
+            IconButton(
+              icon: Icon(actionIcon, size: 20),
+              onPressed: onActionTap,
+              tooltip: 'Action',
+            ),
         ],
       ),
     );
@@ -375,7 +526,14 @@ class DSEmptyState extends StatelessWidget {
   final String? actionLabel;
   final VoidCallback? onAction;
 
-  const DSEmptyState({super.key, required this.icon, required this.title, required this.message, this.actionLabel, this.onAction});
+  const DSEmptyState({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.message,
+    this.actionLabel,
+    this.onAction,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -387,14 +545,27 @@ class DSEmptyState extends StatelessWidget {
           children: [
             Icon(icon, size: 64, color: Theme.of(context).colorScheme.outline),
             const SizedBox(height: DSSpacing.md),
-            Text(title, style: DSTypography.subtitle(context), textAlign: TextAlign.center),
+            Text(
+              title,
+              style: DSTypography.subtitle(context),
+              textAlign: TextAlign.center,
+            ),
             const SizedBox(height: DSSpacing.sm),
             Text(
               message,
-              style: DSTypography.body(context).copyWith(color: DSColors.getOnSurfaceColor(context, opacity: 0.7)),
+              style: DSTypography.body(context).copyWith(
+                color: DSColors.getOnSurfaceColor(context, opacity: 0.7),
+              ),
               textAlign: TextAlign.center,
             ),
-            if (actionLabel != null && onAction != null) ...[const SizedBox(height: DSSpacing.lg), ElevatedButton.icon(onPressed: onAction, icon: const Icon(Icons.add), label: Text(actionLabel!))],
+            if (actionLabel != null && onAction != null) ...[
+              const SizedBox(height: DSSpacing.lg),
+              ElevatedButton.icon(
+                onPressed: onAction,
+                icon: const Icon(Icons.add),
+                label: Text(actionLabel!),
+              ),
+            ],
           ],
         );
 

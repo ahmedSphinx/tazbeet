@@ -176,7 +176,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get focusAndRelaxation => 'التركيز والاسترخاء';
 
   @override
-  String get chooseBackgroundSound => 'اختر صوت خلفية لمساعدتك على التركيز أو الاسترخاء';
+  String get chooseBackgroundSound =>
+      'اختر صوت خلفية لمساعدتك على التركيز أو الاسترخاء';
 
   @override
   String get volume => 'مستوى الصوت';
@@ -396,7 +397,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get emergencyMode => 'وضع الطوارئ';
 
   @override
-  String get activateEmergencyMode => 'تفعيل وضع الطوارئ لتعليق جميع التذكيرات والمؤقتات';
+  String get activateEmergencyMode =>
+      'تفعيل وضع الطوارئ لتعليق جميع التذكيرات والمؤقتات';
 
   @override
   String get emergencyModeActive => 'وضع الطوارئ نشط';
@@ -640,7 +642,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get signInWithApple => 'تسجيل الدخول باستخدام آبل';
 
   @override
-  String get termsAndPrivacy => 'بتسجيل الدخول، أنت توافق على شروط الخدمة وسياسة الخصوصية الخاصة بنا';
+  String get termsAndPrivacy =>
+      'بتسجيل الدخول، أنت توافق على شروط الخدمة وسياسة الخصوصية الخاصة بنا';
 
   @override
   String get moodTracking => 'تتبع الحالة المزاجية';
@@ -767,13 +770,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get analytics => 'التحليلات';
 
   @override
-  String get helpImproveApp => 'مساعدة في تحسين التطبيق من خلال بيانات الاستخدام';
+  String get helpImproveApp =>
+      'مساعدة في تحسين التطبيق من خلال بيانات الاستخدام';
 
   @override
   String get crashReporting => 'تقارير الأعطال';
 
   @override
-  String get sendCrashReports => 'إرسال تقارير الأعطال للمساعدة في إصلاح المشكلات';
+  String get sendCrashReports =>
+      'إرسال تقارير الأعطال للمساعدة في إصلاح المشكلات';
 
   @override
   String get language => 'اللغة';
@@ -976,7 +981,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noDateTasks => 'مهمات بدون تاريخ محدد';
 
   @override
-  String get receiveNotificationsForTasksAndReminders => 'تلقي إشعارات للمهام والتذكيرات';
+  String get receiveNotificationsForTasksAndReminders =>
+      'تلقي إشعارات للمهام والتذكيرات';
 
   @override
   String get playSoundForNotifications => 'تشغيل صوت للإشعارات';
@@ -1040,7 +1046,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get testReminderIn10Seconds => 'اختبار تذكير في 10 ثواني';
 
   @override
-  String get testReminderScheduled => 'تم جدولة تذكير الاختبار لمدة 10 ثواني من الآن';
+  String get testReminderScheduled =>
+      'تم جدولة تذكير الاختبار لمدة 10 ثواني من الآن';
 
   @override
   String get upcoming => 'قادم';
@@ -1266,13 +1273,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get testingTips => 'نصائح الاختبار';
 
   @override
-  String get grantNotificationPermissions => '1. امنح أذونات الإشعارات عند المطالبة';
+  String get grantNotificationPermissions =>
+      '1. امنح أذونات الإشعارات عند المطالبة';
 
   @override
   String get keepAppInBackground => '2. احتفظ بالتطبيق في الخلفية بعد الجدولة';
 
   @override
-  String get checkHistoryAfterDelivery => '3. تحقق من سجل الإشعارات بعد التسليم';
+  String get checkHistoryAfterDelivery =>
+      '3. تحقق من سجل الإشعارات بعد التسليم';
 
   @override
   String get tryActionButtons => '4. جرب أزرار الإجراءات في إشعارات المهام';
@@ -1281,19 +1290,23 @@ class AppLocalizationsAr extends AppLocalizations {
   String get testDNDMode => '5. اختبر وضع عدم الإزعاج في التفضيلات';
 
   @override
-  String get notificationScheduledFor10Seconds => '⏰ تم جدولة الإشعار لمدة 10 ثوانٍ';
+  String get notificationScheduledFor10Seconds =>
+      '⏰ تم جدولة الإشعار لمدة 10 ثوانٍ';
 
   @override
-  String get taskNotificationIn15Seconds => '⏰ إشعار المهمة خلال 15 ثانية (يحتوي على أزرار إجراءات!)';
+  String get taskNotificationIn15Seconds =>
+      '⏰ إشعار المهمة خلال 15 ثانية (يحتوي على أزرار إجراءات!)';
 
   @override
   String get moodNotificationIn20Seconds => '⏰ إشعار المزاج خلال 20 ثانية';
 
   @override
-  String get highPriorityNotificationIn10Seconds => '⏰ إشعار عالي الأولوية خلال 10 ثوانٍ';
+  String get highPriorityNotificationIn10Seconds =>
+      '⏰ إشعار عالي الأولوية خلال 10 ثوانٍ';
 
   @override
-  String get lowPriorityNotificationIn10Seconds => '⏰ إشعار منخفض الأولوية (صامت) خلال 10 ثوانٍ';
+  String get lowPriorityNotificationIn10Seconds =>
+      '⏰ إشعار منخفض الأولوية (صامت) خلال 10 ثوانٍ';
 
   @override
   String get testNotificationTitle => '✅ إشعار اختباري';
@@ -1368,7 +1381,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get scheduledQuietHours => 'ساعات الهدوء المجدولة';
 
   @override
-  String get allowUrgentNotifications => 'السماح بالإشعارات العاجلة أثناء عدم الإزعاج';
+  String get allowUrgentNotifications =>
+      'السماح بالإشعارات العاجلة أثناء عدم الإزعاج';
 
   @override
   String get smartScheduling => 'الجدولة الذكية';
@@ -1380,7 +1394,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get maxNotificationsPerHour => 'الحد الأقصى للإشعارات في الساعة';
 
   @override
-  String get minimumMinutesBetweenSameType => 'الحد الأدنى من الدقائق بين نفس النوع';
+  String get minimumMinutesBetweenSameType =>
+      'الحد الأدنى من الدقائق بين نفس النوع';
 
   @override
   String get groupSimilarNotifications => 'تجميع الإشعارات المتشابهة';
@@ -1416,19 +1431,23 @@ class AppLocalizationsAr extends AppLocalizations {
   String get viewHistory => 'عرض السجل';
 
   @override
-  String get emergencyAlertsWillBypassQuietHours => 'تنبيهات الطوارئ ستتجاوز ساعات الهدوء';
+  String get emergencyAlertsWillBypassQuietHours =>
+      'تنبيهات الطوارئ ستتجاوز ساعات الهدوء';
 
   @override
   String get intelligentNotificationManagement => 'إدارة الإشعارات الذكية';
 
   @override
-  String get automaticallyOptimizeNotificationTiming => 'تحسين توقيت الإشعارات تلقائيًا لتجنب مقاطعتك';
+  String get automaticallyOptimizeNotificationTiming =>
+      'تحسين توقيت الإشعارات تلقائيًا لتجنب مقاطعتك';
 
   @override
-  String get combineNotificationsOfTheSameType => 'دمج الإشعارات من نفس النوع في مجموعات';
+  String get combineNotificationsOfTheSameType =>
+      'دمج الإشعارات من نفس النوع في مجموعات';
 
   @override
-  String get honorDeviceDoNotDisturbSettings => 'احترام إعدادات عدم الإزعاج للجهاز';
+  String get honorDeviceDoNotDisturbSettings =>
+      'احترام إعدادات عدم الإزعاج للجهاز';
 
   @override
   String get customizeEachNotificationType => 'تخصيص كل نوع إشعار';
@@ -1464,19 +1483,23 @@ class AppLocalizationsAr extends AppLocalizations {
   String get deliveryTracking => 'تتبع التسليم';
 
   @override
-  String get trackWhenNotificationsAreDelivered => 'تتبع متى يتم تسليم الإشعارات وفتحها';
+  String get trackWhenNotificationsAreDelivered =>
+      'تتبع متى يتم تسليم الإشعارات وفتحها';
 
   @override
-  String get trackNotificationInteractionStatistics => 'تتبع إحصائيات تفاعل الإشعارات';
+  String get trackNotificationInteractionStatistics =>
+      'تتبع إحصائيات تفاعل الإشعارات';
 
   @override
-  String get learnFromYourBehaviorToOptimizeNotificationTiming => 'التعلم من سلوكك لتحسين توقيت الإشعارات';
+  String get learnFromYourBehaviorToOptimizeNotificationTiming =>
+      'التعلم من سلوكك لتحسين توقيت الإشعارات';
 
   @override
   String get moodCheckIn => 'تسجيل المزاج';
 
   @override
-  String get masterToggleForAllNotifications => 'التبديل الرئيسي لجميع الإشعارات';
+  String get masterToggleForAllNotifications =>
+      'التبديل الرئيسي لجميع الإشعارات';
 
   @override
   String get activeNotificationsMuted => 'نشط - الإشعارات مكتومة';
@@ -1512,13 +1535,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notificationPreferencesInfo => 'معلومات تفضيلات الإشعارات';
 
   @override
-  String get notificationPreferencesInfoDetails => 'قم بتكوين كيفية ووقت استلام الإشعارات. خصص كل نوع إشعار، وعيّن ساعات الهدوء، وتحكم في سلوك الإشعارات.';
+  String get notificationPreferencesInfoDetails =>
+      'قم بتكوين كيفية ووقت استلام الإشعارات. خصص كل نوع إشعار، وعيّن ساعات الهدوء، وتحكم في سلوك الإشعارات.';
 
   @override
-  String get smartSchedulingInfo => 'تتعلم الجدولة الذكية من أنماط استخدامك لتقديم الإشعارات في الأوقات المثلى.';
+  String get smartSchedulingInfo =>
+      'تتعلم الجدولة الذكية من أنماط استخدامك لتقديم الإشعارات في الأوقات المثلى.';
 
   @override
-  String get dndInfo => 'يُسكت وضع عدم الإزعاج جميع الإشعارات باستثناء حالات الطوارئ خلال الساعات المحددة.';
+  String get dndInfo =>
+      'يُسكت وضع عدم الإزعاج جميع الإشعارات باستثناء حالات الطوارئ خلال الساعات المحددة.';
 
   @override
   String get manualDND => 'عدم الإزعاج اليدوي';
@@ -1530,7 +1556,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get resetSettings => 'إعادة تعيين الإعدادات';
 
   @override
-  String get resetSettingsConfirmation => 'هل أنت متأكد أنك تريد إعادة تعيين جميع الإعدادات إلى الافتراضية؟';
+  String get resetSettingsConfirmation =>
+      'هل أنت متأكد أنك تريد إعادة تعيين جميع الإعدادات إلى الافتراضية؟';
 
   @override
   String get searchSettings => 'البحث في الإعدادات';
@@ -1572,10 +1599,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get longBreakDuration => 'مدة الاستراحة الطويلة';
 
   @override
-  String get helpImproveTheAppWithUsageData => 'ساعد في تحسين التطبيق ببيانات الاستخدام';
+  String get helpImproveTheAppWithUsageData =>
+      'ساعد في تحسين التطبيق ببيانات الاستخدام';
 
   @override
-  String get sendCrashReportsToHelpFixIssues => 'إرسال تقارير الأعطال للمساعدة في إصلاح المشاكل';
+  String get sendCrashReportsToHelpFixIssues =>
+      'إرسال تقارير الأعطال للمساعدة في إصلاح المشاكل';
 
   @override
   String get failedToCheckForUpdates => 'فشل التحقق من التحديثات';

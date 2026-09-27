@@ -93,7 +93,10 @@ class MoodBloc extends Bloc<MoodEvent, MoodState> {
     }
   }
 
-  Future<void> _onLoadMoodStatistics(LoadMoodStatistics event, Emitter<MoodState> emit) async {
+  Future<void> _onLoadMoodStatistics(
+    LoadMoodStatistics event,
+    Emitter<MoodState> emit,
+  ) async {
     emit(MoodLoading());
     try {
       final statistics = await moodRepository.getMoodStatistics();
@@ -103,7 +106,10 @@ class MoodBloc extends Bloc<MoodEvent, MoodState> {
     }
   }
 
-  Future<void> _onLoadMoodTrends(LoadMoodTrends event, Emitter<MoodState> emit) async {
+  Future<void> _onLoadMoodTrends(
+    LoadMoodTrends event,
+    Emitter<MoodState> emit,
+  ) async {
     emit(MoodLoading());
     try {
       final trends = await moodRepository.getMoodTrends(event.days);
@@ -113,18 +119,25 @@ class MoodBloc extends Bloc<MoodEvent, MoodState> {
     }
   }
 
-  Future<void> _onMoodCheckInTriggered(MoodCheckInTriggered event, Emitter<MoodState> emit) async {
+  Future<void> _onMoodCheckInTriggered(
+    MoodCheckInTriggered event,
+    Emitter<MoodState> emit,
+  ) async {
     // This event is primarily for navigation purposes
     // The actual navigation should be handled by the UI layer
     // We can emit a state to indicate check-in was triggered
     emit(MoodCheckInTriggeredState(event.triggerTime));
   }
 
-  Future<void> _onQuickAddMood(QuickAddMood event, Emitter<MoodState> emit) async {
+  Future<void> _onQuickAddMood(
+    QuickAddMood event,
+    Emitter<MoodState> emit,
+  ) async {
     try {
       final now = DateTime.now();
       // Use timestamp + microseconds + random to avoid ID collisions
-      final newId = '${now.millisecondsSinceEpoch}_${now.microsecond}_${now.hashCode.abs() % 10000}';
+      final newId =
+          '${now.millisecondsSinceEpoch}_${now.microsecond}_${now.hashCode.abs() % 10000}';
       final mood = Mood(
         id: newId,
         level: event.level,
@@ -147,7 +160,9 @@ class MoodBloc extends Bloc<MoodEvent, MoodState> {
         try {
           await _dataSyncService.syncToFirestore(user.uid);
         } catch (e) {
-          AppLogging.logInfo('Failed to sync quick mood addition to Firestore: $e');
+          AppLogging.logInfo(
+            'Failed to sync quick mood addition to Firestore: $e',
+          );
         }
       }
     } catch (e) {

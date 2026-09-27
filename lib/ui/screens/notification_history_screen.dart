@@ -12,7 +12,8 @@ class NotificationHistoryScreen extends StatefulWidget {
   const NotificationHistoryScreen({super.key});
 
   @override
-  State<NotificationHistoryScreen> createState() => _NotificationHistoryScreenState();
+  State<NotificationHistoryScreen> createState() =>
+      _NotificationHistoryScreenState();
 }
 
 class _NotificationHistoryScreenState extends State<NotificationHistoryScreen> {
@@ -23,7 +24,9 @@ class _NotificationHistoryScreenState extends State<NotificationHistoryScreen> {
   void initState() {
     super.initState();
     // Load notification history and analytics when screen opens
-    context.read<NotificationBloc>().add(const LoadNotificationHistory(days: 30));
+    context.read<NotificationBloc>().add(
+      const LoadNotificationHistory(days: 30),
+    );
     context.read<NotificationBloc>().add(const LoadNotificationAnalytics(7));
   }
 
@@ -40,7 +43,12 @@ class _NotificationHistoryScreenState extends State<NotificationHistoryScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.notificationHistory, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+        title: Text(
+          l10n.notificationHistory,
+          style: theme.textTheme.titleMedium?.copyWith(
+            fontWeight: FontWeight.bold,
+          ),
+        ),
         actions: [
           IconButton(
             icon: const Icon(Icons.filter_list),
@@ -51,7 +59,11 @@ class _NotificationHistoryScreenState extends State<NotificationHistoryScreen> {
             },
             tooltip: l10n.filters,
           ),
-          IconButton(icon: const Icon(Icons.delete_sweep), onPressed: () => _showClearHistoryDialog(context), tooltip: 'Clear History'),
+          IconButton(
+            icon: const Icon(Icons.delete_sweep),
+            onPressed: () => _showClearHistoryDialog(context),
+            tooltip: 'Clear History',
+          ),
         ],
       ),
       body: BlocBuilder<NotificationBloc, NotificationState>(
@@ -71,7 +83,9 @@ class _NotificationHistoryScreenState extends State<NotificationHistoryScreen> {
                   const SizedBox(height: 16),
                   ElevatedButton(
                     onPressed: () {
-                      context.read<NotificationBloc>().add(const LoadNotificationHistory());
+                      context.read<NotificationBloc>().add(
+                        const LoadNotificationHistory(),
+                      );
                     },
                     child: const Text('Retry'),
                   ),
@@ -103,14 +117,20 @@ class _NotificationHistoryScreenState extends State<NotificationHistoryScreen> {
                               icon: const Icon(Icons.clear),
                               onPressed: () {
                                 _searchController.clear();
-                                context.read<NotificationBloc>().add(const SearchNotifications(''));
+                                context.read<NotificationBloc>().add(
+                                  const SearchNotifications(''),
+                                );
                               },
                             )
                           : null,
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                     ),
                     onChanged: (query) {
-                      context.read<NotificationBloc>().add(SearchNotifications(query));
+                      context.read<NotificationBloc>().add(
+                        SearchNotifications(query),
+                      );
                     },
                   ),
                 ),
@@ -132,9 +152,20 @@ class _NotificationHistoryScreenState extends State<NotificationHistoryScreen> {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Icon(Icons.notifications_none, size: 64, color: theme.colorScheme.outline),
+                            Icon(
+                              Icons.notifications_none,
+                              size: 64,
+                              color: theme.colorScheme.outline,
+                            ),
                             const SizedBox(height: 16),
-                            Text(state.searchQuery != null ? 'No notifications match your search' : 'No notifications yet', style: theme.textTheme.bodyLarge?.copyWith(color: theme.colorScheme.outline)),
+                            Text(
+                              state.searchQuery != null
+                                  ? 'No notifications match your search'
+                                  : 'No notifications yet',
+                              style: theme.textTheme.bodyLarge?.copyWith(
+                                color: theme.colorScheme.outline,
+                              ),
+                            ),
                           ],
                         ),
                       )
@@ -161,11 +192,17 @@ class _NotificationHistoryScreenState extends State<NotificationHistoryScreen> {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16),
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(color: Theme.of(context).colorScheme.surfaceVariant.withOpacity(0.3), borderRadius: BorderRadius.circular(12)),
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.surfaceVariant.withOpacity(0.3),
+        borderRadius: BorderRadius.circular(12),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(l10n.filterByType, style: Theme.of(context).textTheme.titleSmall),
+          Text(
+            l10n.filterByType,
+            style: Theme.of(context).textTheme.titleSmall,
+          ),
           const SizedBox(height: 8),
           Wrap(
             spacing: 8,
@@ -174,7 +211,9 @@ class _NotificationHistoryScreenState extends State<NotificationHistoryScreen> {
                 label: Text(l10n.allLabel),
                 selected: state.activeFilter == null,
                 onSelected: (_) {
-                  context.read<NotificationBloc>().add(const FilterNotificationsByType(null));
+                  context.read<NotificationBloc>().add(
+                    const FilterNotificationsByType(null),
+                  );
                 },
               ),
               ...NotificationType.values.map((type) {
@@ -182,14 +221,19 @@ class _NotificationHistoryScreenState extends State<NotificationHistoryScreen> {
                   label: Text(_getTypeLabel(type)),
                   selected: state.activeFilter == type,
                   onSelected: (_) {
-                    context.read<NotificationBloc>().add(FilterNotificationsByType(type));
+                    context.read<NotificationBloc>().add(
+                      FilterNotificationsByType(type),
+                    );
                   },
                 );
               }),
             ],
           ),
           const SizedBox(height: 16),
-          Text(l10n.filterByStatus, style: Theme.of(context).textTheme.titleSmall),
+          Text(
+            l10n.filterByStatus,
+            style: Theme.of(context).textTheme.titleSmall,
+          ),
           const SizedBox(height: 8),
           Wrap(
             spacing: 8,
@@ -198,7 +242,9 @@ class _NotificationHistoryScreenState extends State<NotificationHistoryScreen> {
                 label: const Text('All'),
                 selected: state.statusFilter == null,
                 onSelected: (_) {
-                  context.read<NotificationBloc>().add(const FilterNotificationsByStatus(null));
+                  context.read<NotificationBloc>().add(
+                    const FilterNotificationsByStatus(null),
+                  );
                 },
               ),
               ...NotificationDeliveryStatus.values.map((status) {
@@ -206,7 +252,9 @@ class _NotificationHistoryScreenState extends State<NotificationHistoryScreen> {
                   label: Text(_getStatusLabel(status)),
                   selected: state.statusFilter == status,
                   onSelected: (_) {
-                    context.read<NotificationBloc>().add(FilterNotificationsByStatus(status));
+                    context.read<NotificationBloc>().add(
+                      FilterNotificationsByStatus(status),
+                    );
                   },
                 );
               }),
@@ -217,16 +265,27 @@ class _NotificationHistoryScreenState extends State<NotificationHistoryScreen> {
     );
   }
 
-  Widget _buildAnalyticsSummary(Map<String, dynamic> analytics, ThemeData theme) {
-    final deliveryRate = ((analytics['deliveryRate'] ?? 0.0) * 100).toStringAsFixed(1);
+  Widget _buildAnalyticsSummary(
+    Map<String, dynamic> analytics,
+    ThemeData theme,
+  ) {
+    final deliveryRate = ((analytics['deliveryRate'] ?? 0.0) * 100)
+        .toStringAsFixed(1);
     final openRate = ((analytics['openRate'] ?? 0.0) * 100).toStringAsFixed(1);
-    final actionRate = ((analytics['actionRate'] ?? 0.0) * 100).toStringAsFixed(1);
+    final actionRate = ((analytics['actionRate'] ?? 0.0) * 100).toStringAsFixed(
+      1,
+    );
     final l10n = AppLocalizations.of(context)!;
     return Container(
       margin: const EdgeInsets.all(16),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        gradient: LinearGradient(colors: [theme.colorScheme.primaryContainer, theme.colorScheme.secondaryContainer]),
+        gradient: LinearGradient(
+          colors: [
+            theme.colorScheme.primaryContainer,
+            theme.colorScheme.secondaryContainer,
+          ],
+        ),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
@@ -235,7 +294,12 @@ class _NotificationHistoryScreenState extends State<NotificationHistoryScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(l10n.notificationAnalyticsLast7Days, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+              Text(
+                l10n.notificationAnalyticsLast7Days,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
               Icon(Icons.analytics, color: theme.colorScheme.primary),
             ],
           ),
@@ -243,10 +307,30 @@ class _NotificationHistoryScreenState extends State<NotificationHistoryScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              _buildAnalyticsStat(l10n.notificationAnalyticsSent, analytics['totalSent']?.toString() ?? '0', Icons.send, theme),
-              _buildAnalyticsStat(l10n.notificationAnalyticsDelivered, '$deliveryRate%', Icons.check_circle, theme),
-              _buildAnalyticsStat(l10n.notificationAnalyticsOpened, '$openRate%', Icons.open_in_new, theme),
-              _buildAnalyticsStat(l10n.notificationAnalyticsAction, '$actionRate%', Icons.touch_app, theme),
+              _buildAnalyticsStat(
+                l10n.notificationAnalyticsSent,
+                analytics['totalSent']?.toString() ?? '0',
+                Icons.send,
+                theme,
+              ),
+              _buildAnalyticsStat(
+                l10n.notificationAnalyticsDelivered,
+                '$deliveryRate%',
+                Icons.check_circle,
+                theme,
+              ),
+              _buildAnalyticsStat(
+                l10n.notificationAnalyticsOpened,
+                '$openRate%',
+                Icons.open_in_new,
+                theme,
+              ),
+              _buildAnalyticsStat(
+                l10n.notificationAnalyticsAction,
+                '$actionRate%',
+                Icons.touch_app,
+                theme,
+              ),
             ],
           ),
         ],
@@ -254,18 +338,31 @@ class _NotificationHistoryScreenState extends State<NotificationHistoryScreen> {
     );
   }
 
-  Widget _buildAnalyticsStat(String label, String value, IconData icon, ThemeData theme) {
+  Widget _buildAnalyticsStat(
+    String label,
+    String value,
+    IconData icon,
+    ThemeData theme,
+  ) {
     return Column(
       children: [
         Icon(icon, size: 24, color: theme.colorScheme.primary),
         const SizedBox(height: 4),
-        Text(value, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+        Text(
+          value,
+          style: theme.textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.bold,
+          ),
+        ),
         Text(label, style: theme.textTheme.bodySmall),
       ],
     );
   }
 
-  Widget _buildNotificationCounts(Map<NotificationType, int> counts, ThemeData theme) {
+  Widget _buildNotificationCounts(
+    Map<NotificationType, int> counts,
+    ThemeData theme,
+  ) {
     final totalCount = counts.values.fold(0, (sum, count) => sum + count);
 
     if (totalCount == 0) return const SizedBox.shrink();
@@ -288,10 +385,21 @@ class _NotificationHistoryScreenState extends State<NotificationHistoryScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   const SizedBox(width: 50),
-                  Icon(_getTypeIcon(entry.key), color: _getTypeColor(entry.key)),
+                  Icon(
+                    _getTypeIcon(entry.key),
+                    color: _getTypeColor(entry.key),
+                  ),
                   //const SizedBox(height: 4),
-                  Text(entry.value.toString(), style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
-                  Text(_getTypeLabel(entry.key), style: theme.textTheme.bodySmall),
+                  Text(
+                    entry.value.toString(),
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  Text(
+                    _getTypeLabel(entry.key),
+                    style: theme.textTheme.bodySmall,
+                  ),
                 ],
               ),
             ),
@@ -301,7 +409,10 @@ class _NotificationHistoryScreenState extends State<NotificationHistoryScreen> {
     );
   }
 
-  Widget _buildNotificationCard(NotificationItem notification, ThemeData theme) {
+  Widget _buildNotificationCard(
+    NotificationItem notification,
+    ThemeData theme,
+  ) {
     final dateFormat = DateFormat('MMM d, yyyy HH:mm');
     final displayDate = notification.deliveredAt ?? notification.createdAt;
 
@@ -320,16 +431,33 @@ class _NotificationHistoryScreenState extends State<NotificationHistoryScreen> {
                 children: [
                   Container(
                     padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(color: _getTypeColor(notification.type).withOpacity(0.2), borderRadius: BorderRadius.circular(8)),
-                    child: Icon(_getTypeIcon(notification.type), color: _getTypeColor(notification.type), size: 20),
+                    decoration: BoxDecoration(
+                      color: _getTypeColor(notification.type).withOpacity(0.2),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Icon(
+                      _getTypeIcon(notification.type),
+                      color: _getTypeColor(notification.type),
+                      size: 20,
+                    ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(notification.title, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
-                        Text(dateFormat.format(displayDate), style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
+                        Text(
+                          notification.title,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        Text(
+                          dateFormat.format(displayDate),
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: theme.colorScheme.outline,
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -340,22 +468,39 @@ class _NotificationHistoryScreenState extends State<NotificationHistoryScreen> {
               const SizedBox(height: 12),
 
               // Body
-              Text(notification.body, style: theme.textTheme.bodyMedium, maxLines: 2, overflow: TextOverflow.ellipsis),
+              Text(
+                notification.body,
+                style: theme.textTheme.bodyMedium,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
 
               // Action taken (if any)
               if (notification.action != NotificationAction.none) ...[
                 const SizedBox(height: 8),
                 Row(
                   children: [
-                    Icon(_getActionIcon(notification.action), size: 16, color: theme.colorScheme.secondary),
+                    Icon(
+                      _getActionIcon(notification.action),
+                      size: 16,
+                      color: theme.colorScheme.secondary,
+                    ),
                     const SizedBox(width: 4),
                     Text(
                       'Action: ${_getActionLabel(notification.action)}',
-                      style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.secondary, fontWeight: FontWeight.w500),
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.secondary,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                     if (notification.interactedAt != null) ...[
                       const SizedBox(width: 8),
-                      Text('• ${dateFormat.format(notification.interactedAt!)}', style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
+                      Text(
+                        '• ${dateFormat.format(notification.interactedAt!)}',
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.outline,
+                        ),
+                      ),
                     ],
                   ],
                 ),
@@ -396,7 +541,10 @@ class _NotificationHistoryScreenState extends State<NotificationHistoryScreen> {
 
     return Chip(
       avatar: Icon(icon, size: 16, color: color),
-      label: Text(_getStatusLabel(status), style: TextStyle(color: color, fontSize: 12)),
+      label: Text(
+        _getStatusLabel(status),
+        style: TextStyle(color: color, fontSize: 12),
+      ),
       backgroundColor: color.withOpacity(0.1),
       side: BorderSide(color: color.withOpacity(0.3)),
     );
@@ -418,33 +566,81 @@ class _NotificationHistoryScreenState extends State<NotificationHistoryScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Notification Details', style: Theme.of(context).textTheme.headlineSmall),
+                Text(
+                  'Notification Details',
+                  style: Theme.of(context).textTheme.headlineSmall,
+                ),
                 const Divider(height: 24),
                 _buildDetailRow('ID', notification.id),
                 _buildDetailRow('Title', notification.title),
                 _buildDetailRow('Body', notification.body),
                 _buildDetailRow('Type', _getTypeLabel(notification.type)),
-                _buildDetailRow('Priority', _getPriorityLabel(notification.priority)),
+                _buildDetailRow(
+                  'Priority',
+                  _getPriorityLabel(notification.priority),
+                ),
                 _buildDetailRow('Status', _getStatusLabel(notification.status)),
-                _buildDetailRow('Created', DateFormat('MMM d, yyyy HH:mm:ss').format(notification.createdAt)),
-                if (notification.scheduledAt != null) _buildDetailRow('Scheduled', DateFormat('MMM d, yyyy HH:mm:ss').format(notification.scheduledAt!)),
-                if (notification.deliveredAt != null) _buildDetailRow('Delivered', DateFormat('MMM d, yyyy HH:mm:ss').format(notification.deliveredAt!)),
-                if (notification.interactedAt != null) _buildDetailRow('Interacted', DateFormat('MMM d, yyyy HH:mm:ss').format(notification.interactedAt!)),
-                if (notification.action != NotificationAction.none) _buildDetailRow('Action', _getActionLabel(notification.action)),
-                if (notification.responseTime != null) _buildDetailRow('Response Time', '${notification.responseTime!.inSeconds}s'),
-                if (notification.failureReason != null) _buildDetailRow('Failure Reason', notification.failureReason!),
+                _buildDetailRow(
+                  'Created',
+                  DateFormat(
+                    'MMM d, yyyy HH:mm:ss',
+                  ).format(notification.createdAt),
+                ),
+                if (notification.scheduledAt != null)
+                  _buildDetailRow(
+                    'Scheduled',
+                    DateFormat(
+                      'MMM d, yyyy HH:mm:ss',
+                    ).format(notification.scheduledAt!),
+                  ),
+                if (notification.deliveredAt != null)
+                  _buildDetailRow(
+                    'Delivered',
+                    DateFormat(
+                      'MMM d, yyyy HH:mm:ss',
+                    ).format(notification.deliveredAt!),
+                  ),
+                if (notification.interactedAt != null)
+                  _buildDetailRow(
+                    'Interacted',
+                    DateFormat(
+                      'MMM d, yyyy HH:mm:ss',
+                    ).format(notification.interactedAt!),
+                  ),
+                if (notification.action != NotificationAction.none)
+                  _buildDetailRow(
+                    'Action',
+                    _getActionLabel(notification.action),
+                  ),
+                if (notification.responseTime != null)
+                  _buildDetailRow(
+                    'Response Time',
+                    '${notification.responseTime!.inSeconds}s',
+                  ),
+                if (notification.failureReason != null)
+                  _buildDetailRow(
+                    'Failure Reason',
+                    notification.failureReason!,
+                  ),
                 const SizedBox(height: 16),
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton.icon(
                     onPressed: () {
                       Navigator.pop(context);
-                      context.read<NotificationBloc>().add(DeleteNotification(notification.id));
-                      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Notification deleted')));
+                      context.read<NotificationBloc>().add(
+                        DeleteNotification(notification.id),
+                      );
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Notification deleted')),
+                      );
                     },
                     icon: const Icon(Icons.delete),
                     label: const Text('Delete'),
-                    style: ElevatedButton.styleFrom(backgroundColor: Colors.red, foregroundColor: Colors.white),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.red,
+                      foregroundColor: Colors.white,
+                    ),
                   ),
                 ),
               ],
@@ -463,7 +659,10 @@ class _NotificationHistoryScreenState extends State<NotificationHistoryScreen> {
         children: [
           SizedBox(
             width: 120,
-            child: Text(label, style: const TextStyle(fontWeight: FontWeight.bold)),
+            child: Text(
+              label,
+              style: const TextStyle(fontWeight: FontWeight.bold),
+            ),
           ),
           Expanded(child: Text(value)),
         ],
@@ -476,14 +675,23 @@ class _NotificationHistoryScreenState extends State<NotificationHistoryScreen> {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Clear History'),
-        content: const Text('Are you sure you want to clear all notification history?'),
+        content: const Text(
+          'Are you sure you want to clear all notification history?',
+        ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel'),
+          ),
           TextButton(
             onPressed: () {
               Navigator.pop(context);
-              context.read<NotificationBloc>().add(const ClearNotificationHistory());
-              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('History cleared')));
+              context.read<NotificationBloc>().add(
+                const ClearNotificationHistory(),
+              );
+              ScaffoldMessenger.of(
+                context,
+              ).showSnackBar(const SnackBar(content: Text('History cleared')));
             },
             child: const Text('Clear All', style: TextStyle(color: Colors.red)),
           ),

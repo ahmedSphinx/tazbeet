@@ -13,11 +13,14 @@ void main() {
       controller.dispose();
     });
 
-    test('should initialize with null date and category, showCalendar true', () {
-      expect(controller.selectedDate.value, isNull);
-      expect(controller.selectedCategoryId.value, isNull);
-      expect(controller.showCalendar.value, isTrue);
-    });
+    test(
+      'should initialize with null date and category, showCalendar true',
+      () {
+        expect(controller.selectedDate.value, isNull);
+        expect(controller.selectedCategoryId.value, isNull);
+        expect(controller.showCalendar.value, isTrue);
+      },
+    );
 
     test('setDate should update selectedDate', () {
       final date = DateTime(2025, 10, 12);

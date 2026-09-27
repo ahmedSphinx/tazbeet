@@ -12,7 +12,8 @@ class TaskDetailsBloc extends Bloc<TaskDetailsEvent, TaskDetailsState> {
   final TaskRepository taskRepository;
   final DataSyncService _dataSyncService = DataSyncService();
 
-  TaskDetailsBloc({required this.taskRepository}) : super(TaskDetailsInitial()) {
+  TaskDetailsBloc({required this.taskRepository})
+    : super(TaskDetailsInitial()) {
     on<LoadTaskDetails>(_onLoadTaskDetails);
     on<ToggleStrictMode>(_onToggleStrictMode);
     on<AddSubtask>(_onAddSubtask);
@@ -25,7 +26,10 @@ class TaskDetailsBloc extends Bloc<TaskDetailsEvent, TaskDetailsState> {
     on<UncompleteTask>(_onUncompleteTask);
   }
 
-  Future<void> _onLoadTaskDetails(LoadTaskDetails event, Emitter<TaskDetailsState> emit) async {
+  Future<void> _onLoadTaskDetails(
+    LoadTaskDetails event,
+    Emitter<TaskDetailsState> emit,
+  ) async {
     emit(TaskDetailsLoading());
     try {
       final task = await taskRepository.getTaskById(event.taskId);
@@ -41,10 +45,16 @@ class TaskDetailsBloc extends Bloc<TaskDetailsEvent, TaskDetailsState> {
     }
   }
 
-  Future<void> _onToggleStrictMode(ToggleStrictMode event, Emitter<TaskDetailsState> emit) async {
+  Future<void> _onToggleStrictMode(
+    ToggleStrictMode event,
+    Emitter<TaskDetailsState> emit,
+  ) async {
     if (state is TaskDetailsLoaded) {
       final currentTask = (state as TaskDetailsLoaded).task;
-      final updatedTask = currentTask.copyWith(strictCompletionMode: event.strictMode, updatedAt: DateTime.now());
+      final updatedTask = currentTask.copyWith(
+        strictCompletionMode: event.strictMode,
+        updatedAt: DateTime.now(),
+      );
 
       // Persist FIRST to prevent data loss on crash
       await taskRepository.updateTask(updatedTask);
@@ -59,13 +69,18 @@ class TaskDetailsBloc extends Bloc<TaskDetailsEvent, TaskDetailsState> {
         try {
           await _dataSyncService.syncToFirestore(user.uid);
         } catch (e) {
-          AppLogging.logInfo('Failed to sync strict mode toggle to Firestore: $e');
+          AppLogging.logInfo(
+            'Failed to sync strict mode toggle to Firestore: $e',
+          );
         }
       }
     }
   }
 
-  Future<void> _onAddSubtask(AddSubtask event, Emitter<TaskDetailsState> emit) async {
+  Future<void> _onAddSubtask(
+    AddSubtask event,
+    Emitter<TaskDetailsState> emit,
+  ) async {
     if (state is TaskDetailsLoaded) {
       final currentTask = (state as TaskDetailsLoaded).task;
 
@@ -74,11 +89,17 @@ class TaskDetailsBloc extends Bloc<TaskDetailsEvent, TaskDetailsState> {
         if (task.id == parentId) {
           return task.copyWith(subtasks: [...task.subtasks, subtask]);
         }
-        final updatedSubtasks = task.subtasks.map((s) => addSubtaskToTree(s, parentId, subtask)).toList();
+        final updatedSubtasks = task.subtasks
+            .map((s) => addSubtaskToTree(s, parentId, subtask))
+            .toList();
         return task.copyWith(subtasks: updatedSubtasks);
       }
 
-      final updatedTask = addSubtaskToTree(currentTask, event.parentTaskId, event.subtask).copyWith(updatedAt: DateTime.now());
+      final updatedTask = addSubtaskToTree(
+        currentTask,
+        event.parentTaskId,
+        event.subtask,
+      ).copyWith(updatedAt: DateTime.now());
 
       // Persist FIRST to prevent data loss on crash
       await taskRepository.updateTask(updatedTask);
@@ -93,18 +114,27 @@ class TaskDetailsBloc extends Bloc<TaskDetailsEvent, TaskDetailsState> {
         try {
           await _dataSyncService.syncToFirestore(user.uid);
         } catch (e) {
-          AppLogging.logInfo('Failed to sync subtask addition to Firestore: $e');
+          AppLogging.logInfo(
+            'Failed to sync subtask addition to Firestore: $e',
+          );
         }
       }
     }
   }
 
-  Future<void> _onUpdateSubtask(UpdateSubtask event, Emitter<TaskDetailsState> emit) async {
+  Future<void> _onUpdateSubtask(
+    UpdateSubtask event,
+    Emitter<TaskDetailsState> emit,
+  ) async {
     if (state is TaskDetailsLoaded) {
       final currentTask = (state as TaskDetailsLoaded).task;
 
       // Helper function to recursively update subtasks
-      Task updateSubtaskInTree(Task task, String subtaskId, Task updatedSubtask) {
+      Task updateSubtaskInTree(
+        Task task,
+        String subtaskId,
+        Task updatedSubtask,
+      ) {
         if (task.id == subtaskId) {
           return updatedSubtask;
         }
@@ -116,7 +146,11 @@ class TaskDetailsBloc extends Bloc<TaskDetailsEvent, TaskDetailsState> {
         return task.copyWith(subtasks: updatedSubtasks);
       }
 
-      final updatedTask = updateSubtaskInTree(currentTask, event.updatedSubtask.id, event.updatedSubtask.copyWith(updatedAt: DateTime.now()));
+      final updatedTask = updateSubtaskInTree(
+        currentTask,
+        event.updatedSubtask.id,
+        event.updatedSubtask.copyWith(updatedAt: DateTime.now()),
+      );
 
       // Persist FIRST to prevent data loss on crash
       await taskRepository.updateTask(updatedTask);
@@ -137,20 +171,29 @@ class TaskDetailsBloc extends Bloc<TaskDetailsEvent, TaskDetailsState> {
     }
   }
 
-  Future<void> _onDeleteSubtask(DeleteSubtask event, Emitter<TaskDetailsState> emit) async {
+  Future<void> _onDeleteSubtask(
+    DeleteSubtask event,
+    Emitter<TaskDetailsState> emit,
+  ) async {
     if (state is TaskDetailsLoaded) {
       final currentTask = (state as TaskDetailsLoaded).task;
 
       // Helper function to recursively delete subtasks
       Task deleteSubtaskFromTree(Task task, String subtaskId) {
-        final updatedSubtasks = task.subtasks.where((subtask) => subtask.id != subtaskId).map((subtask) {
-          return deleteSubtaskFromTree(subtask, subtaskId);
-        }).toList();
+        final updatedSubtasks = task.subtasks
+            .where((subtask) => subtask.id != subtaskId)
+            .map((subtask) {
+              return deleteSubtaskFromTree(subtask, subtaskId);
+            })
+            .toList();
 
         return task.copyWith(subtasks: updatedSubtasks);
       }
 
-      final updatedTask = deleteSubtaskFromTree(currentTask, event.subtaskId).copyWith(updatedAt: DateTime.now());
+      final updatedTask = deleteSubtaskFromTree(
+        currentTask,
+        event.subtaskId,
+      ).copyWith(updatedAt: DateTime.now());
 
       // Persist FIRST to prevent data loss on crash
       await taskRepository.updateTask(updatedTask);
@@ -165,16 +208,24 @@ class TaskDetailsBloc extends Bloc<TaskDetailsEvent, TaskDetailsState> {
         try {
           await _dataSyncService.syncToFirestore(user.uid);
         } catch (e) {
-          AppLogging.logInfo('Failed to sync subtask deletion to Firestore: $e');
+          AppLogging.logInfo(
+            'Failed to sync subtask deletion to Firestore: $e',
+          );
         }
       }
     }
   }
 
-  Future<void> _onReorderSubtasks(ReorderSubtasks event, Emitter<TaskDetailsState> emit) async {
+  Future<void> _onReorderSubtasks(
+    ReorderSubtasks event,
+    Emitter<TaskDetailsState> emit,
+  ) async {
     if (state is TaskDetailsLoaded) {
       final currentTask = (state as TaskDetailsLoaded).task;
-      final updatedTask = currentTask.copyWith(subtasks: event.reorderedSubtasks, updatedAt: DateTime.now());
+      final updatedTask = currentTask.copyWith(
+        subtasks: event.reorderedSubtasks,
+        updatedAt: DateTime.now(),
+      );
 
       // Persist FIRST to prevent data loss on crash
       await taskRepository.updateTask(updatedTask);
@@ -189,13 +240,18 @@ class TaskDetailsBloc extends Bloc<TaskDetailsEvent, TaskDetailsState> {
         try {
           await _dataSyncService.syncToFirestore(user.uid);
         } catch (e) {
-          AppLogging.logInfo('Failed to sync subtasks reordering to Firestore: $e');
+          AppLogging.logInfo(
+            'Failed to sync subtasks reordering to Firestore: $e',
+          );
         }
       }
     }
   }
 
-  Future<void> _onUpdateTaskDetails(UpdateTaskDetails event, Emitter<TaskDetailsState> emit) async {
+  Future<void> _onUpdateTaskDetails(
+    UpdateTaskDetails event,
+    Emitter<TaskDetailsState> emit,
+  ) async {
     // Persist FIRST to prevent data loss on crash
     await taskRepository.updateTask(event.task);
 
@@ -209,15 +265,23 @@ class TaskDetailsBloc extends Bloc<TaskDetailsEvent, TaskDetailsState> {
       try {
         await _dataSyncService.syncToFirestore(user.uid);
       } catch (e) {
-        AppLogging.logInfo('Failed to sync task details update to Firestore: $e');
+        AppLogging.logInfo(
+          'Failed to sync task details update to Firestore: $e',
+        );
       }
     }
   }
 
-  Future<void> _onCompleteTask(CompleteTask event, Emitter<TaskDetailsState> emit) async {
+  Future<void> _onCompleteTask(
+    CompleteTask event,
+    Emitter<TaskDetailsState> emit,
+  ) async {
     if (state is TaskDetailsLoaded) {
       final current = state as TaskDetailsLoaded;
-      final updatedTask = current.task.copyWith(isCompleted: true, updatedAt: DateTime.now());
+      final updatedTask = current.task.copyWith(
+        isCompleted: true,
+        updatedAt: DateTime.now(),
+      );
       await taskRepository.updateTask(updatedTask);
       // Handle repeats if applicable
       final progress = _calculateProgress(updatedTask);
@@ -236,7 +300,10 @@ class TaskDetailsBloc extends Bloc<TaskDetailsEvent, TaskDetailsState> {
     }
   }
 
-  Future<void> _onDuplicateTask(DuplicateTask event, Emitter<TaskDetailsState> emit) async {
+  Future<void> _onDuplicateTask(
+    DuplicateTask event,
+    Emitter<TaskDetailsState> emit,
+  ) async {
     if (state is TaskDetailsLoaded) {
       final current = state as TaskDetailsLoaded;
       final originalTask = current.task;
@@ -252,16 +319,24 @@ class TaskDetailsBloc extends Bloc<TaskDetailsEvent, TaskDetailsState> {
         try {
           await _dataSyncService.syncToFirestore(user.uid);
         } catch (e) {
-          AppLogging.logInfo('Failed to sync task duplication to Firestore: $e');
+          AppLogging.logInfo(
+            'Failed to sync task duplication to Firestore: $e',
+          );
         }
       }
     }
   }
 
-  Future<void> _onUncompleteTask(UncompleteTask event, Emitter<TaskDetailsState> emit) async {
+  Future<void> _onUncompleteTask(
+    UncompleteTask event,
+    Emitter<TaskDetailsState> emit,
+  ) async {
     if (state is TaskDetailsLoaded) {
       final current = state as TaskDetailsLoaded;
-      final updatedTask = current.task.copyWith(isCompleted: false, updatedAt: DateTime.now());
+      final updatedTask = current.task.copyWith(
+        isCompleted: false,
+        updatedAt: DateTime.now(),
+      );
       await taskRepository.updateTask(updatedTask);
       final progress = _calculateProgress(updatedTask);
       final canComplete = _canComplete(updatedTask);
@@ -273,7 +348,9 @@ class TaskDetailsBloc extends Bloc<TaskDetailsEvent, TaskDetailsState> {
         try {
           await _dataSyncService.syncToFirestore(user.uid);
         } catch (e) {
-          AppLogging.logInfo('Failed to sync task uncompletion to Firestore: $e');
+          AppLogging.logInfo(
+            'Failed to sync task uncompletion to Firestore: $e',
+          );
         }
       }
     }
@@ -282,10 +359,13 @@ class TaskDetailsBloc extends Bloc<TaskDetailsEvent, TaskDetailsState> {
   Task _duplicateTask(Task task) {
     final now = DateTime.now();
     // Use timestamp + microseconds + hash to avoid ID collisions
-    final newId = '${now.millisecondsSinceEpoch}_${now.microsecond}_${task.id.hashCode.abs() % 10000}';
+    final newId =
+        '${now.millisecondsSinceEpoch}_${now.microsecond}_${task.id.hashCode.abs() % 10000}';
 
     // Duplicate subtasks recursively
-    final duplicatedSubtasks = task.subtasks.map((subtask) => _duplicateTask(subtask)).toList();
+    final duplicatedSubtasks = task.subtasks
+        .map((subtask) => _duplicateTask(subtask))
+        .toList();
 
     return Task(
       id: newId,

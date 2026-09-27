@@ -61,7 +61,9 @@ class _HomeUndatedSectionState extends State<HomeUndatedSection>
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           child: Card(
             elevation: 2,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+            ),
             clipBehavior: Clip.antiAlias,
             child: _buildExpansionTile(context, undatedTasks),
           ),
@@ -82,7 +84,9 @@ class _HomeUndatedSectionState extends State<HomeUndatedSection>
         leading: _buildLeadingIcon(theme),
         title: Text(
           l10n.undatedTasks,
-          style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
+          style: theme.textTheme.titleSmall?.copyWith(
+            fontWeight: FontWeight.bold,
+          ),
         ),
         subtitle: _buildSubtitle(context, undatedTasks.length, l10n),
         trailing: RotationTransition(
@@ -94,9 +98,7 @@ class _HomeUndatedSectionState extends State<HomeUndatedSection>
         ),
         initiallyExpanded: _expanded,
         onExpansionChanged: _handleExpansionChanged,
-        children: [
-          _buildTaskList(context, undatedTasks),
-        ],
+        children: [_buildTaskList(context, undatedTasks)],
       ),
     );
   }
@@ -116,7 +118,11 @@ class _HomeUndatedSectionState extends State<HomeUndatedSection>
     );
   }
 
-  Widget _buildSubtitle(BuildContext context, int count, AppLocalizations l10n) {
+  Widget _buildSubtitle(
+    BuildContext context,
+    int count,
+    AppLocalizations l10n,
+  ) {
     final theme = Theme.of(context);
     return Padding(
       padding: const EdgeInsets.only(top: 4),

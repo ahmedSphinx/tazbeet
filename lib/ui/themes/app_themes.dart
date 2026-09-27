@@ -168,7 +168,6 @@ class AppThemes {
   }
 
   static ThemeData getCustomTheme(Color primaryColor, bool isDark) {
-
     final baseSecondary = isDark ? _secondaryDark : _secondaryLight;
     final baseTertiary = isDark ? _tertiaryDark : _tertiaryLight;
     final baseAccent = isDark ? _accentDark : _accentLight;
@@ -251,14 +250,18 @@ class AppThemes {
   }
 
   // Get theme with color customization service integration
-  static ThemeData getLightThemeWithCustomization(ColorCustomizationService colorService) {
+  static ThemeData getLightThemeWithCustomization(
+    ColorCustomizationService colorService,
+  ) {
     final effectivePrimary = colorService.getEffectivePrimaryColor(false);
     return colorService.useCustomColors
         ? getCustomTheme(effectivePrimary, false)
         : lightTheme;
   }
 
-  static ThemeData getDarkThemeWithCustomization(ColorCustomizationService colorService) {
+  static ThemeData getDarkThemeWithCustomization(
+    ColorCustomizationService colorService,
+  ) {
     final effectivePrimary = colorService.getEffectivePrimaryColor(true);
     return colorService.useCustomColors
         ? getCustomTheme(effectivePrimary, true)

@@ -168,34 +168,69 @@ class Task extends Equatable {
         id: _safeConvert(json['id'], ''),
         title: _safeConvert(json['title'], ''),
         description: json['description'],
-        priority: json['priority'] != null && json['priority'] is int ? TaskPriority.values[_safeConvert(json['priority'], 1)] : TaskPriority.medium,
-        dueDate: json['dueDate'] != null && json['dueDate'] is String ? DateTime.tryParse(json['dueDate']) : null,
-        reminderDate: json['reminderDate'] != null && json['reminderDate'] is String ? DateTime.tryParse(json['reminderDate']) : null,
+        priority: json['priority'] != null && json['priority'] is int
+            ? TaskPriority.values[_safeConvert(json['priority'], 1)]
+            : TaskPriority.medium,
+        dueDate: json['dueDate'] != null && json['dueDate'] is String
+            ? DateTime.tryParse(json['dueDate'])
+            : null,
+        reminderDate:
+            json['reminderDate'] != null && json['reminderDate'] is String
+            ? DateTime.tryParse(json['reminderDate'])
+            : null,
         isCompleted: _safeConvert(json['isCompleted'], false),
         categoryId: json['categoryId'],
         parentId: json['parentId'],
         subtasks: _parseSubtasks(json['subtasks']), // NEW
         maxSubtaskDepth: _safeConvert(json['maxSubtaskDepth'], 3), // NEW
-        strictCompletionMode: _safeConvert(json['strictCompletionMode'], true), // NEW
-        reminderIntervals: json['reminderIntervals'] is List ? List<int>.from(json['reminderIntervals']) : [30, 60], // NEW
+        strictCompletionMode: _safeConvert(
+          json['strictCompletionMode'],
+          true,
+        ), // NEW
+        reminderIntervals: json['reminderIntervals'] is List
+            ? List<int>.from(json['reminderIntervals'])
+            : [30, 60], // NEW
         repeatRule: _parseRepeatRule(json['repeatRule']), // NEW
-        isRecurringInstance: _safeConvert(json['isRecurringInstance'], false), // NEW
+        isRecurringInstance: _safeConvert(
+          json['isRecurringInstance'],
+          false,
+        ), // NEW
         originalTaskId: json['originalTaskId'],
-        createdAt: json['createdAt'] is String ? DateTime.parse(json['createdAt']) : DateTime.now(),
-        updatedAt: json['updatedAt'] is String ? DateTime.parse(json['updatedAt']) : DateTime.now(),
+        createdAt: json['createdAt'] is String
+            ? DateTime.parse(json['createdAt'])
+            : DateTime.now(),
+        updatedAt: json['updatedAt'] is String
+            ? DateTime.parse(json['updatedAt'])
+            : DateTime.now(),
         progress: _safeConvert(json['progress'], 0),
         index: _safeConvert(json['index'], 0),
         tags: json['tags'] is List ? List<String>.from(json['tags']) : [],
-        attachments: json['attachments'] is List ? List<String>.from(json['attachments']) : [],
-        voiceNotes: json['voiceNotes'] is List ? List<String>.from(json['voiceNotes']) : [],
+        attachments: json['attachments'] is List
+            ? List<String>.from(json['attachments'])
+            : [],
+        voiceNotes: json['voiceNotes'] is List
+            ? List<String>.from(json['voiceNotes'])
+            : [],
         pomodoroCount: _safeConvert(json['pomodoroCount'], 0),
-        timeSpent: json['timeSpent'] is int ? Duration(milliseconds: json['timeSpent']) : Duration.zero,
-        pomodoroSessions: json['pomodoroSessions'] is List ? List<Map<String, dynamic>>.from(json['pomodoroSessions']) : [],
+        timeSpent: json['timeSpent'] is int
+            ? Duration(milliseconds: json['timeSpent'])
+            : Duration.zero,
+        pomodoroSessions: json['pomodoroSessions'] is List
+            ? List<Map<String, dynamic>>.from(json['pomodoroSessions'])
+            : [],
         userId: json['userId'], // For admin panel
       );
     } catch (e) {
       // If parsing fails, return a basic task with required fields
-      return Task(id: _safeConvert(json['id'], DateTime.now().millisecondsSinceEpoch.toString()), title: _safeConvert(json['title'], 'Untitled Task'), createdAt: DateTime.now(), updatedAt: DateTime.now());
+      return Task(
+        id: _safeConvert(
+          json['id'],
+          DateTime.now().millisecondsSinceEpoch.toString(),
+        ),
+        title: _safeConvert(json['title'], 'Untitled Task'),
+        createdAt: DateTime.now(),
+        updatedAt: DateTime.now(),
+      );
     }
   }
 

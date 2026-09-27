@@ -54,7 +54,9 @@ void main() async {
   // Initialize Firebase with error handling
   final firebaseAvailable = await FirebaseServiceWrapper.initializeFirebase();
   if (!firebaseAvailable) {
-    AppLogging.logWarning('Firebase not available - app will work in offline mode');
+    AppLogging.logWarning(
+      'Firebase not available - app will work in offline mode',
+    );
   }
 
   // Initialize Analytics & Crashlytics
@@ -92,7 +94,9 @@ void main() async {
 
   // Schedule mood check-in notifications if enabled
   if (settingsService.settings.enableMoodNotifications) {
-    await notificationService.scheduleMoodCheckInNotifications(settingsService.settings.moodCheckInTimes);
+    await notificationService.scheduleMoodCheckInNotifications(
+      settingsService.settings.moodCheckInTimes,
+    );
   }
 
   // Initialize auth service
@@ -185,7 +189,9 @@ class Tazbeet extends StatelessWidget {
   }
 
   Locale _getLocale(String languageCode) {
-    return AppLocalizations.supportedLocales.contains(Locale(languageCode)) ? Locale(languageCode) : const Locale('en');
+    return AppLocalizations.supportedLocales.contains(Locale(languageCode))
+        ? Locale(languageCode)
+        : const Locale('en');
   }
 
   @override
@@ -200,60 +206,117 @@ class Tazbeet extends StatelessWidget {
       ],
       child: MultiBlocProvider(
         providers: [
-          BlocProvider<AuthBloc>(create: (context) => AuthBloc(authService)..add(AuthStarted())),
-          BlocProvider<TaskListBloc>(
-            create: (context) => TaskListBloc(taskRepository: context.read<TaskRepository>(), categoryRepository: context.read<CategoryRepository>(), notificationService: notificationService),
+          BlocProvider<AuthBloc>(
+            create: (context) => AuthBloc(authService)..add(AuthStarted()),
           ),
-          BlocProvider<TaskDetailsBloc>(create: (context) => TaskDetailsBloc(taskRepository: context.read<TaskRepository>())),
-          BlocProvider<CategoryBloc>(create: (context) => CategoryBloc(categoryRepository: context.read<CategoryRepository>())),
-          BlocProvider<MoodBloc>(create: (context) => MoodBloc(context.read<MoodRepository>())),
-          BlocProvider<UserBloc>(create: (context) => UserBloc(context.read<UserRepository>())),
+          BlocProvider<TaskListBloc>(
+            create: (context) => TaskListBloc(
+              taskRepository: context.read<TaskRepository>(),
+              categoryRepository: context.read<CategoryRepository>(),
+              notificationService: notificationService,
+            ),
+          ),
+          BlocProvider<TaskDetailsBloc>(
+            create: (context) =>
+                TaskDetailsBloc(taskRepository: context.read<TaskRepository>()),
+          ),
+          BlocProvider<CategoryBloc>(
+            create: (context) => CategoryBloc(
+              categoryRepository: context.read<CategoryRepository>(),
+            ),
+          ),
+          BlocProvider<MoodBloc>(
+            create: (context) => MoodBloc(context.read<MoodRepository>()),
+          ),
+          BlocProvider<UserBloc>(
+            create: (context) => UserBloc(context.read<UserRepository>()),
+          ),
           BlocProvider<NotificationBloc>(
-            create: (context) => NotificationBloc(repository: context.read<NotificationRepository>(), notificationService: notificationService)..add(const InitializeNotifications()),
+            create: (context) => NotificationBloc(
+              repository: context.read<NotificationRepository>(),
+              notificationService: notificationService,
+            )..add(const InitializeNotifications()),
           ),
         ],
         child: MultiProvider(
           providers: [
             ChangeNotifierProvider.value(value: settingsService),
             ChangeNotifierProvider.value(value: colorCustomizationService),
-            ChangeNotifierProvider<AmbientService>(create: (_) => AmbientService()),
-            ChangeNotifierProvider<EmergencyService>(create: (_) => EmergencyService()),
+            ChangeNotifierProvider<AmbientService>(
+              create: (_) => AmbientService(),
+            ),
+            ChangeNotifierProvider<EmergencyService>(
+              create: (_) => EmergencyService(),
+            ),
             ChangeNotifierProvider.value(value: taskSoundService),
             ChangeNotifierProvider.value(value: updateService),
             Provider<AnalyticsService>.value(value: analyticsService),
           ],
           child: Consumer2<settings.SettingsService, ColorCustomizationService>(
-            builder: (context, settingsService, colorCustomizationService, child) {
-              // Initialize localization service
-              LocalizationService.initialize(context);
+            builder:
+                (context, settingsService, colorCustomizationService, child) {
+                  // Initialize localization service
+                  LocalizationService.initialize(context);
 
-              return MaterialApp(
-                debugShowCheckedModeBanner: false,
-                navigatorKey: NavigationService.navigatorKey,
-                navigatorObservers: [analyticsService.getAnalyticsObserver()],
-                title: 'Tazbeet',
-                routes: {
-                  '/mood_input': (context) => BlocProvider.value(value: context.read<MoodBloc>(), child: const MoodInputScreen()),
-                  '/notification_history': (context) => BlocProvider.value(value: context.read<NotificationBloc>(), child: const NotificationHistoryScreen()),
-                  '/notification_preferences': (context) => BlocProvider.value(value: context.read<NotificationBloc>(), child: const NotificationPreferencesScreen()),
-                  '/notification_test': (context) => BlocProvider.value(value: context.read<NotificationBloc>(), child: const NotificationTestScreen()),
-                },
-                theme: AppThemes.getLightThemeWithCustomization(colorCustomizationService),
-                darkTheme: AppThemes.getDarkThemeWithCustomization(colorCustomizationService),
-                themeMode: _getThemeMode(settingsService.settings.themeMode),
-                builder: (context, child) {
-                  final mediaQuery = MediaQuery.of(context);
-                  return MediaQuery(
-                    data: mediaQuery.copyWith(textScaler: TextScaler.linear(settingsService.settings.enableLargeText ? 1.3 : 1.0)),
-                    child: child!,
+                  return MaterialApp(
+                    debugShowCheckedModeBanner: false,
+                    navigatorKey: NavigationService.navigatorKey,
+                    navigatorObservers: [
+                      analyticsService.getAnalyticsObserver(),
+                    ],
+                    title: 'Tazbeet',
+                    routes: {
+                      '/mood_input': (context) => BlocProvider.value(
+                        value: context.read<MoodBloc>(),
+                        child: const MoodInputScreen(),
+                      ),
+                      '/notification_history': (context) => BlocProvider.value(
+                        value: context.read<NotificationBloc>(),
+                        child: const NotificationHistoryScreen(),
+                      ),
+                      '/notification_preferences': (context) =>
+                          BlocProvider.value(
+                            value: context.read<NotificationBloc>(),
+                            child: const NotificationPreferencesScreen(),
+                          ),
+                      '/notification_test': (context) => BlocProvider.value(
+                        value: context.read<NotificationBloc>(),
+                        child: const NotificationTestScreen(),
+                      ),
+                    },
+                    theme: AppThemes.getLightThemeWithCustomization(
+                      colorCustomizationService,
+                    ),
+                    darkTheme: AppThemes.getDarkThemeWithCustomization(
+                      colorCustomizationService,
+                    ),
+                    themeMode: _getThemeMode(
+                      settingsService.settings.themeMode,
+                    ),
+                    builder: (context, child) {
+                      final mediaQuery = MediaQuery.of(context);
+                      return MediaQuery(
+                        data: mediaQuery.copyWith(
+                          textScaler: TextScaler.linear(
+                            settingsService.settings.enableLargeText
+                                ? 1.3
+                                : 1.0,
+                          ),
+                        ),
+                        child: child!,
+                      );
+                    },
+                    locale: _getLocale(settingsService.settings.language),
+                    localizationsDelegates: const [
+                      AppLocalizations.delegate,
+                      GlobalMaterialLocalizations.delegate,
+                      GlobalWidgetsLocalizations.delegate,
+                      GlobalCupertinoLocalizations.delegate,
+                    ],
+                    supportedLocales: AppLocalizations.supportedLocales,
+                    home: const SplashScreen(),
                   );
                 },
-                locale: _getLocale(settingsService.settings.language),
-                localizationsDelegates: const [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate, GlobalCupertinoLocalizations.delegate],
-                supportedLocales: AppLocalizations.supportedLocales,
-                home: const SplashScreen(),
-              );
-            },
           ),
         ),
       ),

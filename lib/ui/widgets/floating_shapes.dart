@@ -5,13 +5,18 @@ class FloatingShapes extends StatefulWidget {
   final Color color;
   final int numberOfShapes;
 
-  const FloatingShapes({super.key, required this.color, this.numberOfShapes = 5});
+  const FloatingShapes({
+    super.key,
+    required this.color,
+    this.numberOfShapes = 5,
+  });
 
   @override
   State<FloatingShapes> createState() => _FloatingShapesState();
 }
 
-class _FloatingShapesState extends State<FloatingShapes> with TickerProviderStateMixin {
+class _FloatingShapesState extends State<FloatingShapes>
+    with TickerProviderStateMixin {
   late List<AnimationController> _controllers;
   late List<Animation<double>> _animations;
   late List<Offset> _positions;
@@ -38,11 +43,23 @@ class _FloatingShapesState extends State<FloatingShapes> with TickerProviderStat
       return CurvedAnimation(parent: controller, curve: Curves.easeInOut);
     }).toList();
 
-    _positions = List.generate(widget.numberOfShapes, (index) => Offset(random.nextDouble() * 300 - 150, random.nextDouble() * 300 - 150));
+    _positions = List.generate(
+      widget.numberOfShapes,
+      (index) => Offset(
+        random.nextDouble() * 300 - 150,
+        random.nextDouble() * 300 - 150,
+      ),
+    );
 
-    _sizes = List.generate(widget.numberOfShapes, (index) => random.nextDouble() * 30 + 20);
+    _sizes = List.generate(
+      widget.numberOfShapes,
+      (index) => random.nextDouble() * 30 + 20,
+    );
 
-    _shapes = List.generate(widget.numberOfShapes, (index) => ShapeType.values[random.nextInt(ShapeType.values.length)]);
+    _shapes = List.generate(
+      widget.numberOfShapes,
+      (index) => ShapeType.values[random.nextInt(ShapeType.values.length)],
+    );
 
     for (var controller in _controllers) {
       controller.repeat(reverse: true);
@@ -69,9 +86,16 @@ class _FloatingShapesState extends State<FloatingShapes> with TickerProviderStat
             final shape = _shapes[index];
 
             return Positioned(
-              left: position.dx + (math.sin(_animations[index].value * math.pi * 2) * 20),
-              top: position.dy + (math.cos(_animations[index].value * math.pi * 2) * 20),
-              child: Transform.rotate(angle: _animations[index].value * math.pi * 2, child: _buildShape(shape, size)),
+              left:
+                  position.dx +
+                  (math.sin(_animations[index].value * math.pi * 2) * 20),
+              top:
+                  position.dy +
+                  (math.cos(_animations[index].value * math.pi * 2) * 20),
+              child: Transform.rotate(
+                angle: _animations[index].value * math.pi * 2,
+                child: _buildShape(shape, size),
+              ),
             );
           },
         );
@@ -83,7 +107,13 @@ class _FloatingShapesState extends State<FloatingShapes> with TickerProviderStat
     return Container(
       width: size,
       height: size,
-      decoration: BoxDecoration(color: widget.color.withOpacity(0.1), shape: shape == ShapeType.circle ? BoxShape.circle : BoxShape.rectangle, borderRadius: shape == ShapeType.circle ? null : BorderRadius.circular(4)),
+      decoration: BoxDecoration(
+        color: widget.color.withOpacity(0.1),
+        shape: shape == ShapeType.circle ? BoxShape.circle : BoxShape.rectangle,
+        borderRadius: shape == ShapeType.circle
+            ? null
+            : BorderRadius.circular(4),
+      ),
     );
   }
 }

@@ -9,8 +9,15 @@ class RecurringTasksScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(AppLocalizations.of(context)!.recurringTasksManager), backgroundColor: Theme.of(context).colorScheme.primary, foregroundColor: Colors.white),
-      body: const SingleChildScrollView(padding: EdgeInsets.all(16), child: RecurringTasksManager()),
+      appBar: AppBar(
+        title: Text(AppLocalizations.of(context)!.recurringTasksManager),
+        backgroundColor: Theme.of(context).colorScheme.primary,
+        foregroundColor: Colors.white,
+      ),
+      body: const SingleChildScrollView(
+        padding: EdgeInsets.all(16),
+        child: RecurringTasksManager(),
+      ),
     );
   }
 }

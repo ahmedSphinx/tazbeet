@@ -29,11 +29,17 @@ class DataSyncService {
   // Sync data from Firestore to local storage after sign-in
   Future<void> syncFromFirestore(String userId) async {
     if (_firestore == null) {
-      AppLogging.logInfo('Firestore not available, skipping sync', name: 'DataSyncService');
+      AppLogging.logInfo(
+        'Firestore not available, skipping sync',
+        name: 'DataSyncService',
+      );
       return;
     }
 
-    AppLogging.logInfo('Starting data sync from Firestore for user: $userId', name: 'DataSyncService');
+    AppLogging.logInfo(
+      'Starting data sync from Firestore for user: $userId',
+      name: 'DataSyncService',
+    );
 
     try {
       // Initialize repositories
@@ -59,9 +65,16 @@ class DataSyncService {
 
       // Note: Subtasks are already embedded in parent tasks, no separate sync needed
 
-      AppLogging.logInfo('Data sync from Firestore completed successfully', name: 'DataSyncService');
+      AppLogging.logInfo(
+        'Data sync from Firestore completed successfully',
+        name: 'DataSyncService',
+      );
     } catch (e) {
-      AppLogging.logError('Error during data sync from Firestore', name: 'DataSyncService', error: e);
+      AppLogging.logError(
+        'Error during data sync from Firestore',
+        name: 'DataSyncService',
+        error: e,
+      );
       throw Exception('Failed to sync data from Firestore: $e');
     }
   }
@@ -69,11 +82,17 @@ class DataSyncService {
   // Sync data from local storage to Firestore
   Future<void> syncToFirestore(String userId) async {
     if (_firestore == null) {
-      AppLogging.logInfo('Firestore not available, skipping sync', name: 'DataSyncService');
+      AppLogging.logInfo(
+        'Firestore not available, skipping sync',
+        name: 'DataSyncService',
+      );
       return;
     }
 
-    AppLogging.logInfo('Starting data sync to Firestore for user: $userId', name: 'DataSyncService');
+    AppLogging.logInfo(
+      'Starting data sync to Firestore for user: $userId',
+      name: 'DataSyncService',
+    );
 
     try {
       // Initialize repositories
@@ -99,9 +118,16 @@ class DataSyncService {
 
       // Note: Subtasks are already embedded in parent tasks, no separate sync needed
 
-      AppLogging.logInfo('Data sync to Firestore completed successfully', name: 'DataSyncService');
+      AppLogging.logInfo(
+        'Data sync to Firestore completed successfully',
+        name: 'DataSyncService',
+      );
     } catch (e) {
-      AppLogging.logError('Error during data sync to Firestore', name: 'DataSyncService', error: e);
+      AppLogging.logError(
+        'Error during data sync to Firestore',
+        name: 'DataSyncService',
+        error: e,
+      );
       throw Exception('Failed to sync data to Firestore: $e');
     }
   }
@@ -109,7 +135,10 @@ class DataSyncService {
   Future<void> _syncTasksFromFirestore(String userId) async {
     AppLogging.logInfo('Syncing tasks from Firestore', name: 'DataSyncService');
 
-    final tasksRef = _firestore!.collection('users').doc(userId).collection('tasks');
+    final tasksRef = _firestore!
+        .collection('users')
+        .doc(userId)
+        .collection('tasks');
     final snapshot = await tasksRef.get();
 
     final tasks = snapshot.docs.map((doc) {
@@ -119,24 +148,40 @@ class DataSyncService {
         title: data['title'] ?? '',
         description: data['description'],
         priority: TaskPriority.values[data['priority'] ?? 1],
-        dueDate: data['dueDate'] != null ? DateTime.parse(data['dueDate']) : null,
-        reminderDate: data['reminderDate'] != null ? DateTime.parse(data['reminderDate']) : null,
+        dueDate: data['dueDate'] != null
+            ? DateTime.parse(data['dueDate'])
+            : null,
+        reminderDate: data['reminderDate'] != null
+            ? DateTime.parse(data['reminderDate'])
+            : null,
         categoryId: data['categoryId'],
         parentId: data['parentId'],
         isCompleted: data['isCompleted'] ?? false,
         subtasks: [], // Will be populated separately by subtask sync
         maxSubtaskDepth: data['maxSubtaskDepth'] ?? 3,
         strictCompletionMode: data['strictCompletionMode'] ?? true,
-        reminderIntervals: data['reminderIntervals'] is List ? List<int>.from(data['reminderIntervals']) : [30, 60],
-        repeatRule: data['repeatRule'] != null ? RepeatRule.fromJson(data['repeatRule']) : null,
+        reminderIntervals: data['reminderIntervals'] is List
+            ? List<int>.from(data['reminderIntervals'])
+            : [30, 60],
+        repeatRule: data['repeatRule'] != null
+            ? RepeatRule.fromJson(data['repeatRule'])
+            : null,
         isRecurringInstance: data['isRecurringInstance'] ?? false,
         originalTaskId: data['originalTaskId'],
-        createdAt: data['createdAt'] != null ? DateTime.parse(data['createdAt']) : DateTime.now(),
-        updatedAt: data['updatedAt'] != null ? DateTime.parse(data['updatedAt']) : DateTime.now(),
+        createdAt: data['createdAt'] != null
+            ? DateTime.parse(data['createdAt'])
+            : DateTime.now(),
+        updatedAt: data['updatedAt'] != null
+            ? DateTime.parse(data['updatedAt'])
+            : DateTime.now(),
         progress: data['progress'] ?? 0,
         tags: data['tags'] is List ? List<String>.from(data['tags']) : [],
-        attachments: data['attachments'] is List ? List<String>.from(data['attachments']) : [],
-        voiceNotes: data['voiceNotes'] is List ? List<String>.from(data['voiceNotes']) : [],
+        attachments: data['attachments'] is List
+            ? List<String>.from(data['attachments'])
+            : [],
+        voiceNotes: data['voiceNotes'] is List
+            ? List<String>.from(data['voiceNotes'])
+            : [],
       );
     }).toList();
 
@@ -146,13 +191,22 @@ class DataSyncService {
       await _taskRepository.addTask(task);
     }
 
-    AppLogging.logInfo('Synced ${tasks.length} tasks from Firestore', name: 'DataSyncService');
+    AppLogging.logInfo(
+      'Synced ${tasks.length} tasks from Firestore',
+      name: 'DataSyncService',
+    );
   }
 
   Future<void> _syncCategoriesFromFirestore(String userId) async {
-    AppLogging.logInfo('Syncing categories from Firestore', name: 'DataSyncService');
+    AppLogging.logInfo(
+      'Syncing categories from Firestore',
+      name: 'DataSyncService',
+    );
 
-    final categoriesRef = _firestore!.collection('users').doc(userId).collection('categories');
+    final categoriesRef = _firestore!
+        .collection('users')
+        .doc(userId)
+        .collection('categories');
     final snapshot = await categoriesRef.get();
 
     final firestoreCategories = snapshot.docs.map((doc) {
@@ -162,22 +216,32 @@ class DataSyncService {
         name: data['name'] ?? '',
         color: Color(data['color'] ?? 0xFF2196F3),
         icon: data['icon'] ?? 'folder',
-        createdAt: data['createdAt'] != null ? DateTime.parse(data['createdAt']) : DateTime.now(),
+        createdAt: data['createdAt'] != null
+            ? DateTime.parse(data['createdAt'])
+            : DateTime.now(),
       );
     }).toList();
 
     // Add or update categories from Firestore
     for (final category in firestoreCategories) {
-      await _categoryRepository.addCategory(category); // addCategory uses put(), which updates if exists
+      await _categoryRepository.addCategory(
+        category,
+      ); // addCategory uses put(), which updates if exists
     }
 
-    AppLogging.logInfo('Synced ${firestoreCategories.length} categories from Firestore (merged with local)', name: 'DataSyncService');
+    AppLogging.logInfo(
+      'Synced ${firestoreCategories.length} categories from Firestore (merged with local)',
+      name: 'DataSyncService',
+    );
   }
 
   Future<void> _syncMoodsFromFirestore(String userId) async {
     AppLogging.logInfo('Syncing moods from Firestore', name: 'DataSyncService');
 
-    final moodsRef = _firestore!.collection('users').doc(userId).collection('moods');
+    final moodsRef = _firestore!
+        .collection('users')
+        .doc(userId)
+        .collection('moods');
     final snapshot = await moodsRef.get();
 
     final moods = snapshot.docs.map((doc) {
@@ -186,9 +250,15 @@ class DataSyncService {
         id: doc.id,
         level: MoodLevel.values[data['level'] ?? 0],
         note: data['note'],
-        date: data['date'] != null ? DateTime.parse(data['date']) : DateTime.now(),
-        createdAt: data['createdAt'] != null ? DateTime.parse(data['createdAt']) : DateTime.now(),
-        updatedAt: data['updatedAt'] != null ? DateTime.parse(data['updatedAt']) : DateTime.now(),
+        date: data['date'] != null
+            ? DateTime.parse(data['date'])
+            : DateTime.now(),
+        createdAt: data['createdAt'] != null
+            ? DateTime.parse(data['createdAt'])
+            : DateTime.now(),
+        updatedAt: data['updatedAt'] != null
+            ? DateTime.parse(data['updatedAt'])
+            : DateTime.now(),
       );
     }).toList();
 
@@ -198,7 +268,10 @@ class DataSyncService {
       await _moodRepository.addMood(mood);
     }
 
-    AppLogging.logInfo('Synced ${moods.length} moods from Firestore', name: 'DataSyncService');
+    AppLogging.logInfo(
+      'Synced ${moods.length} moods from Firestore',
+      name: 'DataSyncService',
+    );
   }
 
   Future<void> _syncTasksToFirestore(String userId) async {
@@ -208,17 +281,25 @@ class DataSyncService {
     final localTaskIds = localTasks.map((task) => task.id).toSet();
 
     final batch = _firestore!.batch();
-    final tasksRef = _firestore.collection('users').doc(userId).collection('tasks');
+    final tasksRef = _firestore
+        .collection('users')
+        .doc(userId)
+        .collection('tasks');
 
     // Get all tasks currently in Firestore
     final firestoreSnapshot = await tasksRef.get();
-    final firestoreTaskIds = firestoreSnapshot.docs.map((doc) => doc.id).toSet();
+    final firestoreTaskIds = firestoreSnapshot.docs
+        .map((doc) => doc.id)
+        .toSet();
 
     // Delete tasks from Firestore that don't exist locally (handles deletions)
     final tasksToDelete = firestoreTaskIds.difference(localTaskIds);
     for (final taskId in tasksToDelete) {
       batch.delete(tasksRef.doc(taskId));
-      AppLogging.logInfo('Deleting task $taskId from Firestore', name: 'DataSyncService');
+      AppLogging.logInfo(
+        'Deleting task $taskId from Firestore',
+        name: 'DataSyncService',
+      );
     }
 
     // Add/update tasks that exist locally
@@ -250,37 +331,63 @@ class DataSyncService {
     }
 
     await batch.commit();
-    AppLogging.logInfo('Synced ${localTasks.length} tasks to Firestore, deleted ${tasksToDelete.length} tasks', name: 'DataSyncService');
+    AppLogging.logInfo(
+      'Synced ${localTasks.length} tasks to Firestore, deleted ${tasksToDelete.length} tasks',
+      name: 'DataSyncService',
+    );
   }
 
   Future<void> _syncCategoriesToFirestore(String userId) async {
-    AppLogging.logInfo('Syncing categories to Firestore', name: 'DataSyncService');
+    AppLogging.logInfo(
+      'Syncing categories to Firestore',
+      name: 'DataSyncService',
+    );
 
     final localCategories = await _categoryRepository.getAllCategories();
-    final localCategoryIds = localCategories.map((category) => category.id).toSet();
+    final localCategoryIds = localCategories
+        .map((category) => category.id)
+        .toSet();
 
     final batch = _firestore!.batch();
-    final categoriesRef = _firestore.collection('users').doc(userId).collection('categories');
+    final categoriesRef = _firestore
+        .collection('users')
+        .doc(userId)
+        .collection('categories');
 
     // Get all categories currently in Firestore
     final firestoreSnapshot = await categoriesRef.get();
-    final firestoreCategoryIds = firestoreSnapshot.docs.map((doc) => doc.id).toSet();
+    final firestoreCategoryIds = firestoreSnapshot.docs
+        .map((doc) => doc.id)
+        .toSet();
 
     // Delete categories from Firestore that don't exist locally (handles deletions)
-    final categoriesToDelete = firestoreCategoryIds.difference(localCategoryIds);
+    final categoriesToDelete = firestoreCategoryIds.difference(
+      localCategoryIds,
+    );
     for (final categoryId in categoriesToDelete) {
       batch.delete(categoriesRef.doc(categoryId));
-      AppLogging.logInfo('Deleting category $categoryId from Firestore', name: 'DataSyncService');
+      AppLogging.logInfo(
+        'Deleting category $categoryId from Firestore',
+        name: 'DataSyncService',
+      );
     }
 
     // Add/update categories that exist locally
     for (final category in localCategories) {
       final categoryRef = categoriesRef.doc(category.id);
-      batch.set(categoryRef, {'name': category.name, 'color': category.color.value, 'icon': category.icon, 'createdAt': category.createdAt.toIso8601String()});
+      batch.set(categoryRef, {
+        'name': category.name,
+        'color': category.color.value,
+        'icon': category.icon,
+        'createdAt': category.createdAt.toIso8601String(),
+      });
     }
 
     await batch.commit();
-    AppLogging.logInfo('Synced ${localCategories.length} categories to Firestore, deleted ${categoriesToDelete.length} categories', name: 'DataSyncService');
+    AppLogging.logInfo(
+      'Synced ${localCategories.length} categories to Firestore, deleted ${categoriesToDelete.length} categories',
+      name: 'DataSyncService',
+    );
   }
 
   Future<void> _syncMoodsToFirestore(String userId) async {
@@ -290,17 +397,25 @@ class DataSyncService {
     final localMoodIds = localMoods.map((mood) => mood.id).toSet();
 
     final batch = _firestore!.batch();
-    final moodsRef = _firestore.collection('users').doc(userId).collection('moods');
+    final moodsRef = _firestore
+        .collection('users')
+        .doc(userId)
+        .collection('moods');
 
     // Get all moods currently in Firestore
     final firestoreSnapshot = await moodsRef.get();
-    final firestoreMoodIds = firestoreSnapshot.docs.map((doc) => doc.id).toSet();
+    final firestoreMoodIds = firestoreSnapshot.docs
+        .map((doc) => doc.id)
+        .toSet();
 
     // Delete moods from Firestore that don't exist locally (handles deletions)
     final moodsToDelete = firestoreMoodIds.difference(localMoodIds);
     for (final moodId in moodsToDelete) {
       batch.delete(moodsRef.doc(moodId));
-      AppLogging.logInfo('Deleting mood $moodId from Firestore', name: 'DataSyncService');
+      AppLogging.logInfo(
+        'Deleting mood $moodId from Firestore',
+        name: 'DataSyncService',
+      );
     }
 
     // Add/update moods that exist locally (with all fields)
@@ -320,20 +435,32 @@ class DataSyncService {
     }
 
     await batch.commit();
-    AppLogging.logInfo('Synced ${localMoods.length} moods to Firestore, deleted ${moodsToDelete.length} moods', name: 'DataSyncService');
+    AppLogging.logInfo(
+      'Synced ${localMoods.length} moods to Firestore, deleted ${moodsToDelete.length} moods',
+      name: 'DataSyncService',
+    );
   }
 
   Future<void> _syncUserFromFirestore(String userId) async {
-    AppLogging.logInfo('Syncing user profile from Firestore', name: 'DataSyncService');
+    AppLogging.logInfo(
+      'Syncing user profile from Firestore',
+      name: 'DataSyncService',
+    );
 
     // Since UserRepository.getUser already fetches from Firestore if not local
     await _userRepository.getUser(userId);
 
-    AppLogging.logInfo('Synced user profile from Firestore', name: 'DataSyncService');
+    AppLogging.logInfo(
+      'Synced user profile from Firestore',
+      name: 'DataSyncService',
+    );
   }
 
   Future<void> _syncUserToFirestore(String userId) async {
-    AppLogging.logInfo('Syncing user profile to Firestore', name: 'DataSyncService');
+    AppLogging.logInfo(
+      'Syncing user profile to Firestore',
+      name: 'DataSyncService',
+    );
 
     final user = await _userRepository.getUser(userId);
     if (user != null) {
@@ -341,13 +468,23 @@ class DataSyncService {
       await _userRepository.saveUser(user);
     }
 
-    AppLogging.logInfo('Synced user profile to Firestore', name: 'DataSyncService');
+    AppLogging.logInfo(
+      'Synced user profile to Firestore',
+      name: 'DataSyncService',
+    );
   }
 
   Future<void> _syncSettingsFromFirestore(String userId) async {
-    AppLogging.logInfo('Syncing user settings from Firestore', name: 'DataSyncService');
+    AppLogging.logInfo(
+      'Syncing user settings from Firestore',
+      name: 'DataSyncService',
+    );
 
-    final settingsRef = _firestore!.collection('users').doc(userId).collection('settings').doc('user_settings');
+    final settingsRef = _firestore!
+        .collection('users')
+        .doc(userId)
+        .collection('settings')
+        .doc('user_settings');
     final doc = await settingsRef.get();
 
     if (doc.exists) {
@@ -358,17 +495,30 @@ class DataSyncService {
       }
     }
 
-    AppLogging.logInfo('Synced user settings from Firestore', name: 'DataSyncService');
+    AppLogging.logInfo(
+      'Synced user settings from Firestore',
+      name: 'DataSyncService',
+    );
   }
 
   Future<void> _syncSettingsToFirestore(String userId) async {
-    AppLogging.logInfo('Syncing user settings to Firestore', name: 'DataSyncService');
+    AppLogging.logInfo(
+      'Syncing user settings to Firestore',
+      name: 'DataSyncService',
+    );
 
-    final settingsRef = _firestore!.collection('users').doc(userId).collection('settings').doc('user_settings');
+    final settingsRef = _firestore!
+        .collection('users')
+        .doc(userId)
+        .collection('settings')
+        .doc('user_settings');
     final settingsJson = _settingsService.settings.toJson();
     await settingsRef.set(settingsJson);
 
-    AppLogging.logInfo('Synced user settings to Firestore', name: 'DataSyncService');
+    AppLogging.logInfo(
+      'Synced user settings to Firestore',
+      name: 'DataSyncService',
+    );
   }
 
   // Public method to save user data during sign-in

@@ -6,13 +6,23 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import '../models/task.dart';
 import '../repositories/task_repository.dart';
+
 class DataManagementService {
   final TaskRepository _taskRepository = TaskRepository();
 
   Future<String> exportTasksToCSV() async {
     final tasks = await _taskRepository.getAllTasks();
     List<List<String>> csvData = [
-      ['ID', 'Title', 'Description', 'Priority', 'DueDate', 'ReminderDate', 'CategoryId', 'IsCompleted']
+      [
+        'ID',
+        'Title',
+        'Description',
+        'Priority',
+        'DueDate',
+        'ReminderDate',
+        'CategoryId',
+        'IsCompleted',
+      ],
     ];
 
     for (var task in tasks) {
@@ -30,7 +40,8 @@ class DataManagementService {
 
     String csv = const ListToCsvConverter().convert(csvData);
     final directory = await getApplicationDocumentsDirectory();
-    final path = '${directory.path}/tasks_export_${DateTime.now().millisecondsSinceEpoch}.csv';
+    final path =
+        '${directory.path}/tasks_export_${DateTime.now().millisecondsSinceEpoch}.csv';
     final file = File(path);
     await file.writeAsString(csv);
     return path;
@@ -41,7 +52,8 @@ class DataManagementService {
     final jsonList = tasks.map((task) => task.toJson()).toList();
     final jsonString = jsonEncode(jsonList);
     final directory = await getApplicationDocumentsDirectory();
-    final path = '${directory.path}/tasks_export_${DateTime.now().millisecondsSinceEpoch}.json';
+    final path =
+        '${directory.path}/tasks_export_${DateTime.now().millisecondsSinceEpoch}.json';
     final file = File(path);
     await file.writeAsString(jsonString);
     return path;
@@ -51,7 +63,8 @@ class DataManagementService {
     final tasks = await _taskRepository.getAllTasks();
     final icsContent = _generateICSContent(tasks);
     final directory = await getApplicationDocumentsDirectory();
-    final path = '${directory.path}/tasks_export_${DateTime.now().millisecondsSinceEpoch}.ics';
+    final path =
+        '${directory.path}/tasks_export_${DateTime.now().millisecondsSinceEpoch}.ics';
     final file = File(path);
     await file.writeAsString(icsContent);
     return path;
@@ -72,11 +85,17 @@ class DataManagementService {
           buffer.writeln('DESCRIPTION:${task.description}');
         }
         buffer.writeln('DTSTART:${_formatICSDate(task.dueDate!)}');
-        buffer.writeln('DTEND:${_formatICSDate(task.dueDate!.add(const Duration(hours: 1)))}');
-        buffer.writeln('STATUS:${task.isCompleted ? 'COMPLETED' : 'CONFIRMED'}');
+        buffer.writeln(
+          'DTEND:${_formatICSDate(task.dueDate!.add(const Duration(hours: 1)))}',
+        );
+        buffer.writeln(
+          'STATUS:${task.isCompleted ? 'COMPLETED' : 'CONFIRMED'}',
+        );
         if (task.reminderDate != null) {
           buffer.writeln('BEGIN:VALARM');
-          buffer.writeln('TRIGGER:-PT${task.reminderDate!.difference(DateTime.now()).inMinutes}M');
+          buffer.writeln(
+            'TRIGGER:-PT${task.reminderDate!.difference(DateTime.now()).inMinutes}M',
+          );
           buffer.writeln('ACTION:DISPLAY');
           buffer.writeln('DESCRIPTION:Reminder for ${task.title}');
           buffer.writeln('END:VALARM');
@@ -111,7 +130,10 @@ class DataManagementService {
   Future<void> importTasksFromCSV(String filePath) async {
     final file = File(filePath);
     final content = await file.readAsString();
-    List<List<dynamic>> csvTable = const CsvToListConverter().convert(content, eol: '\n');
+    List<List<dynamic>> csvTable = const CsvToListConverter().convert(
+      content,
+      eol: '\n',
+    );
 
     if (csvTable.isEmpty) return;
 

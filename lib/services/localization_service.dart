@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tazbeet/l10n/app_localizations.dart';
- import '../models/task.dart';
+import '../models/task.dart';
 
 class LocalizationService {
   static AppLocalizations? _localizations;
@@ -16,7 +16,9 @@ class LocalizationService {
 
   static AppLocalizations get instance {
     if (_localizations == null) {
-      throw Exception('LocalizationService not initialized. Call LocalizationService.initialize(context) first.');
+      throw Exception(
+        'LocalizationService not initialized. Call LocalizationService.initialize(context) first.',
+      );
     }
     return _localizations!;
   }
@@ -27,7 +29,8 @@ class LocalizationService {
   static String get longBreak => _localizations?.longBreak ?? 'Long Break';
   static String get paused => _localizations?.paused ?? 'Paused';
   static String get idle => _localizations?.idle ?? 'Idle';
-  static String get pomodoroSessionCompleted => _localizations?.pomodoroSessionCompleted ?? 'Pomodoro Session Completed';
+  static String get pomodoroSessionCompleted =>
+      _localizations?.pomodoroSessionCompleted ?? 'Pomodoro Session Completed';
 
   // Task priority labels with fallbacks
   static String getPriorityLabel(TaskPriority priority) {

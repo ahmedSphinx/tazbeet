@@ -13,7 +13,11 @@ class AddTaskDialog extends StatefulWidget {
   final Function(Task) onTaskAdded;
   final bool isSubtask;
 
-  const AddTaskDialog({super.key, required this.onTaskAdded, this.isSubtask = false});
+  const AddTaskDialog({
+    super.key,
+    required this.onTaskAdded,
+    this.isSubtask = false,
+  });
 
   @override
   State<AddTaskDialog> createState() => _AddTaskDialogState();
@@ -40,11 +44,15 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
     return BlocBuilder<CategoryBloc, CategoryState>(
       builder: (context, state) {
         return Padding(
-          padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.of(context).viewInsets.bottom,
+          ),
 
           child: Container(
             constraints: BoxConstraints(
-              maxHeight: MediaQuery.of(context).size.height * 0.8, // Limit height to 80% of screen
+              maxHeight:
+                  MediaQuery.of(context).size.height *
+                  0.8, // Limit height to 80% of screen
             ),
             padding: const EdgeInsets.all(24),
             child: SingleChildScrollView(
@@ -53,14 +61,21 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(widget.isSubtask ? AppLocalizations.of(context)!.addSubtask : AppLocalizations.of(context)!.addTaskTitle, style: Theme.of(context).textTheme.titleLarge),
+                  Text(
+                    widget.isSubtask
+                        ? AppLocalizations.of(context)!.addSubtask
+                        : AppLocalizations.of(context)!.addTaskTitle,
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
                   const SizedBox(height: 24),
                   TextField(
                     controller: _titleController,
                     decoration: InputDecoration(
                       labelText: AppLocalizations.of(context)!.taskTitleLabel,
                       hintText: AppLocalizations.of(context)!.taskTitleLabel,
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                     ),
                     autofocus: true,
                     inputFormatters: [LengthLimitingTextInputFormatter(100)],
@@ -69,9 +84,15 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
                   TextField(
                     controller: _descriptionController,
                     decoration: InputDecoration(
-                      labelText: AppLocalizations.of(context)!.taskDescriptionLabel,
-                      hintText: AppLocalizations.of(context)!.taskDescriptionLabel,
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                      labelText: AppLocalizations.of(
+                        context,
+                      )!.taskDescriptionLabel,
+                      hintText: AppLocalizations.of(
+                        context,
+                      )!.taskDescriptionLabel,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                     ),
                     maxLines: 3,
                     inputFormatters: [LengthLimitingTextInputFormatter(500)],
@@ -82,14 +103,19 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
                       value: selectedPriority,
                       decoration: InputDecoration(
                         labelText: AppLocalizations.of(context)!.priorityLabel,
-                        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
                       ),
                       items: TaskPriority.values.map((priority) {
                         return DropdownMenuItem(
                           value: priority,
                           child: Text(
                             _getPriorityLabel(priority, context),
-                            style: TextStyle(color: _getPriorityColor(priority), fontWeight: FontWeight.w600),
+                            style: TextStyle(
+                              color: _getPriorityColor(priority),
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         );
                       }).toList(),
@@ -105,7 +131,14 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
 
                     InkWell(
                       onTap: () async {
-                        final pickedDate = await showDatePicker(context: context, initialDate: DateTime.now(), firstDate: DateTime.now(), lastDate: DateTime.now().add(const Duration(days: 365)));
+                        final pickedDate = await showDatePicker(
+                          context: context,
+                          initialDate: DateTime.now(),
+                          firstDate: DateTime.now(),
+                          lastDate: DateTime.now().add(
+                            const Duration(days: 365),
+                          ),
+                        );
 
                         if (pickedDate != null) {
                           setState(() => selectedDueDate = pickedDate);
@@ -118,13 +151,22 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
 
                           suffixIcon: const Icon(Icons.calendar_today),
 
-                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
                         ),
 
                         child: Text(
-                          selectedDueDate != null ? '${selectedDueDate!.day}/${selectedDueDate!.month}/${selectedDueDate!.year}' : AppLocalizations.of(context)!.selectDueDate,
+                          selectedDueDate != null
+                              ? '${selectedDueDate!.day}/${selectedDueDate!.month}/${selectedDueDate!.year}'
+                              : AppLocalizations.of(context)!.selectDueDate,
 
-                          style: TextStyle(color: selectedDueDate != null ? Theme.of(context).colorScheme.onSurface : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6)),
+                          style: TextStyle(
+                            color: selectedDueDate != null
+                                ? Theme.of(context).colorScheme.onSurface
+                                : Theme.of(context).colorScheme.onSurface
+                                      .withValues(alpha: 0.6),
+                          ),
                         ),
                       ),
                     ),
@@ -135,10 +177,24 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
                     if (state is CategoryLoaded && state.categories.isNotEmpty)
                       DropdownButtonFormField<String?>(
                         value: selectedCategoryId,
-                        decoration: InputDecoration(labelText: AppLocalizations.of(context)!.categoryLabel),
+                        decoration: InputDecoration(
+                          labelText: AppLocalizations.of(
+                            context,
+                          )!.categoryLabel,
+                        ),
                         items: [
-                          DropdownMenuItem<String?>(value: null, child: Text(AppLocalizations.of(context)!.noCategory)),
-                          ...state.categories.map((category) => DropdownMenuItem<String?>(value: category.id, child: Text(category.name))),
+                          DropdownMenuItem<String?>(
+                            value: null,
+                            child: Text(
+                              AppLocalizations.of(context)!.noCategory,
+                            ),
+                          ),
+                          ...state.categories.map(
+                            (category) => DropdownMenuItem<String?>(
+                              value: category.id,
+                              child: Text(category.name),
+                            ),
+                          ),
                         ],
                         onChanged: (value) {
                           selectedCategoryId = value;
@@ -153,12 +209,19 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(AppLocalizations.of(context)!.repeatSettings, style: Theme.of(context).textTheme.titleMedium),
+                        Text(
+                          AppLocalizations.of(context)!.repeatSettings,
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
                         IconButton(
                           onPressed: () => setState(() {
                             _showRepeatSettings = !_showRepeatSettings;
                           }),
-                          icon: Icon(_showRepeatSettings ? Icons.expand_less : Icons.expand_more),
+                          icon: Icon(
+                            _showRepeatSettings
+                                ? Icons.expand_less
+                                : Icons.expand_more,
+                          ),
                         ),
                       ],
                     ),
@@ -178,9 +241,17 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
-                      TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(AppLocalizations.of(context)!.cancelButton)),
+                      TextButton(
+                        onPressed: () => Navigator.of(context).pop(),
+                        child: Text(AppLocalizations.of(context)!.cancelButton),
+                      ),
                       const SizedBox(width: 8),
-                      ElevatedButton(onPressed: _handleAddTask, child: Text(AppLocalizations.of(context)!.addTaskButton)),
+                      ElevatedButton(
+                        onPressed: _handleAddTask,
+                        child: Text(
+                          AppLocalizations.of(context)!.addTaskButton,
+                        ),
+                      ),
                     ],
                   ),
                 ],
@@ -194,17 +265,25 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
 
   void _handleAddTask() {
     if (_titleController.text.trim().isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.nameRequired), backgroundColor: Colors.red));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.nameRequired),
+          backgroundColor: Colors.red,
+        ),
+      );
       return;
     }
 
     final now = DateTime.now();
     // Use timestamp + microseconds + random to avoid ID collisions
-    final newId = '${now.millisecondsSinceEpoch}_${now.microsecond}_${now.hashCode.abs() % 10000}';
+    final newId =
+        '${now.millisecondsSinceEpoch}_${now.microsecond}_${now.hashCode.abs() % 10000}';
     final task = Task(
       id: newId,
       title: _titleController.text.trim(),
-      description: _descriptionController.text.trim().isEmpty ? null : _descriptionController.text.trim(),
+      description: _descriptionController.text.trim().isEmpty
+          ? null
+          : _descriptionController.text.trim(),
       priority: selectedPriority,
       dueDate: selectedDueDate,
       categoryId: selectedCategoryId,

@@ -94,14 +94,18 @@ class UserSettings {
     return UserSettings(
       themeMode: themeMode ?? this.themeMode,
       enableNotifications: enableNotifications ?? this.enableNotifications,
-      notificationFrequency: notificationFrequency ?? this.notificationFrequency,
+      notificationFrequency:
+          notificationFrequency ?? this.notificationFrequency,
       enableSound: enableSound ?? this.enableSound,
       enableVibration: enableVibration ?? this.enableVibration,
       pomodoroPreset: pomodoroPreset ?? this.pomodoroPreset,
       customWorkDuration: customWorkDuration ?? this.customWorkDuration,
-      customShortBreakDuration: customShortBreakDuration ?? this.customShortBreakDuration,
-      customLongBreakDuration: customLongBreakDuration ?? this.customLongBreakDuration,
-      sessionsUntilLongBreak: sessionsUntilLongBreak ?? this.sessionsUntilLongBreak,
+      customShortBreakDuration:
+          customShortBreakDuration ?? this.customShortBreakDuration,
+      customLongBreakDuration:
+          customLongBreakDuration ?? this.customLongBreakDuration,
+      sessionsUntilLongBreak:
+          sessionsUntilLongBreak ?? this.sessionsUntilLongBreak,
       enableAutoBackup: enableAutoBackup ?? this.enableAutoBackup,
       backupFrequencyDays: backupFrequencyDays ?? this.backupFrequencyDays,
       enableAnalytics: enableAnalytics ?? this.enableAnalytics,
@@ -112,7 +116,8 @@ class UserSettings {
       enableHighContrast: enableHighContrast ?? this.enableHighContrast,
       enableLargeText: enableLargeText ?? this.enableLargeText,
       enableScreenReader: enableScreenReader ?? this.enableScreenReader,
-      enableMoodNotifications: enableMoodNotifications ?? this.enableMoodNotifications,
+      enableMoodNotifications:
+          enableMoodNotifications ?? this.enableMoodNotifications,
       moodCheckInTimes: moodCheckInTimes ?? this.moodCheckInTimes,
     );
   }
@@ -148,7 +153,8 @@ class UserSettings {
     return UserSettings(
       themeMode: ThemeMode.values[json['themeMode'] ?? 0],
       enableNotifications: json['enableNotifications'] ?? true,
-      notificationFrequency: NotificationFrequency.values[json['notificationFrequency'] ?? 0],
+      notificationFrequency:
+          NotificationFrequency.values[json['notificationFrequency'] ?? 0],
       enableSound: json['enableSound'] ?? true,
       enableVibration: json['enableVibration'] ?? true,
       pomodoroPreset: PomodoroPreset.values[json['pomodoroPreset'] ?? 0],
@@ -167,7 +173,9 @@ class UserSettings {
       enableLargeText: json['enableLargeText'] ?? false,
       enableScreenReader: json['enableScreenReader'] ?? false,
       enableMoodNotifications: json['enableMoodNotifications'] ?? false,
-      moodCheckInTimes: List<String>.from(json['moodCheckInTimes'] ?? ['09:00', '15:00', '21:00']),
+      moodCheckInTimes: List<String>.from(
+        json['moodCheckInTimes'] ?? ['09:00', '15:00', '21:00'],
+      ),
     );
   }
 }
@@ -239,14 +247,28 @@ class SettingsService extends ChangeNotifier {
     await updateSettings(_settings.copyWith(pomodoroPreset: preset));
   }
 
-  Future<void> setCustomPomodoroDurations({int? workDuration, int? shortBreakDuration, int? longBreakDuration, int? sessionsUntilLongBreak}) async {
-    await updateSettings(_settings.copyWith(customWorkDuration: workDuration, customShortBreakDuration: shortBreakDuration, customLongBreakDuration: longBreakDuration, sessionsUntilLongBreak: sessionsUntilLongBreak));
+  Future<void> setCustomPomodoroDurations({
+    int? workDuration,
+    int? shortBreakDuration,
+    int? longBreakDuration,
+    int? sessionsUntilLongBreak,
+  }) async {
+    await updateSettings(
+      _settings.copyWith(
+        customWorkDuration: workDuration,
+        customShortBreakDuration: shortBreakDuration,
+        customLongBreakDuration: longBreakDuration,
+        sessionsUntilLongBreak: sessionsUntilLongBreak,
+      ),
+    );
   }
 
   Future<void> setMoodNotificationsEnabled(bool enabled) async {
     await updateSettings(_settings.copyWith(enableMoodNotifications: enabled));
     if (enabled) {
-      await NotificationService().scheduleMoodCheckInNotifications(_settings.moodCheckInTimes);
+      await NotificationService().scheduleMoodCheckInNotifications(
+        _settings.moodCheckInTimes,
+      );
     } else {
       await NotificationService().cancelMoodCheckInNotifications();
     }
@@ -260,7 +282,12 @@ class SettingsService extends ChangeNotifier {
       if (parts.length == 2) {
         final hour = int.tryParse(parts[0]);
         final minute = int.tryParse(parts[1]);
-        if (hour != null && minute != null && hour >= 0 && hour <= 23 && minute >= 0 && minute <= 59) {
+        if (hour != null &&
+            minute != null &&
+            hour >= 0 &&
+            hour <= 23 &&
+            minute >= 0 &&
+            minute <= 59) {
           validTimes.add(time);
         }
       }

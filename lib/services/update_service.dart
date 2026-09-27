@@ -6,7 +6,14 @@ import 'package:in_app_update/in_app_update.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-enum UpdateStatus { checking, available, downloading, installing, upToDate, error }
+enum UpdateStatus {
+  checking,
+  available,
+  downloading,
+  installing,
+  upToDate,
+  error,
+}
 
 class UpdateInfo {
   final String version;
@@ -14,7 +21,12 @@ class UpdateInfo {
   final bool isImmediateUpdate;
   final UpdateStatus status;
 
-  const UpdateInfo({required this.version, this.releaseNotes, this.isImmediateUpdate = false, required this.status});
+  const UpdateInfo({
+    required this.version,
+    this.releaseNotes,
+    this.isImmediateUpdate = false,
+    required this.status,
+  });
 }
 
 class UpdateService extends ChangeNotifier {
@@ -54,9 +66,14 @@ class UpdateService extends ChangeNotifier {
       final updateInfo = await InAppUpdate.checkForUpdate();
 
       if (updateInfo.updateAvailability == UpdateAvailability.updateAvailable) {
-        final newVersion = updateInfo.availableVersionCode?.toString() ?? 'Unknown';
+        final newVersion =
+            updateInfo.availableVersionCode?.toString() ?? 'Unknown';
 
-        _updateInfo = UpdateInfo(version: newVersion, isImmediateUpdate: updateInfo.immediateUpdateAllowed, status: UpdateStatus.available);
+        _updateInfo = UpdateInfo(
+          version: newVersion,
+          isImmediateUpdate: updateInfo.immediateUpdateAllowed,
+          status: UpdateStatus.available,
+        );
 
         _setStatus(UpdateStatus.available);
         notifyListeners();
@@ -156,7 +173,9 @@ class UpdateService extends ChangeNotifier {
       const oneDayInMs = 24 * 60 * 60 * 1000; // 24 hours
 
       if (lastCheck != null && (now - lastCheck) < oneDayInMs) {
-        AppLogging.logInfo('Update check skipped - checked within last 24 hours');
+        AppLogging.logInfo(
+          'Update check skipped - checked within last 24 hours',
+        );
         return; // Skip if checked within last 24 hours
       }
 

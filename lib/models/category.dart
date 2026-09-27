@@ -65,5 +65,13 @@ class Category extends Equatable {
   }
 
   @override
-  List<Object?> get props => [id, name, color, icon, createdAt, isDefault, tasksCount];
+  List<Object?> get props => [
+    id,
+    name,
+    color,
+    icon,
+    createdAt,
+    isDefault,
+    tasksCount,
+  ];
 }

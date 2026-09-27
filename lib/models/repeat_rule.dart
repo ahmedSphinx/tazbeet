@@ -17,9 +17,25 @@ class RepeatRule extends Equatable {
   final DateTime startDate;
   final bool includeTime; // Whether to repeat at specific time
 
-  const RepeatRule({required this.frequency, this.repeatType = RepeatType.forever, this.daysOfWeek = const [], this.endDate, this.repeatCount, required this.startDate, this.includeTime = false});
+  const RepeatRule({
+    required this.frequency,
+    this.repeatType = RepeatType.forever,
+    this.daysOfWeek = const [],
+    this.endDate,
+    this.repeatCount,
+    required this.startDate,
+    this.includeTime = false,
+  });
 
-  RepeatRule copyWith({RepeatFrequency? frequency, RepeatType? repeatType, List<int>? daysOfWeek, DateTime? endDate, int? repeatCount, DateTime? startDate, bool? includeTime}) {
+  RepeatRule copyWith({
+    RepeatFrequency? frequency,
+    RepeatType? repeatType,
+    List<int>? daysOfWeek,
+    DateTime? endDate,
+    int? repeatCount,
+    DateTime? startDate,
+    bool? includeTime,
+  }) {
     return RepeatRule(
       frequency: frequency ?? this.frequency,
       repeatType: repeatType ?? this.repeatType,
@@ -162,5 +178,13 @@ class RepeatRule extends Equatable {
   }
 
   @override
-  List<Object?> get props => [frequency, repeatType, daysOfWeek, endDate, repeatCount, startDate, includeTime];
+  List<Object?> get props => [
+    frequency,
+    repeatType,
+    daysOfWeek,
+    endDate,
+    repeatCount,
+    startDate,
+    includeTime,
+  ];
 }

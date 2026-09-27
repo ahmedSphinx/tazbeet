@@ -21,9 +21,12 @@ class FirebaseServiceWrapper {
     // Check Google Play Services availability on Android only
     if (Platform.isAndroid) {
       try {
-        final availability = await GoogleApiAvailability.instance.checkGooglePlayServicesAvailability();
+        final availability = await GoogleApiAvailability.instance
+            .checkGooglePlayServicesAvailability();
         if (availability != GooglePlayServicesAvailability.success) {
-          AppLogging.logWarning('Google Play Services not available: $availability');
+          AppLogging.logWarning(
+            'Google Play Services not available: $availability',
+          );
           _hasError = true;
           return false;
         }
@@ -33,7 +36,7 @@ class FirebaseServiceWrapper {
         return false;
       }
     }
-/* 
+    /* 
 
 
 
@@ -44,7 +47,9 @@ class FirebaseServiceWrapper {
     try {
       // Initialize Firebase only if not already initialized
       if (Firebase.apps.isEmpty) {
-        await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+        await Firebase.initializeApp(
+          options: DefaultFirebaseOptions.currentPlatform,
+        );
       }
       _isInitialized = true;
       AppLogging.logInfo('Firebase initialized successfully');
@@ -108,7 +113,9 @@ class FirebaseServiceWrapper {
   }
 
   /// Safe Firestore operation wrapper
-  static Future<T?> safeFirestoreOperation<T>(Future<T> Function() operation) async {
+  static Future<T?> safeFirestoreOperation<T>(
+    Future<T> Function() operation,
+  ) async {
     if (!isFirebaseAvailable) {
       AppLogging.logInfo('Firestore not available, skipping operation');
       return null;

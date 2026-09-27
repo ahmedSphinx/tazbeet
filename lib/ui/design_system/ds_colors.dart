@@ -67,10 +67,16 @@ class DSColors {
   }
 
   // Helper to check if color meets contrast requirements
-  static bool meetsContrastRequirement(Color foreground, Color background, {double required = 4.5}) {
+  static bool meetsContrastRequirement(
+    Color foreground,
+    Color background, {
+    double required = 4.5,
+  }) {
     final fgLuminance = foreground.computeLuminance();
     final bgLuminance = background.computeLuminance();
-    final ratio = (fgLuminance > bgLuminance) ? (fgLuminance + 0.05) / (bgLuminance + 0.05) : (bgLuminance + 0.05) / (fgLuminance + 0.05);
+    final ratio = (fgLuminance > bgLuminance)
+        ? (fgLuminance + 0.05) / (bgLuminance + 0.05)
+        : (bgLuminance + 0.05) / (fgLuminance + 0.05);
     return ratio >= required;
   }
 }

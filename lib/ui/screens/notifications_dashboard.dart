@@ -44,8 +44,22 @@ class _NotificationsDashboardState extends State<NotificationsDashboard> {
   Future<void> _loadUpcomingTasks() async {
     final allTasks = await _taskRepository.getAllTasks();
     final now = DateTime.now();
-    final upcoming = allTasks.where((task) => task.reminderDate != null && task.reminderDate!.isAfter(now) && !task.isCompleted).toList();
-    final overdue = allTasks.where((task) => task.dueDate != null && task.dueDate!.isBefore(now) && !task.isCompleted).toList();
+    final upcoming = allTasks
+        .where(
+          (task) =>
+              task.reminderDate != null &&
+              task.reminderDate!.isAfter(now) &&
+              !task.isCompleted,
+        )
+        .toList();
+    final overdue = allTasks
+        .where(
+          (task) =>
+              task.dueDate != null &&
+              task.dueDate!.isBefore(now) &&
+              !task.isCompleted,
+        )
+        .toList();
     upcoming.sort((a, b) => a.reminderDate!.compareTo(b.reminderDate!));
     overdue.sort((a, b) => a.dueDate!.compareTo(b.dueDate!));
     setState(() {
@@ -60,7 +74,10 @@ class _NotificationsDashboardState extends State<NotificationsDashboard> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(AppLocalizations.of(context)!.notificationsSection), backgroundColor: Theme.of(context).colorScheme.inversePrimary),
+      appBar: AppBar(
+        title: Text(AppLocalizations.of(context)!.notificationsSection),
+        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -96,18 +113,30 @@ class _NotificationsDashboardState extends State<NotificationsDashboard> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(AppLocalizations.of(context)!.notificationsSection, style: Theme.of(context).textTheme.titleLarge),
+            Text(
+              AppLocalizations.of(context)!.notificationsSection,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
             const SizedBox(height: 8),
             Text(
-              _systemNotificationsEnabled ? 'الإشعارات مفعلة في النظام' : 'الإشعارات معطلة في النظام - اذهب إلى الإعدادات لتفعيلها',
-              style: TextStyle(color: _systemNotificationsEnabled ? Colors.green : Colors.red, fontSize: 14),
+              _systemNotificationsEnabled
+                  ? 'الإشعارات مفعلة في النظام'
+                  : 'الإشعارات معطلة في النظام - اذهب إلى الإعدادات لتفعيلها',
+              style: TextStyle(
+                color: _systemNotificationsEnabled ? Colors.green : Colors.red,
+                fontSize: 14,
+              ),
             ),
             const SizedBox(height: 8),
 
             // Enable/Disable Notifications
             SwitchListTile(
               title: Text(AppLocalizations.of(context)!.enableNotifications),
-              subtitle: Text(AppLocalizations.of(context)!.receiveNotificationsForTasksAndReminders),
+              subtitle: Text(
+                AppLocalizations.of(
+                  context,
+                )!.receiveNotificationsForTasksAndReminders,
+              ),
               value: _notificationsEnabled,
               onChanged: (value) {
                 setState(() {
@@ -123,7 +152,9 @@ class _NotificationsDashboardState extends State<NotificationsDashboard> {
               // Sound Settings
               SwitchListTile(
                 title: Text(AppLocalizations.of(context)!.sound),
-                subtitle: Text(AppLocalizations.of(context)!.playSoundForNotifications),
+                subtitle: Text(
+                  AppLocalizations.of(context)!.playSoundForNotifications,
+                ),
                 value: _soundEnabled,
                 onChanged: (value) {
                   setState(() {
@@ -135,7 +166,9 @@ class _NotificationsDashboardState extends State<NotificationsDashboard> {
               // Vibration Settings
               SwitchListTile(
                 title: Text(AppLocalizations.of(context)!.vibration),
-                subtitle: Text(AppLocalizations.of(context)!.vibrateForNotifications),
+                subtitle: Text(
+                  AppLocalizations.of(context)!.vibrateForNotifications,
+                ),
                 value: _vibrationEnabled,
                 onChanged: (value) {
                   setState(() {
@@ -160,8 +193,16 @@ class _NotificationsDashboardState extends State<NotificationsDashboard> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(AppLocalizations.of(context)!.upcoming, style: Theme.of(context).textTheme.titleLarge),
-                Text('${_upcomingTasks.length}', style: Theme.of(context).textTheme.titleMedium?.copyWith(color: Theme.of(context).colorScheme.primary)),
+                Text(
+                  AppLocalizations.of(context)!.upcoming,
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+                Text(
+                  '${_upcomingTasks.length}',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
+                ),
               ],
             ),
             const SizedBox(height: 16),
@@ -179,9 +220,16 @@ class _NotificationsDashboardState extends State<NotificationsDashboard> {
                     leading: const Icon(Icons.schedule),
                     title: Text(task.title),
                     subtitle: Text(
-                      task.reminderDate != null ? AppLocalizations.of(context)!.reminder('${task.reminderDate!.day}/${task.reminderDate!.month}/${task.reminderDate!.year}') : AppLocalizations.of(context)!.noReminderSet,
+                      task.reminderDate != null
+                          ? AppLocalizations.of(context)!.reminder(
+                              '${task.reminderDate!.day}/${task.reminderDate!.month}/${task.reminderDate!.year}',
+                            )
+                          : AppLocalizations.of(context)!.noReminderSet,
                     ),
-                    trailing: IconButton(icon: const Icon(Icons.notifications_off), onPressed: () => _cancelTaskReminder(task)),
+                    trailing: IconButton(
+                      icon: const Icon(Icons.notifications_off),
+                      onPressed: () => _cancelTaskReminder(task),
+                    ),
                   );
                 },
               ),
@@ -201,8 +249,18 @@ class _NotificationsDashboardState extends State<NotificationsDashboard> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(AppLocalizations.of(context)!.overdueTasks, style: Theme.of(context).textTheme.titleLarge?.copyWith(color: Colors.red)),
-                Text('${_overdueTasks.length}', style: Theme.of(context).textTheme.titleMedium?.copyWith(color: Colors.red)),
+                Text(
+                  AppLocalizations.of(context)!.overdueTasks,
+                  style: Theme.of(
+                    context,
+                  ).textTheme.titleLarge?.copyWith(color: Colors.red),
+                ),
+                Text(
+                  '${_overdueTasks.length}',
+                  style: Theme.of(
+                    context,
+                  ).textTheme.titleMedium?.copyWith(color: Colors.red),
+                ),
               ],
             ),
             const SizedBox(height: 16),
@@ -218,10 +276,18 @@ class _NotificationsDashboardState extends State<NotificationsDashboard> {
                   final task = _overdueTasks[index];
                   return ListTile(
                     leading: const Icon(Icons.warning, color: Colors.red),
-                    title: Text(task.title, style: const TextStyle(color: Colors.red)),
-                    subtitle: Text('${AppLocalizations.of(context)!.dueDate}: ${task.dueDate!.day}/${task.dueDate!.month}/${task.dueDate!.year}'),
+                    title: Text(
+                      task.title,
+                      style: const TextStyle(color: Colors.red),
+                    ),
+                    subtitle: Text(
+                      '${AppLocalizations.of(context)!.dueDate}: ${task.dueDate!.day}/${task.dueDate!.month}/${task.dueDate!.year}',
+                    ),
                     trailing: IconButton(
-                      icon: const Icon(Icons.notifications_active, color: Colors.red),
+                      icon: const Icon(
+                        Icons.notifications_active,
+                        color: Colors.red,
+                      ),
                       onPressed: () => _showOverdueNotification(task),
                     ),
                   );
@@ -240,9 +306,15 @@ class _NotificationsDashboardState extends State<NotificationsDashboard> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(AppLocalizations.of(context)!.quickControls, style: Theme.of(context).textTheme.titleLarge),
+            Text(
+              AppLocalizations.of(context)!.quickControls,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
             const SizedBox(height: 8),
-            Text('ملاحظة: التذكيرات المجدولة لا تظهر إذا كان التطبيق مفتوح. أغلق التطبيق لاختبارها.', style: TextStyle(color: Colors.orange, fontSize: 12)),
+            Text(
+              'ملاحظة: التذكيرات المجدولة لا تظهر إذا كان التطبيق مفتوح. أغلق التطبيق لاختبارها.',
+              style: TextStyle(color: Colors.orange, fontSize: 12),
+            ),
             const SizedBox(height: 8),
 
             Row(
@@ -252,7 +324,10 @@ class _NotificationsDashboardState extends State<NotificationsDashboard> {
                     onPressed: _testNotification,
                     icon: const Icon(Icons.notification_add),
                     label: Text(AppLocalizations.of(context)!.testNotification),
-                    style: ElevatedButton.styleFrom(backgroundColor: Colors.blue, foregroundColor: Colors.white),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.blue,
+                      foregroundColor: Colors.white,
+                    ),
                   ),
                 ),
                 const SizedBox(width: 16),
@@ -261,7 +336,10 @@ class _NotificationsDashboardState extends State<NotificationsDashboard> {
                     onPressed: _clearAllNotifications,
                     icon: const Icon(Icons.clear_all),
                     label: Text(AppLocalizations.of(context)!.clearAllButton),
-                    style: ElevatedButton.styleFrom(backgroundColor: Colors.grey, foregroundColor: Colors.white),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.grey,
+                      foregroundColor: Colors.white,
+                    ),
                   ),
                 ),
               ],
@@ -273,8 +351,13 @@ class _NotificationsDashboardState extends State<NotificationsDashboard> {
                   child: ElevatedButton.icon(
                     onPressed: _testReminderIn10Seconds,
                     icon: const Icon(Icons.timer),
-                    label: Text(AppLocalizations.of(context)!.testReminderIn10Seconds),
-                    style: ElevatedButton.styleFrom(backgroundColor: Colors.green, foregroundColor: Colors.white),
+                    label: Text(
+                      AppLocalizations.of(context)!.testReminderIn10Seconds,
+                    ),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.green,
+                      foregroundColor: Colors.white,
+                    ),
                   ),
                 ),
                 const SizedBox(width: 16),
@@ -283,7 +366,10 @@ class _NotificationsDashboardState extends State<NotificationsDashboard> {
                     onPressed: _openNotificationSettings,
                     icon: const Icon(Icons.settings),
                     label: const Text('Settings'),
-                    style: ElevatedButton.styleFrom(backgroundColor: Colors.orange, foregroundColor: Colors.white),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.orange,
+                      foregroundColor: Colors.white,
+                    ),
                   ),
                 ),
               ],
@@ -298,7 +384,13 @@ class _NotificationsDashboardState extends State<NotificationsDashboard> {
     await _notificationService.cancelTaskReminder(task.id);
     await _loadUpcomingTasks(); // Refresh the list
     if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.reminderCancelledFor(task.title))));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context)!.reminderCancelledFor(task.title),
+          ),
+        ),
+      );
     }
   }
 
@@ -308,12 +400,22 @@ class _NotificationsDashboardState extends State<NotificationsDashboard> {
 
   Future<void> _testNotification() async {
     // Create a test task for notification
-    final testTask = Task(id: 'test_notification', title: 'Test Notification', description: 'This is a test notification', createdAt: DateTime.now(), updatedAt: DateTime.now());
+    final testTask = Task(
+      id: 'test_notification',
+      title: 'Test Notification',
+      description: 'This is a test notification',
+      createdAt: DateTime.now(),
+      updatedAt: DateTime.now(),
+    );
 
     await _notificationService.showTaskDueNotification(testTask);
 
     if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.testNotificationSent)));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.testNotificationSent),
+        ),
+      );
     }
   }
 
@@ -326,7 +428,11 @@ class _NotificationsDashboardState extends State<NotificationsDashboard> {
     await _loadUpcomingTasks(); // Refresh the list
 
     if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.allNotificationsCleared)));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.allNotificationsCleared),
+        ),
+      );
     }
   }
 
@@ -334,7 +440,11 @@ class _NotificationsDashboardState extends State<NotificationsDashboard> {
     await _notificationService.scheduleTestReminder();
 
     if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.testReminderScheduled)));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.testReminderScheduled),
+        ),
+      );
     }
   }
 

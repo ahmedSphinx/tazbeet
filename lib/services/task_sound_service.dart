@@ -30,7 +30,9 @@ class TaskSoundService extends ChangeNotifier {
     final prefs = await SharedPreferences.getInstance();
     _soundEnabled = prefs.getBool('task_completion_sound_enabled') ?? true;
     _volume = prefs.getDouble('task_completion_sound_volume') ?? 0.7;
-    _selectedSound = prefs.getString('task_completion_selected_sound') ?? 'task_complete_1.mp3';
+    _selectedSound =
+        prefs.getString('task_completion_selected_sound') ??
+        'task_complete_1.mp3';
 
     _audioPlayer.setVolume(_volume);
     _audioPlayer.setReleaseMode(ReleaseMode.stop);
@@ -38,7 +40,10 @@ class TaskSoundService extends ChangeNotifier {
 
   Future<void> playTaskCompletionSound() async {
     if (!_soundEnabled) {
-      AppLogging.logInfo('Task completion sound is disabled', name: 'TaskSoundService');
+      AppLogging.logInfo(
+        'Task completion sound is disabled',
+        name: 'TaskSoundService',
+      );
       return;
     }
 
@@ -47,15 +52,26 @@ class TaskSoundService extends ChangeNotifier {
       await _audioPlayer.setSource(AssetSource('sounds/$_selectedSound'));
       await _audioPlayer.resume();
 
-      AppLogging.logInfo('Task completion sound played successfully: $_selectedSound', name: 'TaskSoundService');
+      AppLogging.logInfo(
+        'Task completion sound played successfully: $_selectedSound',
+        name: 'TaskSoundService',
+      );
     } catch (e) {
-      AppLogging.logError('Error playing task completion sound: $_selectedSound', name: 'TaskSoundService', error: e);
+      AppLogging.logError(
+        'Error playing task completion sound: $_selectedSound',
+        name: 'TaskSoundService',
+        error: e,
+      );
       // Fallback: try to use the first available sound
       try {
         await _audioPlayer.setSource(AssetSource('sounds/task_complete_1.mp3'));
         await _audioPlayer.resume();
       } catch (fallbackError) {
-        AppLogging.logError('Fallback sound also failed', name: 'TaskSoundService', error: fallbackError);
+        AppLogging.logError(
+          'Fallback sound also failed',
+          name: 'TaskSoundService',
+          error: fallbackError,
+        );
       }
     }
   }
@@ -66,7 +82,10 @@ class TaskSoundService extends ChangeNotifier {
     await prefs.setBool('task_completion_sound_enabled', enabled);
     notifyListeners();
 
-    AppLogging.logInfo('Task completion sound enabled: $enabled', name: 'TaskSoundService');
+    AppLogging.logInfo(
+      'Task completion sound enabled: $enabled',
+      name: 'TaskSoundService',
+    );
   }
 
   Future<void> setVolume(double volume) async {
@@ -77,7 +96,10 @@ class TaskSoundService extends ChangeNotifier {
     await prefs.setDouble('task_completion_sound_volume', _volume);
     notifyListeners();
 
-    AppLogging.logInfo('Task completion sound volume set to: $_volume', name: 'TaskSoundService');
+    AppLogging.logInfo(
+      'Task completion sound volume set to: $_volume',
+      name: 'TaskSoundService',
+    );
   }
 
   Future<void> setSelectedSound(String soundFileName) async {
@@ -86,7 +108,10 @@ class TaskSoundService extends ChangeNotifier {
     await prefs.setString('task_completion_selected_sound', soundFileName);
     notifyListeners();
 
-    AppLogging.logInfo('Task completion sound changed to: $_selectedSound', name: 'TaskSoundService');
+    AppLogging.logInfo(
+      'Task completion sound changed to: $_selectedSound',
+      name: 'TaskSoundService',
+    );
   }
 
   @override

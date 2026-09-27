@@ -7,7 +7,14 @@ class CustomSearchBar extends StatelessWidget {
   final bool autofocus;
   final Function(String)? onSubmitted;
 
-  const CustomSearchBar({super.key, required this.controller, required this.onChanged, required this.hintText, this.autofocus = false, this.onSubmitted});
+  const CustomSearchBar({
+    super.key,
+    required this.controller,
+    required this.onChanged,
+    required this.hintText,
+    this.autofocus = false,
+    this.onSubmitted,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +23,9 @@ class CustomSearchBar extends StatelessWidget {
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.9),
         borderRadius: BorderRadius.circular(25),
-        border: Border.all(color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.3)),
+        border: Border.all(
+          color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.3),
+        ),
       ),
       child: TextField(
         controller: controller,
@@ -26,10 +35,20 @@ class CustomSearchBar extends StatelessWidget {
         decoration: InputDecoration(
           hintText: hintText,
           border: InputBorder.none,
-          prefixIcon: Icon(Icons.search, color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6)),
+          prefixIcon: Icon(
+            Icons.search,
+            color: Theme.of(
+              context,
+            ).colorScheme.onSurface.withValues(alpha: 0.6),
+          ),
           suffixIcon: controller.text.isNotEmpty
               ? IconButton(
-                  icon: Icon(Icons.clear, color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6)),
+                  icon: Icon(
+                    Icons.clear,
+                    color: Theme.of(
+                      context,
+                    ).colorScheme.onSurface.withValues(alpha: 0.6),
+                  ),
                   onPressed: () {
                     controller.clear();
                     onChanged('');

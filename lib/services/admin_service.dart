@@ -14,7 +14,10 @@ class AdminService {
     if (_firestore == null) return false;
 
     try {
-      final querySnapshot = await _firestore!.collection('users').limit(1).get();
+      final querySnapshot = await _firestore!
+          .collection('users')
+          .limit(1)
+          .get();
       return querySnapshot.docs.isEmpty;
     } catch (e) {
       AppLogging.logError('Error checking if first user: $e');
@@ -53,7 +56,11 @@ class AdminService {
       // For each user, get their tasks
       for (final userDoc in usersSnapshot.docs) {
         final userId = userDoc.id;
-        final tasksSnapshot = await _firestore!.collection('users').doc(userId).collection('tasks').get();
+        final tasksSnapshot = await _firestore!
+            .collection('users')
+            .doc(userId)
+            .collection('tasks')
+            .get();
 
         for (final taskDoc in tasksSnapshot.docs) {
           final data = taskDoc.data();
@@ -122,25 +129,43 @@ class AdminService {
       final batch = _firestore!.batch();
 
       // 1. Delete all user's tasks
-      final tasksSnapshot = await _firestore!.collection('users').doc(userId).collection('tasks').get();
+      final tasksSnapshot = await _firestore!
+          .collection('users')
+          .doc(userId)
+          .collection('tasks')
+          .get();
 
-      AppLogging.logInfo('Deleting ${tasksSnapshot.docs.length} tasks for user: $userId');
+      AppLogging.logInfo(
+        'Deleting ${tasksSnapshot.docs.length} tasks for user: $userId',
+      );
       for (var taskDoc in tasksSnapshot.docs) {
         batch.delete(taskDoc.reference);
       }
 
       // 2. Delete all user's categories
-      final categoriesSnapshot = await _firestore!.collection('users').doc(userId).collection('categories').get();
+      final categoriesSnapshot = await _firestore!
+          .collection('users')
+          .doc(userId)
+          .collection('categories')
+          .get();
 
-      AppLogging.logInfo('Deleting ${categoriesSnapshot.docs.length} categories for user: $userId');
+      AppLogging.logInfo(
+        'Deleting ${categoriesSnapshot.docs.length} categories for user: $userId',
+      );
       for (var categoryDoc in categoriesSnapshot.docs) {
         batch.delete(categoryDoc.reference);
       }
 
       // 3. Delete all user's moods (if exists)
-      final moodsSnapshot = await _firestore!.collection('users').doc(userId).collection('moods').get();
+      final moodsSnapshot = await _firestore!
+          .collection('users')
+          .doc(userId)
+          .collection('moods')
+          .get();
 
-      AppLogging.logInfo('Deleting ${moodsSnapshot.docs.length} moods for user: $userId');
+      AppLogging.logInfo(
+        'Deleting ${moodsSnapshot.docs.length} moods for user: $userId',
+      );
       for (var moodDoc in moodsSnapshot.docs) {
         batch.delete(moodDoc.reference);
       }
@@ -152,7 +177,9 @@ class AdminService {
       // Execute all deletes atomically
       await batch.commit();
 
-      AppLogging.logInfo('User and all associated data deleted successfully: $userId');
+      AppLogging.logInfo(
+        'User and all associated data deleted successfully: $userId',
+      );
     } catch (e) {
       AppLogging.logError('Error deleting user and associated data: $e');
       rethrow; // Propagate error to UI
@@ -169,7 +196,12 @@ class AdminService {
     }
 
     try {
-      await _firestore!.collection('users').doc(task.userId).collection('tasks').doc(task.id).update(task.toJson());
+      await _firestore!
+          .collection('users')
+          .doc(task.userId)
+          .collection('tasks')
+          .doc(task.id)
+          .update(task.toJson());
       AppLogging.logInfo('Task updated successfully: ${task.id}');
     } catch (e) {
       AppLogging.logError('Error updating task: $e');
@@ -187,7 +219,12 @@ class AdminService {
     }
 
     try {
-      await _firestore!.collection('users').doc(task.userId).collection('tasks').doc(task.id).delete();
+      await _firestore!
+          .collection('users')
+          .doc(task.userId)
+          .collection('tasks')
+          .doc(task.id)
+          .delete();
       AppLogging.logInfo('Task deleted successfully: ${task.id}');
     } catch (e) {
       AppLogging.logError('Error deleting task: $e');
@@ -201,7 +238,10 @@ class AdminService {
     }
 
     try {
-      await _firestore!.collection('categories').doc(category.id).update(category.toJson());
+      await _firestore!
+          .collection('categories')
+          .doc(category.id)
+          .update(category.toJson());
       AppLogging.logInfo('Category updated successfully: ${category.id}');
     } catch (e) {
       AppLogging.logError('Error updating category: $e');
@@ -215,7 +255,10 @@ class AdminService {
     }
 
     try {
-      await _firestore!.collection('categories').doc(category.id).set(category.toJson());
+      await _firestore!
+          .collection('categories')
+          .doc(category.id)
+          .set(category.toJson());
       AppLogging.logInfo('Category created successfully: ${category.id}');
     } catch (e) {
       AppLogging.logError('Error creating category: $e');
@@ -231,7 +274,13 @@ class AdminService {
       final usersSnapshot = await _firestore!.collection('users').get();
 
       for (var userDoc in usersSnapshot.docs) {
-        final tasksWithCategory = await _firestore!.collection('users').doc(userDoc.id).collection('tasks').where('categoryId', isEqualTo: categoryId).limit(1).get();
+        final tasksWithCategory = await _firestore!
+            .collection('users')
+            .doc(userDoc.id)
+            .collection('tasks')
+            .where('categoryId', isEqualTo: categoryId)
+            .limit(1)
+            .get();
 
         if (tasksWithCategory.docs.isNotEmpty) {
           return true;
@@ -257,7 +306,9 @@ class AdminService {
       final hasTasks = await categoryHasTasks(categoryId);
 
       if (hasTasks) {
-        throw Exception('Cannot delete category: it is being used by one or more tasks. Please reassign or delete those tasks first.');
+        throw Exception(
+          'Cannot delete category: it is being used by one or more tasks. Please reassign or delete those tasks first.',
+        );
       }
 
       await _firestore!.collection('categories').doc(categoryId).delete();

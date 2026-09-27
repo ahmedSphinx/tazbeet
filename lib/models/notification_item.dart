@@ -267,9 +267,15 @@ class NotificationItem extends Equatable {
       type: NotificationType.values[json['type'] as int],
       priority: NotificationPriority.values[json['priority'] as int? ?? 1],
       createdAt: DateTime.parse(json['createdAt'] as String),
-      scheduledAt: json['scheduledAt'] != null ? DateTime.parse(json['scheduledAt'] as String) : null,
-      deliveredAt: json['deliveredAt'] != null ? DateTime.parse(json['deliveredAt'] as String) : null,
-      interactedAt: json['interactedAt'] != null ? DateTime.parse(json['interactedAt'] as String) : null,
+      scheduledAt: json['scheduledAt'] != null
+          ? DateTime.parse(json['scheduledAt'] as String)
+          : null,
+      deliveredAt: json['deliveredAt'] != null
+          ? DateTime.parse(json['deliveredAt'] as String)
+          : null,
+      interactedAt: json['interactedAt'] != null
+          ? DateTime.parse(json['interactedAt'] as String)
+          : null,
       action: NotificationAction.values[json['action'] as int? ?? 0],
       status: NotificationDeliveryStatus.values[json['status'] as int? ?? 0],
       payload: json['payload'] as String?,
@@ -278,21 +284,31 @@ class NotificationItem extends Equatable {
       imageUrl: json['imageUrl'] as String?,
       soundPath: json['soundPath'] as String?,
       enableVibration: json['enableVibration'] as bool? ?? true,
-      actionButtons: (json['actionButtons'] as List<dynamic>?)?.map((e) => e as String).toList() ?? [],
+      actionButtons:
+          (json['actionButtons'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          [],
       groupKey: json['groupKey'] as String?,
       badgeCount: json['badgeCount'] as int?,
       metadata: json['metadata'] as Map<String, dynamic>?,
       retryCount: json['retryCount'] as int? ?? 0,
-      lastRetryAt: json['lastRetryAt'] != null ? DateTime.parse(json['lastRetryAt'] as String) : null,
+      lastRetryAt: json['lastRetryAt'] != null
+          ? DateTime.parse(json['lastRetryAt'] as String)
+          : null,
       failureReason: json['failureReason'] as String?,
     );
   }
 
   /// Check if notification was successfully delivered and interacted with
-  bool get wasSuccessful => status == NotificationDeliveryStatus.delivered && action != NotificationAction.none && action != NotificationAction.dismissed;
+  bool get wasSuccessful =>
+      status == NotificationDeliveryStatus.delivered &&
+      action != NotificationAction.none &&
+      action != NotificationAction.dismissed;
 
   /// Check if notification needs retry
-  bool get needsRetry => status == NotificationDeliveryStatus.failed && retryCount < 3;
+  bool get needsRetry =>
+      status == NotificationDeliveryStatus.failed && retryCount < 3;
 
   /// Get response time (time between delivery and interaction)
   Duration? get responseTime {

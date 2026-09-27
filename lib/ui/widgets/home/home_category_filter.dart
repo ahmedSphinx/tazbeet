@@ -28,7 +28,13 @@ class HomeCategoryFilter extends StatelessWidget {
           return ValueListenableBuilder<String?>(
             valueListenable: controller.selectedCategoryId,
             builder: (context, selectedCategoryId, _) {
-              return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [_buildHeader(context), _buildCategoryChips(context, state, selectedCategoryId)]);
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildHeader(context),
+                  _buildCategoryChips(context, state, selectedCategoryId),
+                ],
+              );
             },
           );
         }
@@ -50,7 +56,10 @@ class HomeCategoryFilter extends StatelessWidget {
             child: Container(
               height: 36,
               margin: EdgeInsets.only(right: index < 2 ? 8 : 0),
-              decoration: BoxDecoration(color: Theme.of(context).colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(18)),
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.surfaceContainerHighest,
+                borderRadius: BorderRadius.circular(18),
+              ),
             ),
           ),
         ),
@@ -65,25 +74,47 @@ class HomeCategoryFilter extends StatelessWidget {
       valueListenable: controller.showCalendar,
       builder: (context, showCalendar, _) {
         return Padding(
-          padding: const EdgeInsets.fromLTRB(DSSpacing.md, DSSpacing.md, DSSpacing.sm, DSSpacing.sm),
+          padding: const EdgeInsets.fromLTRB(
+            DSSpacing.md,
+            DSSpacing.md,
+            DSSpacing.sm,
+            DSSpacing.sm,
+          ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Row(
                 children: [
-                  Icon(Icons.filter_list, size: 18, color: Theme.of(context).colorScheme.primary),
+                  Icon(
+                    Icons.filter_list,
+                    size: 18,
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
                   const SizedBox(width: DSSpacing.sm),
                   Text(
                     l10n.categoryLabel,
-                    style: DSTypography.label(context).copyWith(fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.onSurface),
+                    style: DSTypography.label(context).copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: Theme.of(context).colorScheme.onSurface,
+                    ),
                   ),
                 ],
               ),
               IconButton(
-                icon: Icon(showCalendar ? Icons.calendar_month : Icons.calendar_today_outlined, size: 20),
+                icon: Icon(
+                  showCalendar
+                      ? Icons.calendar_month
+                      : Icons.calendar_today_outlined,
+                  size: 20,
+                ),
                 onPressed: controller.toggleCalendar,
                 tooltip: l10n.calendar,
-                style: IconButton.styleFrom(backgroundColor: showCalendar ? Theme.of(context).colorScheme.primaryContainer : null, padding: const EdgeInsets.all(DSSpacing.sm)),
+                style: IconButton.styleFrom(
+                  backgroundColor: showCalendar
+                      ? Theme.of(context).colorScheme.primaryContainer
+                      : null,
+                  padding: const EdgeInsets.all(DSSpacing.sm),
+                ),
               ),
             ],
           ),
@@ -93,19 +124,42 @@ class HomeCategoryFilter extends StatelessWidget {
   }
 
   /// Horizontal scrollable category chips
-  Widget _buildCategoryChips(BuildContext context, CategoryLoaded state, String? selectedCategoryId) {
+  Widget _buildCategoryChips(
+    BuildContext context,
+    CategoryLoaded state,
+    String? selectedCategoryId,
+  ) {
     final l10n = AppLocalizations.of(context)!;
     return SizedBox(
       height: 56,
       child: ListView(
         key: listKey,
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: DSSpacing.md, vertical: DSSpacing.sm),
+        padding: const EdgeInsets.symmetric(
+          horizontal: DSSpacing.md,
+          vertical: DSSpacing.sm,
+        ),
         children: [
           // "All" chip
-          _CategoryChip(id: null, label: l10n.allCategories, icon: Icons.apps_rounded, color: Theme.of(context).colorScheme.primary, isSelected: selectedCategoryId == null, onTap: () => controller.setCategory(null)),
+          _CategoryChip(
+            id: null,
+            label: l10n.allCategories,
+            icon: Icons.apps_rounded,
+            color: Theme.of(context).colorScheme.primary,
+            isSelected: selectedCategoryId == null,
+            onTap: () => controller.setCategory(null),
+          ),
           // Category chips
-          ...state.categories.map((c) => _CategoryChip(id: c.id, label: c.name, icon: Icons.folder_rounded, color: c.color, isSelected: selectedCategoryId == c.id, onTap: () => controller.setCategory(c.id))),
+          ...state.categories.map(
+            (c) => _CategoryChip(
+              id: c.id,
+              label: c.name,
+              icon: Icons.folder_rounded,
+              color: c.color,
+              isSelected: selectedCategoryId == c.id,
+              onTap: () => controller.setCategory(c.id),
+            ),
+          ),
         ],
       ),
     );
@@ -121,7 +175,14 @@ class _CategoryChip extends StatelessWidget {
   final bool isSelected;
   final VoidCallback onTap;
 
-  const _CategoryChip({required this.id, required this.label, required this.icon, required this.color, required this.isSelected, required this.onTap});
+  const _CategoryChip({
+    required this.id,
+    required this.label,
+    required this.icon,
+    required this.color,
+    required this.isSelected,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -136,11 +197,22 @@ class _CategoryChip extends StatelessWidget {
           label: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 18, color: isSelected ? theme.colorScheme.onPrimaryContainer : color),
+              Icon(
+                icon,
+                size: 18,
+                color: isSelected
+                    ? theme.colorScheme.onPrimaryContainer
+                    : color,
+              ),
               const SizedBox(width: DSSpacing.sm),
               Text(
                 label,
-                style: DSTypography.body(context).copyWith(color: isSelected ? theme.colorScheme.onPrimaryContainer : theme.colorScheme.onSurface, fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal),
+                style: DSTypography.body(context).copyWith(
+                  color: isSelected
+                      ? theme.colorScheme.onPrimaryContainer
+                      : theme.colorScheme.onSurface,
+                  fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
+                ),
               ),
             ],
           ),
@@ -149,8 +221,16 @@ class _CategoryChip extends StatelessWidget {
           showCheckmark: false,
           backgroundColor: color.withValues(alpha: 0.12),
           selectedColor: theme.colorScheme.primaryContainer,
-          side: BorderSide(color: isSelected ? theme.colorScheme.primary : color.withValues(alpha: 0.25), width: isSelected ? 2 : 1),
-          padding: const EdgeInsets.symmetric(horizontal: DSSpacing.md, vertical: DSSpacing.sm),
+          side: BorderSide(
+            color: isSelected
+                ? theme.colorScheme.primary
+                : color.withValues(alpha: 0.25),
+            width: isSelected ? 2 : 1,
+          ),
+          padding: const EdgeInsets.symmetric(
+            horizontal: DSSpacing.md,
+            vertical: DSSpacing.sm,
+          ),
         ),
       ),
     );

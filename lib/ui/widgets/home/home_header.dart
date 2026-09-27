@@ -28,15 +28,30 @@ class HomeHeader extends StatelessWidget {
 
         final completedToday = state.tasks.where((task) {
           final d = task.dueDate;
-          return task.isCompleted && d != null && !d.isBefore(todayStart) && d.isBefore(todayEnd);
+          return task.isCompleted &&
+              d != null &&
+              !d.isBefore(todayStart) &&
+              d.isBefore(todayEnd);
         }).length;
 
         return Container(
-          margin: const EdgeInsets.fromLTRB(DSSpacing.md, DSSpacing.md, DSSpacing.md, DSSpacing.sm),
+          margin: const EdgeInsets.fromLTRB(
+            DSSpacing.md,
+            DSSpacing.md,
+            DSSpacing.md,
+            DSSpacing.sm,
+          ),
           padding: const EdgeInsets.all(DSSpacing.md),
           decoration: BoxDecoration(
             gradient: LinearGradient(
-              colors: [Theme.of(context).colorScheme.primaryContainer.withValues(alpha: 0.6), Theme.of(context).colorScheme.secondaryContainer.withValues(alpha: 0.6)],
+              colors: [
+                Theme.of(
+                  context,
+                ).colorScheme.primaryContainer.withValues(alpha: 0.6),
+                Theme.of(
+                  context,
+                ).colorScheme.secondaryContainer.withValues(alpha: 0.6),
+              ],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
@@ -49,16 +64,37 @@ class HomeHeader extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(AppLocalizations.of(context)!.today, style: DSTypography.subtitle(context).copyWith(color: Theme.of(context).colorScheme.onPrimaryContainer)),
+                    Text(
+                      AppLocalizations.of(context)!.today,
+                      style: DSTypography.subtitle(context).copyWith(
+                        color: Theme.of(context).colorScheme.onPrimaryContainer,
+                      ),
+                    ),
                     const SizedBox(height: DSSpacing.xs),
-                    Text('$completedToday / $todayTasks ${AppLocalizations.of(context)!.completedTasks}', style: DSTypography.body(context).copyWith(color: Theme.of(context).colorScheme.onPrimaryContainer)),
+                    Text(
+                      '$completedToday / $todayTasks ${AppLocalizations.of(context)!.completedTasks}',
+                      style: DSTypography.body(context).copyWith(
+                        color: Theme.of(context).colorScheme.onPrimaryContainer,
+                      ),
+                    ),
                   ],
                 ),
               ),
               Container(
                 padding: const EdgeInsets.all(DSSpacing.sm),
-                decoration: BoxDecoration(color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.15), shape: BoxShape.circle),
-                child: Icon(todayTasks > 0 && completedToday == todayTasks ? Icons.check_circle : Icons.today, size: 28, color: Theme.of(context).colorScheme.primary),
+                decoration: BoxDecoration(
+                  color: Theme.of(
+                    context,
+                  ).colorScheme.primary.withValues(alpha: 0.15),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  todayTasks > 0 && completedToday == todayTasks
+                      ? Icons.check_circle
+                      : Icons.today,
+                  size: 28,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
               ),
             ],
           ),

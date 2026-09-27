@@ -19,7 +19,10 @@ class CategoryBloc extends Bloc<CategoryEvent, CategoryState> {
     on<DeleteCategory>(_onDeleteCategory);
   }
 
-  Future<void> _onLoadCategories(LoadCategories event, Emitter<CategoryState> emit) async {
+  Future<void> _onLoadCategories(
+    LoadCategories event,
+    Emitter<CategoryState> emit,
+  ) async {
     emit(CategoryLoading());
     try {
       final categories = await categoryRepository.getAllCategories();
@@ -29,12 +32,17 @@ class CategoryBloc extends Bloc<CategoryEvent, CategoryState> {
     }
   }
 
-  Future<void> _onAddCategory(AddCategory event, Emitter<CategoryState> emit) async {
+  Future<void> _onAddCategory(
+    AddCategory event,
+    Emitter<CategoryState> emit,
+  ) async {
     if (state is CategoryLoaded) {
       // Persist FIRST to prevent data loss on crash
       await categoryRepository.addCategory(event.category);
 
-      final List<Category> updatedCategories = List.from((state as CategoryLoaded).categories)..add(event.category);
+      final List<Category> updatedCategories = List.from(
+        (state as CategoryLoaded).categories,
+      )..add(event.category);
       emit(CategoryLoaded(updatedCategories));
 
       // Sync to Firestore if user is signed in
@@ -43,20 +51,28 @@ class CategoryBloc extends Bloc<CategoryEvent, CategoryState> {
         try {
           await _dataSyncService.syncToFirestore(user.uid);
         } catch (e) {
-          AppLogging.logInfo('Failed to sync category addition to Firestore: $e');
+          AppLogging.logInfo(
+            'Failed to sync category addition to Firestore: $e',
+          );
         }
       }
     }
   }
 
-  Future<void> _onUpdateCategory(UpdateCategory event, Emitter<CategoryState> emit) async {
+  Future<void> _onUpdateCategory(
+    UpdateCategory event,
+    Emitter<CategoryState> emit,
+  ) async {
     if (state is CategoryLoaded) {
       // Persist FIRST to prevent data loss on crash
       await categoryRepository.updateCategory(event.category);
 
-      final List<Category> updatedCategories = (state as CategoryLoaded).categories.map((category) {
-        return category.id == event.category.id ? event.category : category;
-      }).toList();
+      final List<Category> updatedCategories = (state as CategoryLoaded)
+          .categories
+          .map((category) {
+            return category.id == event.category.id ? event.category : category;
+          })
+          .toList();
       emit(CategoryLoaded(updatedCategories));
 
       // Sync to Firestore if user is signed in
@@ -71,12 +87,18 @@ class CategoryBloc extends Bloc<CategoryEvent, CategoryState> {
     }
   }
 
-  Future<void> _onDeleteCategory(DeleteCategory event, Emitter<CategoryState> emit) async {
+  Future<void> _onDeleteCategory(
+    DeleteCategory event,
+    Emitter<CategoryState> emit,
+  ) async {
     if (state is CategoryLoaded) {
       // Persist FIRST to prevent data loss on crash
       await categoryRepository.deleteCategory(event.categoryId);
 
-      final List<Category> updatedCategories = (state as CategoryLoaded).categories.where((category) => category.id != event.categoryId).toList();
+      final List<Category> updatedCategories = (state as CategoryLoaded)
+          .categories
+          .where((category) => category.id != event.categoryId)
+          .toList();
       emit(CategoryLoaded(updatedCategories));
 
       // Sync to Firestore if user is signed in
@@ -85,7 +107,9 @@ class CategoryBloc extends Bloc<CategoryEvent, CategoryState> {
         try {
           await _dataSyncService.syncToFirestore(user.uid);
         } catch (e) {
-          AppLogging.logInfo('Failed to sync category deletion to Firestore: $e');
+          AppLogging.logInfo(
+            'Failed to sync category deletion to Firestore: $e',
+          );
         }
       }
     }

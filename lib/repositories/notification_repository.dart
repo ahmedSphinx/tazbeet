@@ -5,7 +5,8 @@ import '../models/notification_preferences.dart';
 
 /// Repository for managing notification history and preferences with Hive
 class NotificationRepository {
-  static final NotificationRepository _instance = NotificationRepository._internal();
+  static final NotificationRepository _instance =
+      NotificationRepository._internal();
   factory NotificationRepository() => _instance;
   NotificationRepository._internal();
 
@@ -19,17 +20,27 @@ class NotificationRepository {
   /// Initialize the repository and open Hive boxes
   Future<void> init() async {
     try {
-      _historyBox = await Hive.openBox<NotificationItem>(_notificationHistoryBox);
-      _preferencesBox = await Hive.openBox<NotificationPreferences>(_notificationPreferencesBox);
+      _historyBox = await Hive.openBox<NotificationItem>(
+        _notificationHistoryBox,
+      );
+      _preferencesBox = await Hive.openBox<NotificationPreferences>(
+        _notificationPreferencesBox,
+      );
 
       // Initialize with default preferences if none exist
       if (_preferencesBox!.isEmpty) {
         await savePreferences(NotificationPreferences.getDefaults());
       }
 
-      AppLogging.logInfo('NotificationRepository initialized successfully', name: 'NotificationRepository');
+      AppLogging.logInfo(
+        'NotificationRepository initialized successfully',
+        name: 'NotificationRepository',
+      );
     } catch (e) {
-      AppLogging.logError('Failed to initialize NotificationRepository: $e', name: 'NotificationRepository');
+      AppLogging.logError(
+        'Failed to initialize NotificationRepository: $e',
+        name: 'NotificationRepository',
+      );
       rethrow;
     }
   }
@@ -38,9 +49,15 @@ class NotificationRepository {
   Future<void> saveNotification(NotificationItem notification) async {
     try {
       await _historyBox?.put(notification.id, notification);
-      AppLogging.logInfo('Saved notification: ${notification.id}', name: 'NotificationRepository');
+      AppLogging.logInfo(
+        'Saved notification: ${notification.id}',
+        name: 'NotificationRepository',
+      );
     } catch (e) {
-      AppLogging.logError('Failed to save notification: $e', name: 'NotificationRepository');
+      AppLogging.logError(
+        'Failed to save notification: $e',
+        name: 'NotificationRepository',
+      );
     }
   }
 
@@ -48,9 +65,15 @@ class NotificationRepository {
   Future<void> updateNotification(NotificationItem notification) async {
     try {
       await _historyBox?.put(notification.id, notification);
-      AppLogging.logInfo('Updated notification: ${notification.id}', name: 'NotificationRepository');
+      AppLogging.logInfo(
+        'Updated notification: ${notification.id}',
+        name: 'NotificationRepository',
+      );
     } catch (e) {
-      AppLogging.logError('Failed to update notification: $e', name: 'NotificationRepository');
+      AppLogging.logError(
+        'Failed to update notification: $e',
+        name: 'NotificationRepository',
+      );
     }
   }
 
@@ -59,7 +82,10 @@ class NotificationRepository {
     try {
       return _historyBox?.get(id);
     } catch (e) {
-      AppLogging.logError('Failed to get notification: $e', name: 'NotificationRepository');
+      AppLogging.logError(
+        'Failed to get notification: $e',
+        name: 'NotificationRepository',
+      );
       return null;
     }
   }
@@ -69,7 +95,10 @@ class NotificationRepository {
     try {
       return _historyBox?.values.toList() ?? [];
     } catch (e) {
-      AppLogging.logError('Failed to get all notifications: $e', name: 'NotificationRepository');
+      AppLogging.logError(
+        'Failed to get all notifications: $e',
+        name: 'NotificationRepository',
+      );
       return [];
     }
   }
@@ -79,23 +108,35 @@ class NotificationRepository {
     try {
       return _historyBox?.values.where((n) => n.type == type).toList() ?? [];
     } catch (e) {
-      AppLogging.logError('Failed to get notifications by type: $e', name: 'NotificationRepository');
+      AppLogging.logError(
+        'Failed to get notifications by type: $e',
+        name: 'NotificationRepository',
+      );
       return [];
     }
   }
 
   /// Get notifications by status
-  List<NotificationItem> getNotificationsByStatus(NotificationDeliveryStatus status) {
+  List<NotificationItem> getNotificationsByStatus(
+    NotificationDeliveryStatus status,
+  ) {
     try {
-      return _historyBox?.values.where((n) => n.status == status).toList() ?? [];
+      return _historyBox?.values.where((n) => n.status == status).toList() ??
+          [];
     } catch (e) {
-      AppLogging.logError('Failed to get notifications by status: $e', name: 'NotificationRepository');
+      AppLogging.logError(
+        'Failed to get notifications by status: $e',
+        name: 'NotificationRepository',
+      );
       return [];
     }
   }
 
   /// Get notifications within a date range
-  List<NotificationItem> getNotificationsByDateRange(DateTime start, DateTime end) {
+  List<NotificationItem> getNotificationsByDateRange(
+    DateTime start,
+    DateTime end,
+  ) {
     try {
       return _historyBox?.values.where((n) {
             final date = n.deliveredAt ?? n.createdAt;
@@ -103,7 +144,10 @@ class NotificationRepository {
           }).toList() ??
           [];
     } catch (e) {
-      AppLogging.logError('Failed to get notifications by date range: $e', name: 'NotificationRepository');
+      AppLogging.logError(
+        'Failed to get notifications by date range: $e',
+        name: 'NotificationRepository',
+      );
       return [];
     }
   }
@@ -114,7 +158,10 @@ class NotificationRepository {
       final cutoffDate = DateTime.now().subtract(Duration(days: days));
       return getNotificationsByDateRange(cutoffDate, DateTime.now());
     } catch (e) {
-      AppLogging.logError('Failed to get recent notifications: $e', name: 'NotificationRepository');
+      AppLogging.logError(
+        'Failed to get recent notifications: $e',
+        name: 'NotificationRepository',
+      );
       return [];
     }
   }
@@ -124,7 +171,10 @@ class NotificationRepository {
     try {
       return _historyBox?.values.where((n) => n.needsRetry).toList() ?? [];
     } catch (e) {
-      AppLogging.logError('Failed to get notifications needing retry: $e', name: 'NotificationRepository');
+      AppLogging.logError(
+        'Failed to get notifications needing retry: $e',
+        name: 'NotificationRepository',
+      );
       return [];
     }
   }
@@ -133,9 +183,15 @@ class NotificationRepository {
   Future<void> deleteNotification(String id) async {
     try {
       await _historyBox?.delete(id);
-      AppLogging.logInfo('Deleted notification: $id', name: 'NotificationRepository');
+      AppLogging.logInfo(
+        'Deleted notification: $id',
+        name: 'NotificationRepository',
+      );
     } catch (e) {
-      AppLogging.logError('Failed to delete notification: $e', name: 'NotificationRepository');
+      AppLogging.logError(
+        'Failed to delete notification: $e',
+        name: 'NotificationRepository',
+      );
     }
   }
 
@@ -143,9 +199,15 @@ class NotificationRepository {
   Future<void> clearAllHistory() async {
     try {
       await _historyBox?.clear();
-      AppLogging.logInfo('Cleared all notification history', name: 'NotificationRepository');
+      AppLogging.logInfo(
+        'Cleared all notification history',
+        name: 'NotificationRepository',
+      );
     } catch (e) {
-      AppLogging.logError('Failed to clear notification history: $e', name: 'NotificationRepository');
+      AppLogging.logError(
+        'Failed to clear notification history: $e',
+        name: 'NotificationRepository',
+      );
     }
   }
 
@@ -164,18 +226,28 @@ class NotificationRepository {
         }
       }
 
-      AppLogging.logInfo('Cleared $deletedCount old notifications (older than $daysToKeep days)', name: 'NotificationRepository');
+      AppLogging.logInfo(
+        'Cleared $deletedCount old notifications (older than $daysToKeep days)',
+        name: 'NotificationRepository',
+      );
     } catch (e) {
-      AppLogging.logError('Failed to clear old notifications: $e', name: 'NotificationRepository');
+      AppLogging.logError(
+        'Failed to clear old notifications: $e',
+        name: 'NotificationRepository',
+      );
     }
   }
 
   /// Get notification preferences
   NotificationPreferences getPreferences() {
     try {
-      return _preferencesBox?.get(_preferencesKey) ?? NotificationPreferences.getDefaults();
+      return _preferencesBox?.get(_preferencesKey) ??
+          NotificationPreferences.getDefaults();
     } catch (e) {
-      AppLogging.logError('Failed to get preferences: $e', name: 'NotificationRepository');
+      AppLogging.logError(
+        'Failed to get preferences: $e',
+        name: 'NotificationRepository',
+      );
       return NotificationPreferences.getDefaults();
     }
   }
@@ -184,30 +256,50 @@ class NotificationRepository {
   Future<void> savePreferences(NotificationPreferences preferences) async {
     try {
       await _preferencesBox?.put(_preferencesKey, preferences);
-      AppLogging.logInfo('Saved notification preferences', name: 'NotificationRepository');
+      AppLogging.logInfo(
+        'Saved notification preferences',
+        name: 'NotificationRepository',
+      );
     } catch (e) {
-      AppLogging.logError('Failed to save preferences: $e', name: 'NotificationRepository');
+      AppLogging.logError(
+        'Failed to save preferences: $e',
+        name: 'NotificationRepository',
+      );
     }
   }
 
   /// Update type-specific preferences
-  Future<void> updateTypePreferences(NotificationTypePreferences typePreferences) async {
+  Future<void> updateTypePreferences(
+    NotificationTypePreferences typePreferences,
+  ) async {
     try {
       final currentPrefs = getPreferences();
-      final updatedTypePrefs = List<NotificationTypePreferences>.from(currentPrefs.typePreferences);
+      final updatedTypePrefs = List<NotificationTypePreferences>.from(
+        currentPrefs.typePreferences,
+      );
 
       // Find and update the type preferences, or add if not exists
-      final index = updatedTypePrefs.indexWhere((p) => p.type == typePreferences.type);
+      final index = updatedTypePrefs.indexWhere(
+        (p) => p.type == typePreferences.type,
+      );
       if (index >= 0) {
         updatedTypePrefs[index] = typePreferences;
       } else {
         updatedTypePrefs.add(typePreferences);
       }
 
-      await savePreferences(currentPrefs.copyWith(typePreferences: updatedTypePrefs));
-      AppLogging.logInfo('Updated preferences for type: ${typePreferences.type}', name: 'NotificationRepository');
+      await savePreferences(
+        currentPrefs.copyWith(typePreferences: updatedTypePrefs),
+      );
+      AppLogging.logInfo(
+        'Updated preferences for type: ${typePreferences.type}',
+        name: 'NotificationRepository',
+      );
     } catch (e) {
-      AppLogging.logError('Failed to update type preferences: $e', name: 'NotificationRepository');
+      AppLogging.logError(
+        'Failed to update type preferences: $e',
+        name: 'NotificationRepository',
+      );
     }
   }
 
@@ -236,34 +328,64 @@ class NotificationRepository {
       }
 
       final totalSent = notifications.length;
-      final totalDelivered = notifications.where((n) => n.status == NotificationDeliveryStatus.delivered).length;
-      final totalOpened = notifications.where((n) => n.action == NotificationAction.opened).length;
-      final totalDismissed = notifications.where((n) => n.action == NotificationAction.dismissed).length;
-      final totalSnoozed = notifications.where((n) => n.action == NotificationAction.snoozed).length;
-      final totalCompleted = notifications.where((n) => n.action == NotificationAction.completed).length;
-      final totalFailed = notifications.where((n) => n.status == NotificationDeliveryStatus.failed).length;
+      final totalDelivered = notifications
+          .where((n) => n.status == NotificationDeliveryStatus.delivered)
+          .length;
+      final totalOpened = notifications
+          .where((n) => n.action == NotificationAction.opened)
+          .length;
+      final totalDismissed = notifications
+          .where((n) => n.action == NotificationAction.dismissed)
+          .length;
+      final totalSnoozed = notifications
+          .where((n) => n.action == NotificationAction.snoozed)
+          .length;
+      final totalCompleted = notifications
+          .where((n) => n.action == NotificationAction.completed)
+          .length;
+      final totalFailed = notifications
+          .where((n) => n.status == NotificationDeliveryStatus.failed)
+          .length;
 
       final deliveryRate = totalSent > 0 ? totalDelivered / totalSent : 0.0;
       final openRate = totalDelivered > 0 ? totalOpened / totalDelivered : 0.0;
-      final actionRate = totalDelivered > 0 ? (totalCompleted + totalSnoozed) / totalDelivered : 0.0;
+      final actionRate = totalDelivered > 0
+          ? (totalCompleted + totalSnoozed) / totalDelivered
+          : 0.0;
 
       // Calculate average response time
-      final responseTimes = notifications.where((n) => n.responseTime != null).map((n) => n.responseTime!.inSeconds).toList();
-      final avgResponseTime = responseTimes.isNotEmpty ? Duration(seconds: responseTimes.reduce((a, b) => a + b) ~/ responseTimes.length) : Duration.zero;
+      final responseTimes = notifications
+          .where((n) => n.responseTime != null)
+          .map((n) => n.responseTime!.inSeconds)
+          .toList();
+      final avgResponseTime = responseTimes.isNotEmpty
+          ? Duration(
+              seconds:
+                  responseTimes.reduce((a, b) => a + b) ~/ responseTimes.length,
+            )
+          : Duration.zero;
 
       // Statistics by type
       final byType = <String, Map<String, dynamic>>{};
       for (final type in NotificationType.values) {
-        final typeNotifications = notifications.where((n) => n.type == type).toList();
+        final typeNotifications = notifications
+            .where((n) => n.type == type)
+            .toList();
         if (typeNotifications.isNotEmpty) {
-          final typeDelivered = typeNotifications.where((n) => n.status == NotificationDeliveryStatus.delivered).length;
-          final typeOpened = typeNotifications.where((n) => n.action == NotificationAction.opened).length;
+          final typeDelivered = typeNotifications
+              .where((n) => n.status == NotificationDeliveryStatus.delivered)
+              .length;
+          final typeOpened = typeNotifications
+              .where((n) => n.action == NotificationAction.opened)
+              .length;
 
           byType[type.toString()] = {
             'sent': typeNotifications.length,
             'delivered': typeDelivered,
             'opened': typeOpened,
-            'deliveryRate': typeNotifications.isNotEmpty ? typeDelivered / typeNotifications.length : 0.0,
+            'deliveryRate': typeNotifications.isNotEmpty
+                ? typeDelivered / typeNotifications.length
+                : 0.0,
             'openRate': typeDelivered > 0 ? typeOpened / typeDelivered : 0.0,
           };
         }
@@ -284,7 +406,10 @@ class NotificationRepository {
         'byType': byType,
       };
     } catch (e) {
-      AppLogging.logError('Failed to get statistics: $e', name: 'NotificationRepository');
+      AppLogging.logError(
+        'Failed to get statistics: $e',
+        name: 'NotificationRepository',
+      );
       return {};
     }
   }
@@ -308,11 +433,15 @@ class NotificationRepository {
       }
 
       // Sort hours by engagement and return top 3
-      final sortedHours = hourlyEngagement.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
+      final sortedHours = hourlyEngagement.entries.toList()
+        ..sort((a, b) => b.value.compareTo(a.value));
 
       return sortedHours.take(3).map((e) => e.key).toList();
     } catch (e) {
-      AppLogging.logError('Failed to get best notification hours: $e', name: 'NotificationRepository');
+      AppLogging.logError(
+        'Failed to get best notification hours: $e',
+        name: 'NotificationRepository',
+      );
       return [9, 15, 21];
     }
   }
@@ -321,6 +450,9 @@ class NotificationRepository {
   Future<void> dispose() async {
     await _historyBox?.close();
     await _preferencesBox?.close();
-    AppLogging.logInfo('NotificationRepository disposed', name: 'NotificationRepository');
+    AppLogging.logInfo(
+      'NotificationRepository disposed',
+      name: 'NotificationRepository',
+    );
   }
 }

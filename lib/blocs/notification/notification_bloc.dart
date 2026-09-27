@@ -22,10 +22,12 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
   Timer? _dndTimer;
   Timer? _refreshTimer;
 
-  NotificationBloc({NotificationRepository? repository, NotificationService? notificationService})
-    : _repository = repository ?? NotificationRepository(),
-      _notificationService = notificationService ?? NotificationService(),
-      super(const NotificationInitial()) {
+  NotificationBloc({
+    NotificationRepository? repository,
+    NotificationService? notificationService,
+  }) : _repository = repository ?? NotificationRepository(),
+       _notificationService = notificationService ?? NotificationService(),
+       super(const NotificationInitial()) {
     // Register event handlers
     on<InitializeNotifications>(_onInitialize);
     on<LoadNotificationHistory>(_onLoadHistory);
@@ -67,7 +69,10 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
     });
   }
 
-  Future<void> _onInitialize(InitializeNotifications event, Emitter<NotificationState> emit) async {
+  Future<void> _onInitialize(
+    InitializeNotifications event,
+    Emitter<NotificationState> emit,
+  ) async {
     try {
       emit(const NotificationLoading());
 
@@ -81,7 +86,8 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
       final preferences = _repository.getPreferences();
 
       // Check permissions
-      final permissionsGranted = await _notificationService.areNotificationsEnabled();
+      final permissionsGranted = await _notificationService
+          .areNotificationsEnabled();
 
       // Load recent notification history
       final notifications = _repository.getRecentNotifications(days: 30);
@@ -89,42 +95,90 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
       // Get pending notifications
       final pending = await _notificationService.getPendingNotifications();
 
-      emit(NotificationLoaded(allNotifications: notifications, filteredNotifications: notifications, preferences: preferences, permissionsGranted: permissionsGranted, pendingNotifications: pending));
+      emit(
+        NotificationLoaded(
+          allNotifications: notifications,
+          filteredNotifications: notifications,
+          preferences: preferences,
+          permissionsGranted: permissionsGranted,
+          pendingNotifications: pending,
+        ),
+      );
 
-      AppLogging.logInfo('NotificationBloc initialized successfully', name: 'NotificationBloc');
+      AppLogging.logInfo(
+        'NotificationBloc initialized successfully',
+        name: 'NotificationBloc',
+      );
     } catch (e, stackTrace) {
-      AppLogging.logError('Failed to initialize NotificationBloc: $e', name: 'NotificationBloc');
-      emit(NotificationError('Failed to initialize notifications: $e', stackTrace: stackTrace));
+      AppLogging.logError(
+        'Failed to initialize NotificationBloc: $e',
+        name: 'NotificationBloc',
+      );
+      emit(
+        NotificationError(
+          'Failed to initialize notifications: $e',
+          stackTrace: stackTrace,
+        ),
+      );
     }
   }
 
-  Future<void> _onLoadHistory(LoadNotificationHistory event, Emitter<NotificationState> emit) async {
+  Future<void> _onLoadHistory(
+    LoadNotificationHistory event,
+    Emitter<NotificationState> emit,
+  ) async {
     try {
-      final notifications = event.days != null ? _repository.getRecentNotifications(days: event.days!) : _repository.getAllNotifications();
+      final notifications = event.days != null
+          ? _repository.getRecentNotifications(days: event.days!)
+          : _repository.getAllNotifications();
 
       if (state is NotificationLoaded) {
         final currentState = state as NotificationLoaded;
-        emit(currentState.copyWith(allNotifications: notifications, filteredNotifications: _applyFilters(notifications, currentState)));
+        emit(
+          currentState.copyWith(
+            allNotifications: notifications,
+            filteredNotifications: _applyFilters(notifications, currentState),
+          ),
+        );
       }
     } catch (e) {
-      AppLogging.logError('Failed to load notification history: $e', name: 'NotificationBloc');
-      emit(NotificationError('Failed to load history: $e', previousState: state));
+      AppLogging.logError(
+        'Failed to load notification history: $e',
+        name: 'NotificationBloc',
+      );
+      emit(
+        NotificationError('Failed to load history: $e', previousState: state),
+      );
     }
   }
 
-  Future<void> _onLoadPreferences(LoadNotificationPreferences event, Emitter<NotificationState> emit) async {
+  Future<void> _onLoadPreferences(
+    LoadNotificationPreferences event,
+    Emitter<NotificationState> emit,
+  ) async {
     try {
       final preferences = _repository.getPreferences();
       if (state is NotificationLoaded) {
         emit((state as NotificationLoaded).copyWith(preferences: preferences));
       }
     } catch (e) {
-      AppLogging.logError('Failed to load preferences: $e', name: 'NotificationBloc');
-      emit(NotificationError('Failed to load preferences: $e', previousState: state));
+      AppLogging.logError(
+        'Failed to load preferences: $e',
+        name: 'NotificationBloc',
+      );
+      emit(
+        NotificationError(
+          'Failed to load preferences: $e',
+          previousState: state,
+        ),
+      );
     }
   }
 
-  Future<void> _onScheduleTaskReminder(ScheduleTaskReminder event, Emitter<NotificationState> emit) async {
+  Future<void> _onScheduleTaskReminder(
+    ScheduleTaskReminder event,
+    Emitter<NotificationState> emit,
+  ) async {
     try {
       emit(NotificationActionInProgress('scheduling', state));
 
@@ -154,14 +208,28 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
       add(const LoadNotificationHistory());
       add(const GetPendingNotifications());
 
-      AppLogging.logInfo('Scheduled task reminder: ${task.id}', name: 'NotificationBloc');
+      AppLogging.logInfo(
+        'Scheduled task reminder: ${task.id}',
+        name: 'NotificationBloc',
+      );
     } catch (e) {
-      AppLogging.logError('Failed to schedule task reminder: $e', name: 'NotificationBloc');
-      emit(NotificationError('Failed to schedule reminder: $e', previousState: state));
+      AppLogging.logError(
+        'Failed to schedule task reminder: $e',
+        name: 'NotificationBloc',
+      );
+      emit(
+        NotificationError(
+          'Failed to schedule reminder: $e',
+          previousState: state,
+        ),
+      );
     }
   }
 
-  Future<void> _onCancelTaskReminder(CancelTaskReminder event, Emitter<NotificationState> emit) async {
+  Future<void> _onCancelTaskReminder(
+    CancelTaskReminder event,
+    Emitter<NotificationState> emit,
+  ) async {
     try {
       emit(NotificationActionInProgress('canceling', state));
 
@@ -170,8 +238,11 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
       // Update notification status in history
       final notifications = _repository.getAllNotifications();
       for (final notification in notifications) {
-        if (notification.relatedTaskId == event.taskId && notification.status == NotificationDeliveryStatus.pending) {
-          await _repository.updateNotification(notification.copyWith(status: NotificationDeliveryStatus.cancelled));
+        if (notification.relatedTaskId == event.taskId &&
+            notification.status == NotificationDeliveryStatus.pending) {
+          await _repository.updateNotification(
+            notification.copyWith(status: NotificationDeliveryStatus.cancelled),
+          );
         }
       }
 
@@ -179,14 +250,28 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
       add(const LoadNotificationHistory());
       add(const GetPendingNotifications());
 
-      AppLogging.logInfo('Cancelled task reminder: ${event.taskId}', name: 'NotificationBloc');
+      AppLogging.logInfo(
+        'Cancelled task reminder: ${event.taskId}',
+        name: 'NotificationBloc',
+      );
     } catch (e) {
-      AppLogging.logError('Failed to cancel task reminder: $e', name: 'NotificationBloc');
-      emit(NotificationError('Failed to cancel reminder: $e', previousState: state));
+      AppLogging.logError(
+        'Failed to cancel task reminder: $e',
+        name: 'NotificationBloc',
+      );
+      emit(
+        NotificationError(
+          'Failed to cancel reminder: $e',
+          previousState: state,
+        ),
+      );
     }
   }
 
-  Future<void> _onScheduleMoodCheckIns(ScheduleMoodCheckIns event, Emitter<NotificationState> emit) async {
+  Future<void> _onScheduleMoodCheckIns(
+    ScheduleMoodCheckIns event,
+    Emitter<NotificationState> emit,
+  ) async {
     try {
       emit(NotificationActionInProgress('scheduling_mood', state));
 
@@ -210,82 +295,160 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
       add(const LoadNotificationHistory());
       add(const GetPendingNotifications());
 
-      AppLogging.logInfo('Scheduled ${event.times.length} mood check-in notifications', name: 'NotificationBloc');
+      AppLogging.logInfo(
+        'Scheduled ${event.times.length} mood check-in notifications',
+        name: 'NotificationBloc',
+      );
     } catch (e) {
-      AppLogging.logError('Failed to schedule mood check-ins: $e', name: 'NotificationBloc');
-      emit(NotificationError('Failed to schedule mood notifications: $e', previousState: state));
+      AppLogging.logError(
+        'Failed to schedule mood check-ins: $e',
+        name: 'NotificationBloc',
+      );
+      emit(
+        NotificationError(
+          'Failed to schedule mood notifications: $e',
+          previousState: state,
+        ),
+      );
     }
   }
 
-  Future<void> _onCancelMoodCheckIns(CancelMoodCheckIns event, Emitter<NotificationState> emit) async {
+  Future<void> _onCancelMoodCheckIns(
+    CancelMoodCheckIns event,
+    Emitter<NotificationState> emit,
+  ) async {
     try {
       await _notificationService.cancelMoodCheckInNotifications();
 
       // Update status in history
-      final moodNotifications = _repository.getNotificationsByType(NotificationType.moodCheckIn);
+      final moodNotifications = _repository.getNotificationsByType(
+        NotificationType.moodCheckIn,
+      );
       for (final notification in moodNotifications) {
         if (notification.status == NotificationDeliveryStatus.pending) {
-          await _repository.updateNotification(notification.copyWith(status: NotificationDeliveryStatus.cancelled));
+          await _repository.updateNotification(
+            notification.copyWith(status: NotificationDeliveryStatus.cancelled),
+          );
         }
       }
 
       add(const LoadNotificationHistory());
 
-      AppLogging.logInfo('Cancelled mood check-in notifications', name: 'NotificationBloc');
+      AppLogging.logInfo(
+        'Cancelled mood check-in notifications',
+        name: 'NotificationBloc',
+      );
     } catch (e) {
-      AppLogging.logError('Failed to cancel mood check-ins: $e', name: 'NotificationBloc');
-      emit(NotificationError('Failed to cancel mood notifications: $e', previousState: state));
+      AppLogging.logError(
+        'Failed to cancel mood check-ins: $e',
+        name: 'NotificationBloc',
+      );
+      emit(
+        NotificationError(
+          'Failed to cancel mood notifications: $e',
+          previousState: state,
+        ),
+      );
     }
   }
 
-  Future<void> _onShowImmediate(ShowImmediateNotification event, Emitter<NotificationState> emit) async {
+  Future<void> _onShowImmediate(
+    ShowImmediateNotification event,
+    Emitter<NotificationState> emit,
+  ) async {
     try {
       await _repository.saveNotification(event.notification);
       // The actual notification showing is handled by enhanced NotificationService
       add(const LoadNotificationHistory());
     } catch (e) {
-      AppLogging.logError('Failed to show immediate notification: $e', name: 'NotificationBloc');
-      emit(NotificationError('Failed to show notification: $e', previousState: state));
+      AppLogging.logError(
+        'Failed to show immediate notification: $e',
+        name: 'NotificationBloc',
+      );
+      emit(
+        NotificationError(
+          'Failed to show notification: $e',
+          previousState: state,
+        ),
+      );
     }
   }
 
-  Future<void> _onMarkDelivered(MarkNotificationDelivered event, Emitter<NotificationState> emit) async {
+  Future<void> _onMarkDelivered(
+    MarkNotificationDelivered event,
+    Emitter<NotificationState> emit,
+  ) async {
     try {
       final notification = _repository.getNotification(event.notificationId);
       if (notification != null) {
-        await _repository.updateNotification(notification.copyWith(status: NotificationDeliveryStatus.delivered, deliveredAt: event.deliveredAt));
+        await _repository.updateNotification(
+          notification.copyWith(
+            status: NotificationDeliveryStatus.delivered,
+            deliveredAt: event.deliveredAt,
+          ),
+        );
         add(const LoadNotificationHistory());
       }
     } catch (e) {
-      AppLogging.logError('Failed to mark notification delivered: $e', name: 'NotificationBloc');
+      AppLogging.logError(
+        'Failed to mark notification delivered: $e',
+        name: 'NotificationBloc',
+      );
     }
   }
 
-  Future<void> _onMarkInteracted(MarkNotificationInteracted event, Emitter<NotificationState> emit) async {
+  Future<void> _onMarkInteracted(
+    MarkNotificationInteracted event,
+    Emitter<NotificationState> emit,
+  ) async {
     try {
       final notification = _repository.getNotification(event.notificationId);
       if (notification != null) {
-        await _repository.updateNotification(notification.copyWith(action: event.action, interactedAt: event.interactedAt));
+        await _repository.updateNotification(
+          notification.copyWith(
+            action: event.action,
+            interactedAt: event.interactedAt,
+          ),
+        );
         add(const LoadNotificationHistory());
       }
     } catch (e) {
-      AppLogging.logError('Failed to mark notification interacted: $e', name: 'NotificationBloc');
+      AppLogging.logError(
+        'Failed to mark notification interacted: $e',
+        name: 'NotificationBloc',
+      );
     }
   }
 
-  Future<void> _onMarkFailed(MarkNotificationFailed event, Emitter<NotificationState> emit) async {
+  Future<void> _onMarkFailed(
+    MarkNotificationFailed event,
+    Emitter<NotificationState> emit,
+  ) async {
     try {
       final notification = _repository.getNotification(event.notificationId);
       if (notification != null) {
-        await _repository.updateNotification(notification.copyWith(status: NotificationDeliveryStatus.failed, failureReason: event.reason, retryCount: notification.retryCount + 1, lastRetryAt: DateTime.now()));
+        await _repository.updateNotification(
+          notification.copyWith(
+            status: NotificationDeliveryStatus.failed,
+            failureReason: event.reason,
+            retryCount: notification.retryCount + 1,
+            lastRetryAt: DateTime.now(),
+          ),
+        );
         add(const LoadNotificationHistory());
       }
     } catch (e) {
-      AppLogging.logError('Failed to mark notification failed: $e', name: 'NotificationBloc');
+      AppLogging.logError(
+        'Failed to mark notification failed: $e',
+        name: 'NotificationBloc',
+      );
     }
   }
 
-  Future<void> _onRetryFailed(RetryFailedNotification event, Emitter<NotificationState> emit) async {
+  Future<void> _onRetryFailed(
+    RetryFailedNotification event,
+    Emitter<NotificationState> emit,
+  ) async {
     try {
       final notification = _repository.getNotification(event.notificationId);
       if (notification != null && notification.needsRetry) {
@@ -293,39 +456,82 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
         add(const LoadNotificationHistory());
       }
     } catch (e) {
-      AppLogging.logError('Failed to retry notification: $e', name: 'NotificationBloc');
-      emit(NotificationError('Failed to retry notification: $e', previousState: state));
+      AppLogging.logError(
+        'Failed to retry notification: $e',
+        name: 'NotificationBloc',
+      );
+      emit(
+        NotificationError(
+          'Failed to retry notification: $e',
+          previousState: state,
+        ),
+      );
     }
   }
 
-  Future<void> _onUpdatePreferences(UpdateNotificationPreferences event, Emitter<NotificationState> emit) async {
+  Future<void> _onUpdatePreferences(
+    UpdateNotificationPreferences event,
+    Emitter<NotificationState> emit,
+  ) async {
     try {
       await _repository.savePreferences(event.preferences);
 
       if (state is NotificationLoaded) {
-        emit((state as NotificationLoaded).copyWith(preferences: event.preferences));
+        emit(
+          (state as NotificationLoaded).copyWith(
+            preferences: event.preferences,
+          ),
+        );
       }
 
-      AppLogging.logInfo('Updated notification preferences', name: 'NotificationBloc');
+      AppLogging.logInfo(
+        'Updated notification preferences',
+        name: 'NotificationBloc',
+      );
     } catch (e) {
-      AppLogging.logError('Failed to update preferences: $e', name: 'NotificationBloc');
-      emit(NotificationError('Failed to update preferences: $e', previousState: state));
+      AppLogging.logError(
+        'Failed to update preferences: $e',
+        name: 'NotificationBloc',
+      );
+      emit(
+        NotificationError(
+          'Failed to update preferences: $e',
+          previousState: state,
+        ),
+      );
     }
   }
 
-  Future<void> _onUpdateTypePreferences(UpdateTypePreferences event, Emitter<NotificationState> emit) async {
+  Future<void> _onUpdateTypePreferences(
+    UpdateTypePreferences event,
+    Emitter<NotificationState> emit,
+  ) async {
     try {
       await _repository.updateTypePreferences(event.typePreferences);
       add(const LoadNotificationPreferences());
 
-      AppLogging.logInfo('Updated type preferences for: ${event.typePreferences.type}', name: 'NotificationBloc');
+      AppLogging.logInfo(
+        'Updated type preferences for: ${event.typePreferences.type}',
+        name: 'NotificationBloc',
+      );
     } catch (e) {
-      AppLogging.logError('Failed to update type preferences: $e', name: 'NotificationBloc');
-      emit(NotificationError('Failed to update type preferences: $e', previousState: state));
+      AppLogging.logError(
+        'Failed to update type preferences: $e',
+        name: 'NotificationBloc',
+      );
+      emit(
+        NotificationError(
+          'Failed to update type preferences: $e',
+          previousState: state,
+        ),
+      );
     }
   }
 
-  Future<void> _onToggleDND(ToggleDoNotDisturb event, Emitter<NotificationState> emit) async {
+  Future<void> _onToggleDND(
+    ToggleDoNotDisturb event,
+    Emitter<NotificationState> emit,
+  ) async {
     try {
       if (state is NotificationLoaded) {
         final currentState = state as NotificationLoaded;
@@ -342,7 +548,10 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
           _dndTimer?.cancel();
         }
 
-        AppLogging.logInfo('DND ${event.enabled ? "enabled" : "disabled"}', name: 'NotificationBloc');
+        AppLogging.logInfo(
+          'DND ${event.enabled ? "enabled" : "disabled"}',
+          name: 'NotificationBloc',
+        );
       }
     } catch (e) {
       AppLogging.logError('Failed to toggle DND: $e', name: 'NotificationBloc');
@@ -350,11 +559,16 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
     }
   }
 
-  Future<void> _onUpdateQuietHours(UpdateQuietHours event, Emitter<NotificationState> emit) async {
+  Future<void> _onUpdateQuietHours(
+    UpdateQuietHours event,
+    Emitter<NotificationState> emit,
+  ) async {
     try {
       if (state is NotificationLoaded) {
         final currentState = state as NotificationLoaded;
-        final updatedPreferences = currentState.preferences.copyWith(quietHours: event.quietHours);
+        final updatedPreferences = currentState.preferences.copyWith(
+          quietHours: event.quietHours,
+        );
 
         await _repository.savePreferences(updatedPreferences);
         emit(currentState.copyWith(preferences: updatedPreferences));
@@ -362,12 +576,23 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
         AppLogging.logInfo('Updated quiet hours', name: 'NotificationBloc');
       }
     } catch (e) {
-      AppLogging.logError('Failed to update quiet hours: $e', name: 'NotificationBloc');
-      emit(NotificationError('Failed to update quiet hours: $e', previousState: state));
+      AppLogging.logError(
+        'Failed to update quiet hours: $e',
+        name: 'NotificationBloc',
+      );
+      emit(
+        NotificationError(
+          'Failed to update quiet hours: $e',
+          previousState: state,
+        ),
+      );
     }
   }
 
-  Future<void> _onClearHistory(ClearNotificationHistory event, Emitter<NotificationState> emit) async {
+  Future<void> _onClearHistory(
+    ClearNotificationHistory event,
+    Emitter<NotificationState> emit,
+  ) async {
     try {
       if (event.daysToKeep != null) {
         await _repository.clearOldHistory(daysToKeep: event.daysToKeep!);
@@ -377,66 +602,121 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
 
       add(const LoadNotificationHistory());
 
-      AppLogging.logInfo('Cleared notification history', name: 'NotificationBloc');
+      AppLogging.logInfo(
+        'Cleared notification history',
+        name: 'NotificationBloc',
+      );
     } catch (e) {
-      AppLogging.logError('Failed to clear history: $e', name: 'NotificationBloc');
-      emit(NotificationError('Failed to clear history: $e', previousState: state));
+      AppLogging.logError(
+        'Failed to clear history: $e',
+        name: 'NotificationBloc',
+      );
+      emit(
+        NotificationError('Failed to clear history: $e', previousState: state),
+      );
     }
   }
 
-  Future<void> _onDeleteNotification(DeleteNotification event, Emitter<NotificationState> emit) async {
+  Future<void> _onDeleteNotification(
+    DeleteNotification event,
+    Emitter<NotificationState> emit,
+  ) async {
     try {
       await _repository.deleteNotification(event.notificationId);
       add(const LoadNotificationHistory());
     } catch (e) {
-      AppLogging.logError('Failed to delete notification: $e', name: 'NotificationBloc');
-      emit(NotificationError('Failed to delete notification: $e', previousState: state));
+      AppLogging.logError(
+        'Failed to delete notification: $e',
+        name: 'NotificationBloc',
+      );
+      emit(
+        NotificationError(
+          'Failed to delete notification: $e',
+          previousState: state,
+        ),
+      );
     }
   }
 
-  Future<void> _onRequestPermissions(RequestNotificationPermissions event, Emitter<NotificationState> emit) async {
+  Future<void> _onRequestPermissions(
+    RequestNotificationPermissions event,
+    Emitter<NotificationState> emit,
+  ) async {
     try {
       // Permission request logic would be in NotificationService
       final granted = await _notificationService.areNotificationsEnabled();
 
       if (state is NotificationLoaded) {
-        emit((state as NotificationLoaded).copyWith(permissionsGranted: granted));
+        emit(
+          (state as NotificationLoaded).copyWith(permissionsGranted: granted),
+        );
       }
 
       if (!granted) {
-        emit(const NotificationPermissionDenied('Notification permissions are required'));
+        emit(
+          const NotificationPermissionDenied(
+            'Notification permissions are required',
+          ),
+        );
       }
     } catch (e) {
-      AppLogging.logError('Failed to request permissions: $e', name: 'NotificationBloc');
-      emit(NotificationError('Failed to request permissions: $e', previousState: state));
+      AppLogging.logError(
+        'Failed to request permissions: $e',
+        name: 'NotificationBloc',
+      );
+      emit(
+        NotificationError(
+          'Failed to request permissions: $e',
+          previousState: state,
+        ),
+      );
     }
   }
 
-  Future<void> _onCheckPermissions(CheckNotificationPermissions event, Emitter<NotificationState> emit) async {
+  Future<void> _onCheckPermissions(
+    CheckNotificationPermissions event,
+    Emitter<NotificationState> emit,
+  ) async {
     try {
       final granted = await _notificationService.areNotificationsEnabled();
 
       if (state is NotificationLoaded) {
-        emit((state as NotificationLoaded).copyWith(permissionsGranted: granted));
+        emit(
+          (state as NotificationLoaded).copyWith(permissionsGranted: granted),
+        );
       }
     } catch (e) {
-      AppLogging.logError('Failed to check permissions: $e', name: 'NotificationBloc');
+      AppLogging.logError(
+        'Failed to check permissions: $e',
+        name: 'NotificationBloc',
+      );
     }
   }
 
-  Future<void> _onGetPending(GetPendingNotifications event, Emitter<NotificationState> emit) async {
+  Future<void> _onGetPending(
+    GetPendingNotifications event,
+    Emitter<NotificationState> emit,
+  ) async {
     try {
       final pending = await _notificationService.getPendingNotifications();
 
       if (state is NotificationLoaded) {
-        emit((state as NotificationLoaded).copyWith(pendingNotifications: pending));
+        emit(
+          (state as NotificationLoaded).copyWith(pendingNotifications: pending),
+        );
       }
     } catch (e) {
-      AppLogging.logError('Failed to get pending notifications: $e', name: 'NotificationBloc');
+      AppLogging.logError(
+        'Failed to get pending notifications: $e',
+        name: 'NotificationBloc',
+      );
     }
   }
 
-  Future<void> _onCancelAll(CancelAllNotifications event, Emitter<NotificationState> emit) async {
+  Future<void> _onCancelAll(
+    CancelAllNotifications event,
+    Emitter<NotificationState> emit,
+  ) async {
     try {
       await _notificationService.cancelAllNotifications();
 
@@ -444,33 +724,53 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
       final notifications = _repository.getAllNotifications();
       for (final notification in notifications) {
         if (notification.status == NotificationDeliveryStatus.pending) {
-          await _repository.updateNotification(notification.copyWith(status: NotificationDeliveryStatus.cancelled));
+          await _repository.updateNotification(
+            notification.copyWith(status: NotificationDeliveryStatus.cancelled),
+          );
         }
       }
 
       add(const LoadNotificationHistory());
       add(const GetPendingNotifications());
 
-      AppLogging.logInfo('Cancelled all notifications', name: 'NotificationBloc');
+      AppLogging.logInfo(
+        'Cancelled all notifications',
+        name: 'NotificationBloc',
+      );
     } catch (e) {
-      AppLogging.logError('Failed to cancel all notifications: $e', name: 'NotificationBloc');
+      AppLogging.logError(
+        'Failed to cancel all notifications: $e',
+        name: 'NotificationBloc',
+      );
       emit(NotificationError('Failed to cancel all: $e', previousState: state));
     }
   }
 
-  Future<void> _onRescheduleAll(RescheduleAllReminders event, Emitter<NotificationState> emit) async {
+  Future<void> _onRescheduleAll(
+    RescheduleAllReminders event,
+    Emitter<NotificationState> emit,
+  ) async {
     try {
       await _notificationService.rescheduleAllReminders(event.tasks);
       add(const GetPendingNotifications());
 
-      AppLogging.logInfo('Rescheduled ${event.tasks.length} task reminders', name: 'NotificationBloc');
+      AppLogging.logInfo(
+        'Rescheduled ${event.tasks.length} task reminders',
+        name: 'NotificationBloc',
+      );
     } catch (e) {
-      AppLogging.logError('Failed to reschedule reminders: $e', name: 'NotificationBloc');
+      AppLogging.logError(
+        'Failed to reschedule reminders: $e',
+        name: 'NotificationBloc',
+      );
       emit(NotificationError('Failed to reschedule: $e', previousState: state));
     }
   }
 
-  Future<void> _onLoadAnalytics(LoadNotificationAnalytics event, Emitter<NotificationState> emit) async {
+  Future<void> _onLoadAnalytics(
+    LoadNotificationAnalytics event,
+    Emitter<NotificationState> emit,
+  ) async {
     try {
       final analytics = _repository.getStatistics(days: event.days);
 
@@ -478,14 +778,25 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
         emit((state as NotificationLoaded).copyWith(analytics: analytics));
       }
 
-      AppLogging.logInfo('Loaded notification analytics for ${event.days} days', name: 'NotificationBloc');
+      AppLogging.logInfo(
+        'Loaded notification analytics for ${event.days} days',
+        name: 'NotificationBloc',
+      );
     } catch (e) {
-      AppLogging.logError('Failed to load analytics: $e', name: 'NotificationBloc');
-      emit(NotificationError('Failed to load analytics: $e', previousState: state));
+      AppLogging.logError(
+        'Failed to load analytics: $e',
+        name: 'NotificationBloc',
+      );
+      emit(
+        NotificationError('Failed to load analytics: $e', previousState: state),
+      );
     }
   }
 
-  Future<void> _onSendTest(SendTestNotification event, Emitter<NotificationState> emit) async {
+  Future<void> _onSendTest(
+    SendTestNotification event,
+    Emitter<NotificationState> emit,
+  ) async {
     try {
       if (event.immediate) {
         await _notificationService.showTestNotificationNow();
@@ -493,51 +804,110 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
         await _notificationService.scheduleTestReminder();
       }
 
-      AppLogging.logInfo('Sent test notification of type: ${event.type}', name: 'NotificationBloc');
+      AppLogging.logInfo(
+        'Sent test notification of type: ${event.type}',
+        name: 'NotificationBloc',
+      );
     } catch (e) {
-      AppLogging.logError('Failed to send test notification: $e', name: 'NotificationBloc');
+      AppLogging.logError(
+        'Failed to send test notification: $e',
+        name: 'NotificationBloc',
+      );
       emit(NotificationError('Failed to send test: $e', previousState: state));
     }
   }
 
-  Future<void> _onOpenSettings(OpenNotificationSettings event, Emitter<NotificationState> emit) async {
+  Future<void> _onOpenSettings(
+    OpenNotificationSettings event,
+    Emitter<NotificationState> emit,
+  ) async {
     try {
       await _notificationService.openNotificationSettings();
     } catch (e) {
-      AppLogging.logError('Failed to open settings: $e', name: 'NotificationBloc');
-      emit(NotificationError('Failed to open settings: $e', previousState: state));
+      AppLogging.logError(
+        'Failed to open settings: $e',
+        name: 'NotificationBloc',
+      );
+      emit(
+        NotificationError('Failed to open settings: $e', previousState: state),
+      );
     }
   }
 
-  Future<void> _onFilterByType(FilterNotificationsByType event, Emitter<NotificationState> emit) async {
+  Future<void> _onFilterByType(
+    FilterNotificationsByType event,
+    Emitter<NotificationState> emit,
+  ) async {
     if (state is NotificationLoaded) {
       final currentState = state as NotificationLoaded;
-      final filtered = _applyFilters(currentState.allNotifications, currentState, typeFilter: event.type);
+      final filtered = _applyFilters(
+        currentState.allNotifications,
+        currentState,
+        typeFilter: event.type,
+      );
 
-      emit(currentState.copyWith(filteredNotifications: filtered, activeFilter: event.type, clearActiveFilter: event.type == null));
+      emit(
+        currentState.copyWith(
+          filteredNotifications: filtered,
+          activeFilter: event.type,
+          clearActiveFilter: event.type == null,
+        ),
+      );
     }
   }
 
-  Future<void> _onFilterByStatus(FilterNotificationsByStatus event, Emitter<NotificationState> emit) async {
+  Future<void> _onFilterByStatus(
+    FilterNotificationsByStatus event,
+    Emitter<NotificationState> emit,
+  ) async {
     if (state is NotificationLoaded) {
       final currentState = state as NotificationLoaded;
-      final filtered = _applyFilters(currentState.allNotifications, currentState, statusFilter: event.status);
+      final filtered = _applyFilters(
+        currentState.allNotifications,
+        currentState,
+        statusFilter: event.status,
+      );
 
-      emit(currentState.copyWith(filteredNotifications: filtered, statusFilter: event.status, clearStatusFilter: event.status == null));
+      emit(
+        currentState.copyWith(
+          filteredNotifications: filtered,
+          statusFilter: event.status,
+          clearStatusFilter: event.status == null,
+        ),
+      );
     }
   }
 
-  Future<void> _onSearchNotifications(SearchNotifications event, Emitter<NotificationState> emit) async {
+  Future<void> _onSearchNotifications(
+    SearchNotifications event,
+    Emitter<NotificationState> emit,
+  ) async {
     if (state is NotificationLoaded) {
       final currentState = state as NotificationLoaded;
-      final filtered = _applyFilters(currentState.allNotifications, currentState, searchQuery: event.query);
+      final filtered = _applyFilters(
+        currentState.allNotifications,
+        currentState,
+        searchQuery: event.query,
+      );
 
-      emit(currentState.copyWith(filteredNotifications: filtered, searchQuery: event.query, clearSearchQuery: event.query.isEmpty));
+      emit(
+        currentState.copyWith(
+          filteredNotifications: filtered,
+          searchQuery: event.query,
+          clearSearchQuery: event.query.isEmpty,
+        ),
+      );
     }
   }
 
   /// Apply filters to notification list
-  List<NotificationItem> _applyFilters(List<NotificationItem> notifications, NotificationLoaded currentState, {NotificationType? typeFilter, NotificationDeliveryStatus? statusFilter, String? searchQuery}) {
+  List<NotificationItem> _applyFilters(
+    List<NotificationItem> notifications,
+    NotificationLoaded currentState, {
+    NotificationType? typeFilter,
+    NotificationDeliveryStatus? statusFilter,
+    String? searchQuery,
+  }) {
     var filtered = notifications;
 
     // Apply type filter
@@ -556,7 +926,8 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
     final activeSearch = searchQuery ?? currentState.searchQuery;
     if (activeSearch != null && activeSearch.isNotEmpty) {
       filtered = filtered.where((n) {
-        return n.title.toLowerCase().contains(activeSearch.toLowerCase()) || n.body.toLowerCase().contains(activeSearch.toLowerCase());
+        return n.title.toLowerCase().contains(activeSearch.toLowerCase()) ||
+            n.body.toLowerCase().contains(activeSearch.toLowerCase());
       }).toList();
     }
 

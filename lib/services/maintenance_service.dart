@@ -17,12 +17,17 @@ class MaintenanceService {
   /// جلب إعدادات التطبيق الحالية
   Future<AppSettings> getSettings() async {
     if (_firestore == null) {
-      AppLogging.logWarning('Firestore not available, returning default settings');
+      AppLogging.logWarning(
+        'Firestore not available, returning default settings',
+      );
       return AppSettings.defaults();
     }
 
     try {
-      final doc = await _firestore!.collection('admin_settings').doc(_settingsDocId).get();
+      final doc = await _firestore!
+          .collection('admin_settings')
+          .doc(_settingsDocId)
+          .get();
 
       if (doc.exists && doc.data() != null) {
         return AppSettings.fromJson(doc.data()!);
@@ -41,7 +46,9 @@ class MaintenanceService {
   /// الاستماع للتغييرات في وضع الصيانة (real-time)
   Stream<AppSettings> watchSettings() {
     if (_firestore == null) {
-      AppLogging.logWarning('Firestore not available, returning default settings stream');
+      AppLogging.logWarning(
+        'Firestore not available, returning default settings stream',
+      );
       return Stream.value(AppSettings.defaults());
     }
 
@@ -74,7 +81,10 @@ class MaintenanceService {
     }
 
     try {
-      await _firestore!.collection('admin_settings').doc(_settingsDocId).set(settings.toJson(), SetOptions(merge: true));
+      await _firestore!
+          .collection('admin_settings')
+          .doc(_settingsDocId)
+          .set(settings.toJson(), SetOptions(merge: true));
 
       AppLogging.logInfo('App settings saved successfully');
     } catch (e) {
@@ -84,10 +94,18 @@ class MaintenanceService {
   }
 
   /// تفعيل وضع الصيانة
-  Future<void> enableMaintenanceMode({required String adminId, String? customMessage}) async {
+  Future<void> enableMaintenanceMode({
+    required String adminId,
+    String? customMessage,
+  }) async {
     try {
       final currentSettings = await getSettings();
-      final updatedSettings = currentSettings.copyWith(maintenanceMode: true, maintenanceMessage: customMessage ?? currentSettings.maintenanceMessage, lastUpdated: DateTime.now(), lastUpdatedBy: adminId);
+      final updatedSettings = currentSettings.copyWith(
+        maintenanceMode: true,
+        maintenanceMessage: customMessage ?? currentSettings.maintenanceMessage,
+        lastUpdated: DateTime.now(),
+        lastUpdatedBy: adminId,
+      );
 
       await _saveSettings(updatedSettings);
       AppLogging.logInfo('Maintenance mode ENABLED by admin: $adminId');
@@ -101,7 +119,11 @@ class MaintenanceService {
   Future<void> disableMaintenanceMode({required String adminId}) async {
     try {
       final currentSettings = await getSettings();
-      final updatedSettings = currentSettings.copyWith(maintenanceMode: false, lastUpdated: DateTime.now(), lastUpdatedBy: adminId);
+      final updatedSettings = currentSettings.copyWith(
+        maintenanceMode: false,
+        lastUpdated: DateTime.now(),
+        lastUpdatedBy: adminId,
+      );
 
       await _saveSettings(updatedSettings);
       AppLogging.logInfo('Maintenance mode DISABLED by admin: $adminId');
@@ -112,10 +134,17 @@ class MaintenanceService {
   }
 
   /// تحديث رسالة الصيانة
-  Future<void> updateMaintenanceMessage({required String adminId, required String message}) async {
+  Future<void> updateMaintenanceMessage({
+    required String adminId,
+    required String message,
+  }) async {
     try {
       final currentSettings = await getSettings();
-      final updatedSettings = currentSettings.copyWith(maintenanceMessage: message, lastUpdated: DateTime.now(), lastUpdatedBy: adminId);
+      final updatedSettings = currentSettings.copyWith(
+        maintenanceMessage: message,
+        lastUpdated: DateTime.now(),
+        lastUpdatedBy: adminId,
+      );
 
       await _saveSettings(updatedSettings);
       AppLogging.logInfo('Maintenance message updated by admin: $adminId');
@@ -126,7 +155,13 @@ class MaintenanceService {
   }
 
   /// تحديث إعداد محدد
-  Future<void> updateSetting({required String adminId, bool? maintenanceMode, String? maintenanceMessage, bool? registrationEnabled, String? supportEmail}) async {
+  Future<void> updateSetting({
+    required String adminId,
+    bool? maintenanceMode,
+    String? maintenanceMessage,
+    bool? registrationEnabled,
+    String? supportEmail,
+  }) async {
     try {
       final currentSettings = await getSettings();
       final updatedSettings = currentSettings.copyWith(

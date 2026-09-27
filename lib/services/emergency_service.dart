@@ -31,7 +31,9 @@ class EmergencyService extends ChangeNotifier {
 
     final suspensionEndMillis = prefs.getInt('suspension_end_time');
     if (suspensionEndMillis != null) {
-      _suspensionEndTime = DateTime.fromMillisecondsSinceEpoch(suspensionEndMillis);
+      _suspensionEndTime = DateTime.fromMillisecondsSinceEpoch(
+        suspensionEndMillis,
+      );
       _checkSuspensionExpiry();
     }
 
@@ -55,7 +57,9 @@ class EmergencyService extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> suspendReminders({Duration duration = const Duration(hours: 1)}) async {
+  Future<void> suspendReminders({
+    Duration duration = const Duration(hours: 1),
+  }) async {
     _remindersSuspended = true;
     _suspensionEndTime = DateTime.now().add(duration);
 
@@ -75,7 +79,9 @@ class EmergencyService extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> quickPause({Duration duration = const Duration(minutes: 15)}) async {
+  Future<void> quickPause({
+    Duration duration = const Duration(minutes: 15),
+  }) async {
     await suspendReminders(duration: duration);
   }
 
@@ -114,7 +120,8 @@ class EmergencyService extends ChangeNotifier {
   }
 
   void _checkSuspensionExpiry() {
-    if (_suspensionEndTime != null && DateTime.now().isAfter(_suspensionEndTime!)) {
+    if (_suspensionEndTime != null &&
+        DateTime.now().isAfter(_suspensionEndTime!)) {
       resumeReminders();
     }
   }
@@ -140,7 +147,10 @@ class EmergencyService extends ChangeNotifier {
     await prefs.setBool('reminders_suspended', _remindersSuspended);
 
     if (_suspensionEndTime != null) {
-      await prefs.setInt('suspension_end_time', _suspensionEndTime!.millisecondsSinceEpoch);
+      await prefs.setInt(
+        'suspension_end_time',
+        _suspensionEndTime!.millisecondsSinceEpoch,
+      );
     } else {
       await prefs.remove('suspension_end_time');
     }

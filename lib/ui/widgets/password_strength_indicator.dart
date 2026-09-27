@@ -54,12 +54,20 @@ class PasswordStrengthIndicator extends StatelessWidget {
       children: [
         ClipRRect(
           borderRadius: BorderRadius.circular(4),
-          child: LinearProgressIndicator(value: strength, backgroundColor: Theme.of(context).colorScheme.surfaceVariant, valueColor: AlwaysStoppedAnimation<Color>(strengthColor), minHeight: 4),
+          child: LinearProgressIndicator(
+            value: strength,
+            backgroundColor: Theme.of(context).colorScheme.surfaceVariant,
+            valueColor: AlwaysStoppedAnimation<Color>(strengthColor),
+            minHeight: 4,
+          ),
         ),
         const SizedBox(height: 4),
         Text(
           strengthText,
-          style: Theme.of(context).textTheme.bodySmall?.copyWith(color: strengthColor, fontWeight: FontWeight.w500),
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+            color: strengthColor,
+            fontWeight: FontWeight.w500,
+          ),
         ),
       ],
     );

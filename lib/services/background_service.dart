@@ -20,7 +20,10 @@ class BackgroundService {
 
   Future<void> initialize() async {
     if (Platform.isAndroid) {
-      await wm.Workmanager().initialize(callbackDispatcher, isInDebugMode: false);
+      await wm.Workmanager().initialize(
+        callbackDispatcher,
+        isInDebugMode: false,
+      );
       await _registerAndroidTasks();
     }
     // iOS background functionality removed for simplicity
@@ -32,7 +35,12 @@ class BackgroundService {
       taskReminderTask,
       taskReminderTask,
       frequency: const Duration(minutes: 15),
-      constraints: wm.Constraints(requiresBatteryNotLow: true, requiresCharging: false, requiresDeviceIdle: false, requiresStorageNotLow: true),
+      constraints: wm.Constraints(
+        requiresBatteryNotLow: true,
+        requiresCharging: false,
+        requiresDeviceIdle: false,
+        requiresStorageNotLow: true,
+      ),
     );
 
     // Register pomodoro timer task
@@ -40,7 +48,12 @@ class BackgroundService {
       pomodoroTimerTask,
       pomodoroTimerTask,
       frequency: const Duration(minutes: 1),
-      constraints: wm.Constraints(requiresBatteryNotLow: true, requiresCharging: false, requiresDeviceIdle: false, requiresStorageNotLow: true),
+      constraints: wm.Constraints(
+        requiresBatteryNotLow: true,
+        requiresCharging: false,
+        requiresDeviceIdle: false,
+        requiresStorageNotLow: true,
+      ),
     );
   }
 
@@ -66,7 +79,10 @@ class BackgroundService {
 @pragma('vm:entry-point')
 void callbackDispatcher() {
   wm.Workmanager().executeTask((task, inputData) async {
-    AppLogging.logInfo('Native called background task: $task', name: 'BackgroundService');
+    AppLogging.logInfo(
+      'Native called background task: $task',
+      name: 'BackgroundService',
+    );
 
     // Initialize Hive for background isolate
     await Hive.initFlutter();
@@ -114,7 +130,10 @@ extension BackgroundServicePrivate on BackgroundService {
         await _notificationService.showTaskDueNotification(task);
       }
     } catch (e) {
-      AppLogging.logError('Error checking due tasks: $e', name: 'BackgroundService');
+      AppLogging.logError(
+        'Error checking due tasks: $e',
+        name: 'BackgroundService',
+      );
     }
   }
 

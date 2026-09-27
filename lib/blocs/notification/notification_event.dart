@@ -93,7 +93,11 @@ class MarkNotificationInteracted extends NotificationEvent {
   final NotificationAction action;
   final DateTime interactedAt;
 
-  const MarkNotificationInteracted(this.notificationId, this.action, this.interactedAt);
+  const MarkNotificationInteracted(
+    this.notificationId,
+    this.action,
+    this.interactedAt,
+  );
 
   @override
   List<Object?> get props => [notificationId, action, interactedAt];

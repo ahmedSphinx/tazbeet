@@ -20,14 +20,16 @@ class GradientCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cardGradient = gradient ?? LinearGradient(
-      colors: [
-        Theme.of(context).colorScheme.primary.withValues(alpha: 0.8),
-        Theme.of(context).colorScheme.secondary.withValues(alpha: 0.6),
-      ],
-      begin: Alignment.topLeft,
-      end: Alignment.bottomRight,
-    );
+    final cardGradient =
+        gradient ??
+        LinearGradient(
+          colors: [
+            Theme.of(context).colorScheme.primary.withValues(alpha: 0.8),
+            Theme.of(context).colorScheme.secondary.withValues(alpha: 0.6),
+          ],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        );
 
     final cardBorderRadius = borderRadius ?? BorderRadius.circular(20);
 

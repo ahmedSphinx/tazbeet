@@ -51,7 +51,13 @@ class MaintenanceScreen extends StatelessWidget {
                       fontSize: 32,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
-                      shadows: [Shadow(offset: const Offset(0, 2), blurRadius: 8, color: Colors.black.withOpacity(0.3))],
+                      shadows: [
+                        Shadow(
+                          offset: const Offset(0, 2),
+                          blurRadius: 8,
+                          color: Colors.black.withOpacity(0.3),
+                        ),
+                      ],
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -64,14 +70,27 @@ class MaintenanceScreen extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: Colors.white.withOpacity(0.15),
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: Colors.white.withOpacity(0.3), width: 1),
-                      boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 20, offset: const Offset(0, 10))],
+                      border: Border.all(
+                        color: Colors.white.withOpacity(0.3),
+                        width: 1,
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.1),
+                          blurRadius: 20,
+                          offset: const Offset(0, 10),
+                        ),
+                      ],
                     ),
                     child: Column(
                       children: [
                         Text(
                           settings.maintenanceMessage,
-                          style: const TextStyle(fontSize: 18, color: Colors.white, height: 1.6),
+                          style: const TextStyle(
+                            fontSize: 18,
+                            color: Colors.white,
+                            height: 1.6,
+                          ),
                           textAlign: TextAlign.center,
                         ),
                         const SizedBox(height: 24),
@@ -80,7 +99,12 @@ class MaintenanceScreen extends StatelessWidget {
                           width: 200,
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(10),
-                            child: LinearProgressIndicator(backgroundColor: Colors.white.withOpacity(0.2), valueColor: AlwaysStoppedAnimation<Color>(isDark ? Colors.orange : Colors.white)),
+                            child: LinearProgressIndicator(
+                              backgroundColor: Colors.white.withOpacity(0.2),
+                              valueColor: AlwaysStoppedAnimation<Color>(
+                                isDark ? Colors.orange : Colors.white,
+                              ),
+                            ),
                           ),
                         ),
                       ],
@@ -97,7 +121,11 @@ class MaintenanceScreen extends StatelessWidget {
                   // نص إضافي
                   Text(
                     'شكراً لصبرك 💙',
-                    style: TextStyle(fontSize: 16, color: Colors.white.withOpacity(0.8), fontWeight: FontWeight.w500),
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: Colors.white.withOpacity(0.8),
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
                 ],
               ),
@@ -114,7 +142,13 @@ class MaintenanceScreen extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: Colors.white.withOpacity(0.2),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.2), blurRadius: 30, offset: const Offset(0, 10))],
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.2),
+            blurRadius: 30,
+            offset: const Offset(0, 10),
+          ),
+        ],
       ),
       child: TweenAnimationBuilder<double>(
         tween: Tween(begin: 0.0, end: 1.0),
@@ -122,7 +156,11 @@ class MaintenanceScreen extends StatelessWidget {
         builder: (context, value, child) {
           return Transform.rotate(
             angle: value * 6.3, // Full rotation
-            child: Icon(Icons.construction, size: 100, color: isDark ? Colors.orange : Colors.white),
+            child: Icon(
+              Icons.construction,
+              size: 100,
+              color: isDark ? Colors.orange : Colors.white,
+            ),
           );
         },
       ),
@@ -139,16 +177,28 @@ class MaintenanceScreen extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Icon(Icons.email, color: isDark ? Colors.orange : Colors.white, size: 28),
+          Icon(
+            Icons.email,
+            color: isDark ? Colors.orange : Colors.white,
+            size: 28,
+          ),
           const SizedBox(height: 12),
           const Text(
             'تحتاج مساعدة؟',
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
+            ),
           ),
           const SizedBox(height: 8),
           Text(
             settings.supportEmail,
-            style: TextStyle(fontSize: 14, color: Colors.white.withOpacity(0.9), decoration: TextDecoration.underline),
+            style: TextStyle(
+              fontSize: 14,
+              color: Colors.white.withOpacity(0.9),
+              decoration: TextDecoration.underline,
+            ),
           ),
         ],
       ),

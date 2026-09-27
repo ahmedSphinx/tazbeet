@@ -17,7 +17,9 @@ class RepeatService {
       return null;
     }
 
-    final nextDate = originalTask.repeatRule!.getNextOccurrence(originalTask.dueDate ?? DateTime.now());
+    final nextDate = originalTask.repeatRule!.getNextOccurrence(
+      originalTask.dueDate ?? DateTime.now(),
+    );
     if (nextDate == null) {
       return null;
     }
@@ -30,7 +32,9 @@ class RepeatService {
       priority: originalTask.priority,
       dueDate: nextDate,
       reminderDate: originalTask.reminderDate != null
-          ? nextDate.subtract(const Duration(hours: 1)) // 1 hour before due date
+          ? nextDate.subtract(
+              const Duration(hours: 1),
+            ) // 1 hour before due date
           : null,
       isCompleted: false,
       categoryId: originalTask.categoryId,
@@ -50,7 +54,8 @@ class RepeatService {
 
   /// Process completed recurring tasks and generate next instances
   Future<void> processCompletedRecurringTask(Task completedTask) async {
-    if (!completedTask.isRecurringInstance || completedTask.repeatRule == null) {
+    if (!completedTask.isRecurringInstance ||
+        completedTask.repeatRule == null) {
       return;
     }
 
@@ -69,14 +74,18 @@ class RepeatService {
     final futureInstanceMap = <String, bool>{};
     final now = DateTime.now();
     for (final task in allTasks) {
-      if (task.originalTaskId != null && task.dueDate != null && task.dueDate!.isAfter(now)) {
+      if (task.originalTaskId != null &&
+          task.dueDate != null &&
+          task.dueDate!.isAfter(now)) {
         futureInstanceMap[task.originalTaskId!] = true;
       }
     }
 
     for (final task in allTasks) {
       if (task.repeatRule != null && task.repeatRule!.isActive) {
-        final nextOccurrence = task.repeatRule!.getNextOccurrence(task.dueDate ?? DateTime.now());
+        final nextOccurrence = task.repeatRule!.getNextOccurrence(
+          task.dueDate ?? DateTime.now(),
+        );
 
         if (nextOccurrence != null) {
           // Check if we already have a future instance using pre-built map
@@ -93,7 +102,11 @@ class RepeatService {
   }
 
   /// Generate recurring instances for a given time period
-  Future<List<Task>> generateRecurringInstancesForPeriod(Task originalTask, DateTime startDate, DateTime endDate) async {
+  Future<List<Task>> generateRecurringInstancesForPeriod(
+    Task originalTask,
+    DateTime startDate,
+    DateTime endDate,
+  ) async {
     if (originalTask.repeatRule == null) {
       return [];
     }
@@ -113,7 +126,9 @@ class RepeatService {
         description: originalTask.description,
         priority: originalTask.priority,
         dueDate: nextDate,
-        reminderDate: originalTask.reminderDate != null ? nextDate.subtract(const Duration(hours: 1)) : null,
+        reminderDate: originalTask.reminderDate != null
+            ? nextDate.subtract(const Duration(hours: 1))
+            : null,
         isCompleted: false,
         categoryId: originalTask.categoryId,
         repeatRule: originalTask.repeatRule,
@@ -137,13 +152,18 @@ class RepeatService {
   /// Update repeat rule for a task and regenerate instances
   Future<void> updateRepeatRule(Task task, RepeatRule newRepeatRule) async {
     // Update the original task
-    final updatedTask = task.copyWith(repeatRule: newRepeatRule, updatedAt: DateTime.now());
+    final updatedTask = task.copyWith(
+      repeatRule: newRepeatRule,
+      updatedAt: DateTime.now(),
+    );
 
     await _taskRepository.updateTask(updatedTask);
 
     // Delete existing recurring instances
     final existingTasks = await _taskRepository.getAllTasks();
-    final instancesToDelete = existingTasks.where((t) => t.originalTaskId == task.id && t.isRecurringInstance).toList();
+    final instancesToDelete = existingTasks
+        .where((t) => t.originalTaskId == task.id && t.isRecurringInstance)
+        .toList();
 
     for (final instance in instancesToDelete) {
       await _taskRepository.deleteTask(instance.id);
@@ -162,13 +182,19 @@ class RepeatService {
   /// Get recurring task statistics
   Future<Map<String, int>> getRecurringTaskStats() async {
     final allTasks = await _taskRepository.getAllTasks();
-    final recurringTasks = allTasks.where((task) => task.repeatRule != null).toList();
-    final recurringInstances = allTasks.where((task) => task.isRecurringInstance).toList();
+    final recurringTasks = allTasks
+        .where((task) => task.repeatRule != null)
+        .toList();
+    final recurringInstances = allTasks
+        .where((task) => task.isRecurringInstance)
+        .toList();
 
     return {
       'totalRecurringTasks': recurringTasks.length,
       'totalRecurringInstances': recurringInstances.length,
-      'activeRecurringTasks': recurringTasks.where((task) => task.repeatRule != null && task.repeatRule!.isActive).length,
+      'activeRecurringTasks': recurringTasks
+          .where((task) => task.repeatRule != null && task.repeatRule!.isActive)
+          .length,
     };
   }
 }

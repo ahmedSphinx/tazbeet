@@ -32,7 +32,9 @@ class HeroSection extends StatelessWidget {
               gradient: LinearGradient(
                 colors: [
                   Theme.of(context).colorScheme.primary.withValues(alpha: 0.9),
-                  Theme.of(context).colorScheme.secondary.withValues(alpha: 0.7),
+                  Theme.of(
+                    context,
+                  ).colorScheme.secondary.withValues(alpha: 0.7),
                   Theme.of(context).colorScheme.tertiary.withValues(alpha: 0.5),
                 ],
                 begin: Alignment.topLeft,
@@ -44,7 +46,9 @@ class HeroSection extends StatelessWidget {
               ),
               boxShadow: [
                 BoxShadow(
-                  color: Theme.of(context).colorScheme.shadow.withValues(alpha: 0.2),
+                  color: Theme.of(
+                    context,
+                  ).colorScheme.shadow.withValues(alpha: 0.2),
                   blurRadius: 20,
                   offset: const Offset(0, 10),
                 ),
@@ -61,19 +65,25 @@ class HeroSection extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Good ${DateTime.now().hour < 12 ? 'morning' : DateTime.now().hour < 18 ? 'afternoon' : 'evening'},',
-                            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                              color: Colors.white.withValues(alpha: 0.9),
-                              fontWeight: FontWeight.w400,
-                            ),
+                            'Good ${DateTime.now().hour < 12
+                                ? 'morning'
+                                : DateTime.now().hour < 18
+                                ? 'afternoon'
+                                : 'evening'},',
+                            style: Theme.of(context).textTheme.headlineSmall
+                                ?.copyWith(
+                                  color: Colors.white.withValues(alpha: 0.9),
+                                  fontWeight: FontWeight.w400,
+                                ),
                           ),
                           const SizedBox(height: 4),
                           Text(
                             userName,
-                            style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                            ),
+                            style: Theme.of(context).textTheme.headlineMedium
+                                ?.copyWith(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                ),
                           ),
                         ],
                       ),
@@ -151,7 +161,13 @@ class HeroSection extends StatelessWidget {
     );
   }
 
-  Widget _buildStatCard(BuildContext context, String title, String value, IconData icon, Color color) {
+  Widget _buildStatCard(
+    BuildContext context,
+    String title,
+    String value,
+    IconData icon,
+    Color color,
+  ) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(

@@ -38,7 +38,15 @@ class QuietHours extends Equatable {
     this.allowUrgentNotifications = true,
   });
 
-  QuietHours copyWith({bool? enabled, int? startHour, int? startMinute, int? endHour, int? endMinute, List<int>? activeDays, bool? allowUrgentNotifications}) {
+  QuietHours copyWith({
+    bool? enabled,
+    int? startHour,
+    int? startMinute,
+    int? endHour,
+    int? endMinute,
+    List<int>? activeDays,
+    bool? allowUrgentNotifications,
+  }) {
     return QuietHours(
       enabled: enabled ?? this.enabled,
       startHour: startHour ?? this.startHour,
@@ -46,7 +54,8 @@ class QuietHours extends Equatable {
       endHour: endHour ?? this.endHour,
       endMinute: endMinute ?? this.endMinute,
       activeDays: activeDays ?? this.activeDays,
-      allowUrgentNotifications: allowUrgentNotifications ?? this.allowUrgentNotifications,
+      allowUrgentNotifications:
+          allowUrgentNotifications ?? this.allowUrgentNotifications,
     );
   }
 
@@ -72,7 +81,15 @@ class QuietHours extends Equatable {
   }
 
   @override
-  List<Object?> get props => [enabled, startHour, startMinute, endHour, endMinute, activeDays, allowUrgentNotifications];
+  List<Object?> get props => [
+    enabled,
+    startHour,
+    startMinute,
+    endHour,
+    endMinute,
+    activeDays,
+    allowUrgentNotifications,
+  ];
 }
 
 /// Preferences for a specific notification type
@@ -148,7 +165,18 @@ class NotificationTypePreferences extends Equatable {
   }
 
   @override
-  List<Object?> get props => [type, enabled, priority, playSound, customSoundPath, vibrate, showBadge, showPreview, enableActions, volume];
+  List<Object?> get props => [
+    type,
+    enabled,
+    priority,
+    playSound,
+    customSoundPath,
+    vibrate,
+    showBadge,
+    showPreview,
+    enableActions,
+    volume,
+  ];
 }
 
 /// Comprehensive notification preferences with smart features
@@ -225,16 +253,21 @@ class NotificationPreferences extends Equatable {
     Map<String, dynamic>? userBehaviorData,
   }) {
     return NotificationPreferences(
-      masterNotificationsEnabled: masterNotificationsEnabled ?? this.masterNotificationsEnabled,
+      masterNotificationsEnabled:
+          masterNotificationsEnabled ?? this.masterNotificationsEnabled,
       quietHours: quietHours ?? this.quietHours,
       typePreferences: typePreferences ?? this.typePreferences,
-      enableSmartScheduling: enableSmartScheduling ?? this.enableSmartScheduling,
+      enableSmartScheduling:
+          enableSmartScheduling ?? this.enableSmartScheduling,
       enableGrouping: enableGrouping ?? this.enableGrouping,
-      maxNotificationsPerHour: maxNotificationsPerHour ?? this.maxNotificationsPerHour,
-      minMinutesBetweenSameType: minMinutesBetweenSameType ?? this.minMinutesBetweenSameType,
+      maxNotificationsPerHour:
+          maxNotificationsPerHour ?? this.maxNotificationsPerHour,
+      minMinutesBetweenSameType:
+          minMinutesBetweenSameType ?? this.minMinutesBetweenSameType,
       respectSystemDND: respectSystemDND ?? this.respectSystemDND,
       enableAdaptiveTiming: enableAdaptiveTiming ?? this.enableAdaptiveTiming,
-      enableDeliveryTracking: enableDeliveryTracking ?? this.enableDeliveryTracking,
+      enableDeliveryTracking:
+          enableDeliveryTracking ?? this.enableDeliveryTracking,
       enableAnalytics: enableAnalytics ?? this.enableAnalytics,
       badgeOnlyMode: badgeOnlyMode ?? this.badgeOnlyMode,
       userBehaviorData: userBehaviorData ?? this.userBehaviorData,
@@ -251,12 +284,15 @@ class NotificationPreferences extends Equatable {
   }
 
   /// Check if notifications are allowed right now
-  bool areNotificationsAllowedNow({NotificationPriority priority = NotificationPriority.medium}) {
+  bool areNotificationsAllowedNow({
+    NotificationPriority priority = NotificationPriority.medium,
+  }) {
     if (!masterNotificationsEnabled) return false;
 
     if (quietHours.isQuietTimeNow()) {
       // Allow urgent notifications even during quiet hours if configured
-      if (priority == NotificationPriority.urgent && quietHours.allowUrgentNotifications) {
+      if (priority == NotificationPriority.urgent &&
+          quietHours.allowUrgentNotifications) {
         return true;
       }
       return false;
@@ -269,7 +305,13 @@ class NotificationPreferences extends Equatable {
   static NotificationPreferences getDefaults() {
     return NotificationPreferences(
       typePreferences: NotificationType.values.map((type) {
-        return NotificationTypePreferences(type: type, enabled: true, priority: _getDefaultPriority(type), playSound: type != NotificationType.system, vibrate: type != NotificationType.system);
+        return NotificationTypePreferences(
+          type: type,
+          enabled: true,
+          priority: _getDefaultPriority(type),
+          playSound: type != NotificationType.system,
+          vibrate: type != NotificationType.system,
+        );
       }).toList(),
     );
   }

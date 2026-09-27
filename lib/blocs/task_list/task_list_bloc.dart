@@ -20,7 +20,11 @@ class TaskListBloc extends Bloc<TaskListEvent, TaskListState> {
   final TaskSoundService _taskSoundService = TaskSoundService();
   final RepeatService _repeatService = RepeatService();
 
-  TaskListBloc({required this.taskRepository, required this.categoryRepository, required this.notificationService}) : super(TaskListInitial()) {
+  TaskListBloc({
+    required this.taskRepository,
+    required this.categoryRepository,
+    required this.notificationService,
+  }) : super(TaskListInitial()) {
     on<LoadTasks>(_onLoadTasks);
     on<AddTask>(_onAddTask);
     on<UpdateTask>(_onUpdateTask);
@@ -38,7 +42,10 @@ class TaskListBloc extends Bloc<TaskListEvent, TaskListState> {
     on<ProcessCompletedRecurringTask>(_onProcessCompletedRecurringTask);
   }
 
-  Future<void> _onLoadTasks(LoadTasks event, Emitter<TaskListState> emit) async {
+  Future<void> _onLoadTasks(
+    LoadTasks event,
+    Emitter<TaskListState> emit,
+  ) async {
     emit(TaskListLoading());
     try {
       final tasks = await taskRepository.getAllTasks();
@@ -60,7 +67,8 @@ class TaskListBloc extends Bloc<TaskListEvent, TaskListState> {
       // Persist FIRST to prevent data loss on crash
       await taskRepository.addTask(event.task);
 
-      final List<Task> updatedTasks = List.from((state as TaskListLoaded).tasks)..add(event.task);
+      final List<Task> updatedTasks = List.from((state as TaskListLoaded).tasks)
+        ..add(event.task);
       emit(TaskListLoaded(updatedTasks));
 
       // Update category task counts
@@ -79,12 +87,17 @@ class TaskListBloc extends Bloc<TaskListEvent, TaskListState> {
     }
   }
 
-  Future<void> _onUpdateTask(UpdateTask event, Emitter<TaskListState> emit) async {
+  Future<void> _onUpdateTask(
+    UpdateTask event,
+    Emitter<TaskListState> emit,
+  ) async {
     if (state is TaskListLoaded) {
       // Persist FIRST to prevent data loss on crash
       await taskRepository.updateTask(event.task);
 
-      final List<Task> updatedTasks = (state as TaskListLoaded).tasks.map((task) {
+      final List<Task> updatedTasks = (state as TaskListLoaded).tasks.map((
+        task,
+      ) {
         return task.id == event.task.id ? event.task : task;
       }).toList();
       emit(TaskListLoaded(updatedTasks));
@@ -105,12 +118,17 @@ class TaskListBloc extends Bloc<TaskListEvent, TaskListState> {
     }
   }
 
-  Future<void> _onDeleteTask(DeleteTask event, Emitter<TaskListState> emit) async {
+  Future<void> _onDeleteTask(
+    DeleteTask event,
+    Emitter<TaskListState> emit,
+  ) async {
     if (state is TaskListLoaded) {
       // Persist FIRST to prevent data loss on crash
       await taskRepository.deleteTask(event.taskId);
 
-      final List<Task> updatedTasks = (state as TaskListLoaded).tasks.where((task) => task.id != event.taskId).toList();
+      final List<Task> updatedTasks = (state as TaskListLoaded).tasks
+          .where((task) => task.id != event.taskId)
+          .toList();
       emit(TaskListLoaded(updatedTasks));
 
       // Update category task counts
@@ -129,15 +147,22 @@ class TaskListBloc extends Bloc<TaskListEvent, TaskListState> {
     }
   }
 
-  Future<void> _onToggleTaskCompletion(ToggleTaskCompletion event, Emitter<TaskListState> emit) async {
+  Future<void> _onToggleTaskCompletion(
+    ToggleTaskCompletion event,
+    Emitter<TaskListState> emit,
+  ) async {
     if (state is TaskListLoaded) {
-      final List<Task> updatedTasks = (state as TaskListLoaded).tasks.map((task) {
+      final List<Task> updatedTasks = (state as TaskListLoaded).tasks.map((
+        task,
+      ) {
         if (task.id == event.taskId) {
           return task.copyWith(isCompleted: !task.isCompleted);
         }
         return task;
       }).toList();
-      final toggledTask = updatedTasks.firstWhere((task) => task.id == event.taskId);
+      final toggledTask = updatedTasks.firstWhere(
+        (task) => task.id == event.taskId,
+      );
 
       // Persist FIRST to prevent data loss on crash
       await taskRepository.updateTask(toggledTask);
@@ -155,13 +180,18 @@ class TaskListBloc extends Bloc<TaskListEvent, TaskListState> {
           await _dataSyncService.syncToFirestore(user.uid);
         } catch (e) {
           // Log error but don't fail the operation
-          AppLogging.logError('Failed to sync task completion toggle to Firestore: $e');
+          AppLogging.logError(
+            'Failed to sync task completion toggle to Firestore: $e',
+          );
         }
       }
     }
   }
 
-  Future<void> _onReorderTasks(ReorderTasks event, Emitter<TaskListState> emit) async {
+  Future<void> _onReorderTasks(
+    ReorderTasks event,
+    Emitter<TaskListState> emit,
+  ) async {
     if (state is TaskListLoaded) {
       final currentTasks = (state as TaskListLoaded).tasks;
       // Create a map for quick lookup of updated tasks
@@ -191,26 +221,42 @@ class TaskListBloc extends Bloc<TaskListEvent, TaskListState> {
     }
   }
 
-  Future<void> _onScheduleTaskReminder(ScheduleTaskReminder event, Emitter<TaskListState> emit) async {
+  Future<void> _onScheduleTaskReminder(
+    ScheduleTaskReminder event,
+    Emitter<TaskListState> emit,
+  ) async {
     await notificationService.scheduleTaskReminder(event.task);
   }
 
-  Future<void> _onCancelTaskReminder(CancelTaskReminder event, Emitter<TaskListState> emit) async {
+  Future<void> _onCancelTaskReminder(
+    CancelTaskReminder event,
+    Emitter<TaskListState> emit,
+  ) async {
     await notificationService.cancelTaskReminder(event.taskId);
   }
 
   // Repeat Task Event Handlers
-  Future<void> _onAddRepeatRule(AddRepeatRule event, Emitter<TaskListState> emit) async {
+  Future<void> _onAddRepeatRule(
+    AddRepeatRule event,
+    Emitter<TaskListState> emit,
+  ) async {
     if (state is TaskListLoaded) {
-      final List<Task> updatedTasks = (state as TaskListLoaded).tasks.map((task) {
+      final List<Task> updatedTasks = (state as TaskListLoaded).tasks.map((
+        task,
+      ) {
         if (task.id == event.taskId) {
-          return task.copyWith(repeatRule: event.repeatRule, updatedAt: DateTime.now());
+          return task.copyWith(
+            repeatRule: event.repeatRule,
+            updatedAt: DateTime.now(),
+          );
         }
         return task;
       }).toList();
 
       emit(TaskListLoaded(updatedTasks));
-      final updatedTask = updatedTasks.firstWhere((task) => task.id == event.taskId);
+      final updatedTask = updatedTasks.firstWhere(
+        (task) => task.id == event.taskId,
+      );
       await taskRepository.updateTask(updatedTask);
 
       // Sync to Firestore if user is signed in
@@ -219,23 +265,35 @@ class TaskListBloc extends Bloc<TaskListEvent, TaskListState> {
         try {
           await _dataSyncService.syncToFirestore(user.uid);
         } catch (e) {
-          AppLogging.logInfo('Failed to sync repeat rule addition to Firestore: $e');
+          AppLogging.logInfo(
+            'Failed to sync repeat rule addition to Firestore: $e',
+          );
         }
       }
     }
   }
 
-  Future<void> _onUpdateRepeatRule(UpdateRepeatRule event, Emitter<TaskListState> emit) async {
+  Future<void> _onUpdateRepeatRule(
+    UpdateRepeatRule event,
+    Emitter<TaskListState> emit,
+  ) async {
     if (state is TaskListLoaded) {
-      final List<Task> updatedTasks = (state as TaskListLoaded).tasks.map((task) {
+      final List<Task> updatedTasks = (state as TaskListLoaded).tasks.map((
+        task,
+      ) {
         if (task.id == event.taskId) {
-          return task.copyWith(repeatRule: event.repeatRule, updatedAt: DateTime.now());
+          return task.copyWith(
+            repeatRule: event.repeatRule,
+            updatedAt: DateTime.now(),
+          );
         }
         return task;
       }).toList();
 
       emit(TaskListLoaded(updatedTasks));
-      final updatedTask = updatedTasks.firstWhere((task) => task.id == event.taskId);
+      final updatedTask = updatedTasks.firstWhere(
+        (task) => task.id == event.taskId,
+      );
       await taskRepository.updateTask(updatedTask);
 
       // Sync to Firestore if user is signed in
@@ -244,15 +302,22 @@ class TaskListBloc extends Bloc<TaskListEvent, TaskListState> {
         try {
           await _dataSyncService.syncToFirestore(user.uid);
         } catch (e) {
-          AppLogging.logInfo('Failed to sync repeat rule update to Firestore: $e');
+          AppLogging.logInfo(
+            'Failed to sync repeat rule update to Firestore: $e',
+          );
         }
       }
     }
   }
 
-  Future<void> _onRemoveRepeatRule(RemoveRepeatRule event, Emitter<TaskListState> emit) async {
+  Future<void> _onRemoveRepeatRule(
+    RemoveRepeatRule event,
+    Emitter<TaskListState> emit,
+  ) async {
     if (state is TaskListLoaded) {
-      final List<Task> updatedTasks = (state as TaskListLoaded).tasks.map((task) {
+      final List<Task> updatedTasks = (state as TaskListLoaded).tasks.map((
+        task,
+      ) {
         if (task.id == event.taskId) {
           return task.copyWith(repeatRule: null, updatedAt: DateTime.now());
         }
@@ -260,7 +325,9 @@ class TaskListBloc extends Bloc<TaskListEvent, TaskListState> {
       }).toList();
 
       emit(TaskListLoaded(updatedTasks));
-      final updatedTask = updatedTasks.firstWhere((task) => task.id == event.taskId);
+      final updatedTask = updatedTasks.firstWhere(
+        (task) => task.id == event.taskId,
+      );
       await taskRepository.updateTask(updatedTask);
 
       // Sync to Firestore if user is signed in
@@ -269,20 +336,31 @@ class TaskListBloc extends Bloc<TaskListEvent, TaskListState> {
         try {
           await _dataSyncService.syncToFirestore(user.uid);
         } catch (e) {
-          AppLogging.logInfo('Failed to sync repeat rule removal to Firestore: $e');
+          AppLogging.logInfo(
+            'Failed to sync repeat rule removal to Firestore: $e',
+          );
         }
       }
     }
   }
 
-  Future<void> _onGenerateRecurringInstances(GenerateRecurringInstances event, Emitter<TaskListState> emit) async {
+  Future<void> _onGenerateRecurringInstances(
+    GenerateRecurringInstances event,
+    Emitter<TaskListState> emit,
+  ) async {
     if (state is TaskListLoaded) {
-      final originalTask = (state as TaskListLoaded).tasks.firstWhere((task) => task.id == event.taskId);
+      final originalTask = (state as TaskListLoaded).tasks.firstWhere(
+        (task) => task.id == event.taskId,
+      );
 
       if (originalTask.repeatRule != null) {
-        final nextInstance = await _repeatService.generateNextRecurringTask(originalTask);
+        final nextInstance = await _repeatService.generateNextRecurringTask(
+          originalTask,
+        );
         if (nextInstance != null) {
-          final List<Task> updatedTasks = List.from((state as TaskListLoaded).tasks)..add(nextInstance);
+          final List<Task> updatedTasks = List.from(
+            (state as TaskListLoaded).tasks,
+          )..add(nextInstance);
           emit(TaskListLoaded(updatedTasks));
           await taskRepository.addTask(nextInstance);
 
@@ -292,7 +370,9 @@ class TaskListBloc extends Bloc<TaskListEvent, TaskListState> {
             try {
               await _dataSyncService.syncToFirestore(user.uid);
             } catch (e) {
-              AppLogging.logInfo('Failed to sync recurring instance to Firestore: $e');
+              AppLogging.logInfo(
+                'Failed to sync recurring instance to Firestore: $e',
+              );
             }
           }
         }
@@ -300,7 +380,10 @@ class TaskListBloc extends Bloc<TaskListEvent, TaskListState> {
     }
   }
 
-  Future<void> _onProcessCompletedRecurringTask(ProcessCompletedRecurringTask event, Emitter<TaskListState> emit) async {
+  Future<void> _onProcessCompletedRecurringTask(
+    ProcessCompletedRecurringTask event,
+    Emitter<TaskListState> emit,
+  ) async {
     await _repeatService.processCompletedRecurringTask(event.task);
 
     // Reload tasks to reflect any new recurring instances

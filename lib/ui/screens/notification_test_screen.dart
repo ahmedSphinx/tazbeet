@@ -15,11 +15,16 @@ class NotificationTestScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.notificationTesting), backgroundColor: Colors.deepPurple),
+      appBar: AppBar(
+        title: Text(l10n.notificationTesting),
+        backgroundColor: Colors.deepPurple,
+      ),
       body: BlocBuilder<NotificationBloc, NotificationState>(
         builder: (context, state) {
           // Get data from state
-          final notificationCount = state is NotificationLoaded ? state.allNotifications.length : 0;
+          final notificationCount = state is NotificationLoaded
+              ? state.allNotifications.length
+              : 0;
           final isEnabled = state is NotificationLoaded
               ? state.preferences.masterNotificationsEnabled
               : state is NotificationInitialized
@@ -37,10 +42,24 @@ class NotificationTestScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(l10n.quickTestGuide, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+                      Text(
+                        l10n.quickTestGuide,
+                        style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
                       const SizedBox(height: 8),
-                      Text(l10n.totalNotifications(notificationCount), style: const TextStyle(fontSize: 16)),
-                      Text(isEnabled ? l10n.notificationsEnabled : l10n.notificationsDisabled, style: const TextStyle(fontSize: 16)),
+                      Text(
+                        l10n.totalNotifications(notificationCount),
+                        style: const TextStyle(fontSize: 16),
+                      ),
+                      Text(
+                        isEnabled
+                            ? l10n.notificationsEnabled
+                            : l10n.notificationsDisabled,
+                        style: const TextStyle(fontSize: 16),
+                      ),
                     ],
                   ),
                 ),
@@ -68,8 +87,13 @@ class NotificationTestScreen extends StatelessWidget {
                     action: NotificationAction.none,
                     priority: NotificationPriority.medium,
                   );
-                  context.read<NotificationBloc>().add(ShowImmediateNotification(notification));
-                  _showSnackBar(context, l10n.notificationScheduledFor10Seconds);
+                  context.read<NotificationBloc>().add(
+                    ShowImmediateNotification(notification),
+                  );
+                  _showSnackBar(
+                    context,
+                    l10n.notificationScheduledFor10Seconds,
+                  );
                 },
               ),
               _buildTestButton(
@@ -92,7 +116,9 @@ class NotificationTestScreen extends StatelessWidget {
                     action: NotificationAction.none,
                     priority: NotificationPriority.medium,
                   );
-                  context.read<NotificationBloc>().add(ShowImmediateNotification(notification));
+                  context.read<NotificationBloc>().add(
+                    ShowImmediateNotification(notification),
+                  );
                   _showSnackBar(context, l10n.taskNotificationIn15Seconds);
                 },
               ),
@@ -115,7 +141,9 @@ class NotificationTestScreen extends StatelessWidget {
                     action: NotificationAction.none,
                     priority: NotificationPriority.medium,
                   );
-                  context.read<NotificationBloc>().add(ShowImmediateNotification(notification));
+                  context.read<NotificationBloc>().add(
+                    ShowImmediateNotification(notification),
+                  );
                   _showSnackBar(context, l10n.moodNotificationIn20Seconds);
                 },
               ),
@@ -143,8 +171,13 @@ class NotificationTestScreen extends StatelessWidget {
                     action: NotificationAction.none,
                     priority: NotificationPriority.urgent,
                   );
-                  context.read<NotificationBloc>().add(ShowImmediateNotification(notification));
-                  _showSnackBar(context, l10n.highPriorityNotificationIn10Seconds);
+                  context.read<NotificationBloc>().add(
+                    ShowImmediateNotification(notification),
+                  );
+                  _showSnackBar(
+                    context,
+                    l10n.highPriorityNotificationIn10Seconds,
+                  );
                 },
               ),
               _buildTestButton(
@@ -166,8 +199,13 @@ class NotificationTestScreen extends StatelessWidget {
                     action: NotificationAction.none,
                     priority: NotificationPriority.low,
                   );
-                  context.read<NotificationBloc>().add(ShowImmediateNotification(notification));
-                  _showSnackBar(context, l10n.lowPriorityNotificationIn10Seconds);
+                  context.read<NotificationBloc>().add(
+                    ShowImmediateNotification(notification),
+                  );
+                  _showSnackBar(
+                    context,
+                    l10n.lowPriorityNotificationIn10Seconds,
+                  );
                 },
               ),
 
@@ -208,11 +246,18 @@ class NotificationTestScreen extends StatelessWidget {
                     children: [
                       Row(
                         children: [
-                          Icon(Icons.info_outline, color: Colors.amber.shade900),
+                          Icon(
+                            Icons.info_outline,
+                            color: Colors.amber.shade900,
+                          ),
                           const SizedBox(width: 8),
                           Text(
                             l10n.testingTips,
-                            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.amber.shade900),
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.amber.shade900,
+                            ),
                           ),
                         ],
                       ),
@@ -242,18 +287,32 @@ class NotificationTestScreen extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Text(
         title,
-        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.black87),
+        style: const TextStyle(
+          fontSize: 18,
+          fontWeight: FontWeight.bold,
+          color: Colors.black87,
+        ),
       ),
     );
   }
 
-  Widget _buildTestButton(BuildContext context, {required IconData icon, required String title, required String subtitle, required Color color, required VoidCallback onTap}) {
+  Widget _buildTestButton(
+    BuildContext context, {
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required Color color,
+    required VoidCallback onTap,
+  }) {
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
       child: ListTile(
         leading: Container(
           padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(color: color.withOpacity(0.1), borderRadius: BorderRadius.circular(8)),
+          decoration: BoxDecoration(
+            color: color.withOpacity(0.1),
+            borderRadius: BorderRadius.circular(8),
+          ),
           child: Icon(icon, color: color),
         ),
         title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
@@ -265,6 +324,12 @@ class NotificationTestScreen extends StatelessWidget {
   }
 
   void _showSnackBar(BuildContext context, String message) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message), duration: const Duration(seconds: 3), behavior: SnackBarBehavior.floating));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        duration: const Duration(seconds: 3),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
   }
 }

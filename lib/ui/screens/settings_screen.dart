@@ -41,12 +41,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
       appBar: AppBar(
         title: Text(
           AppLocalizations.of(context)!.settingsScreenTitle,
-          style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.onPrimary),
+          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.bold,
+            color: Theme.of(context).colorScheme.onPrimary,
+          ),
         ),
         backgroundColor: Colors.transparent,
         foregroundColor: Theme.of(context).colorScheme.onPrimary,
         elevation: 0,
-        flexibleSpace: Container(decoration: BoxDecoration(gradient: AppThemes.getPrimaryGradient(isDark))),
+        flexibleSpace: Container(
+          decoration: BoxDecoration(
+            gradient: AppThemes.getPrimaryGradient(isDark),
+          ),
+        ),
         actions: [
           TextButton(
             onPressed: () async {
@@ -56,8 +63,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   title: Text(l10n.resetSettings),
                   content: Text(l10n.resetSettingsConfirmation),
                   actions: [
-                    TextButton(onPressed: () => Navigator.of(context).pop(false), child: Text(l10n.cancelButton)),
-                    ElevatedButton(onPressed: () => Navigator.of(context).pop(true), child: Text(l10n.resetButton)),
+                    TextButton(
+                      onPressed: () => Navigator.of(context).pop(false),
+                      child: Text(l10n.cancelButton),
+                    ),
+                    ElevatedButton(
+                      onPressed: () => Navigator.of(context).pop(true),
+                      child: Text(l10n.resetButton),
+                    ),
                   ],
                 ),
               );
@@ -66,7 +79,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 context.read<ColorCustomizationService>().resetToDefault();
               }
             },
-            child: Text(AppLocalizations.of(context)!.resetButton, style: TextStyle(color: Theme.of(context).colorScheme.onPrimary)),
+            child: Text(
+              AppLocalizations.of(context)!.resetButton,
+              style: TextStyle(color: Theme.of(context).colorScheme.onPrimary),
+            ),
           ),
         ],
       ),
@@ -83,8 +99,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     decoration: InputDecoration(
                       prefixIcon: const Icon(Icons.search),
                       hintText: l10n.searchSettingsHint,
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.sm)),
-                      contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(AppRadius.sm),
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.md,
+                        vertical: AppSpacing.sm,
+                      ),
                     ),
                     onChanged: (value) {
                       setState(() {
@@ -96,7 +117,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
               Expanded(
                 child: ListView(
-                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.lg),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.md,
+                    vertical: AppSpacing.lg,
+                  ),
                   children: _filteredSections(settingsService, colorService),
                 ),
               ),
@@ -117,7 +141,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
         subtitle: Text(AppLocalizations.of(context)!.editProfileInfo),
         trailing: const Icon(Icons.arrow_forward_ios),
         onTap: () {
-          Navigator.of(context).push(MaterialPageRoute(builder: (context) => const ProfileScreen()));
+          Navigator.of(context).push(
+            MaterialPageRoute(builder: (context) => const ProfileScreen()),
+          );
         },
       ),
     );
@@ -133,13 +159,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
         subtitle: Text(AppLocalizations.of(context)!.moodSettingsSubtitle),
         trailing: const Icon(Icons.arrow_forward_ios),
         onTap: () {
-          Navigator.of(context).push(MaterialPageRoute(builder: (context) => const MoodSettingsScreen()));
+          Navigator.of(context).push(
+            MaterialPageRoute(builder: (context) => const MoodSettingsScreen()),
+          );
         },
       ),
     );
   }
 
-  Widget _buildAppearanceSection(settings.SettingsService settingsService, ColorCustomizationService colorService) {
+  Widget _buildAppearanceSection(
+    settings.SettingsService settingsService,
+    ColorCustomizationService colorService,
+  ) {
     final l10n = AppLocalizations.of(context)!;
     return AnimatedExpansionCard(
       leading: const Icon(Icons.palette),
@@ -172,7 +203,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
         children: [
           ListTile(
             title: Text(l10n.themeLabel),
-            subtitle: Text(getThemeModeName(settingsService.settings.themeMode)),
+            subtitle: Text(
+              getThemeModeName(settingsService.settings.themeMode),
+            ),
             trailing: DropdownButton<settings.ThemeMode>(
               value: settingsService.settings.themeMode,
               onChanged: (value) {
@@ -181,7 +214,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 }
               },
               items: settings.ThemeMode.values.map((mode) {
-                return DropdownMenuItem(value: mode, child: Text(getThemeModeName(mode)));
+                return DropdownMenuItem(
+                  value: mode,
+                  child: Text(getThemeModeName(mode)),
+                );
               }).toList(),
             ),
           ),
@@ -202,7 +238,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
             subtitle: Text(l10n.increaseContrastForBetterVisibility),
             value: settingsService.settings.enableHighContrast,
             onChanged: (value) {
-              settingsService.updateSettings(settingsService.settings.copyWith(enableHighContrast: value));
+              settingsService.updateSettings(
+                settingsService.settings.copyWith(enableHighContrast: value),
+              );
             },
           ),
           SwitchListTile(
@@ -210,7 +248,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
             subtitle: Text(l10n.useLargerFontSizes),
             value: settingsService.settings.enableLargeText,
             onChanged: (value) {
-              settingsService.updateSettings(settingsService.settings.copyWith(enableLargeText: value));
+              settingsService.updateSettings(
+                settingsService.settings.copyWith(enableLargeText: value),
+              );
             },
           ),
           SwitchListTile(
@@ -218,7 +258,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
             subtitle: Text(l10n.enableScreenReaderSupport),
             value: settingsService.settings.enableScreenReader,
             onChanged: (value) {
-              settingsService.updateSettings(settingsService.settings.copyWith(enableScreenReader: value));
+              settingsService.updateSettings(
+                settingsService.settings.copyWith(enableScreenReader: value),
+              );
             },
           ),
         ],
@@ -228,12 +270,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Widget _buildNotificationsSection(settings.SettingsService settingsService) {
     final l10n = AppLocalizations.of(context)!;
-    return AnimatedExpansionCard(leading: const Icon(Icons.notifications), title: Text(l10n.notificationsSection), children: [_buildNotificationSettings(settingsService)]);
+    return AnimatedExpansionCard(
+      leading: const Icon(Icons.notifications),
+      title: Text(l10n.notificationsSection),
+      children: [_buildNotificationSettings(settingsService)],
+    );
   }
 
   Widget _buildNotificationSettings(settings.SettingsService settingsService) {
     final l10n = AppLocalizations.of(context)!;
-    String getNotificationFrequencyName(settings.NotificationFrequency frequency) {
+    String getNotificationFrequencyName(
+      settings.NotificationFrequency frequency,
+    ) {
       switch (frequency) {
         case settings.NotificationFrequency.immediate:
           return l10n.immediate;
@@ -252,7 +300,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       child: Column(
         children: [
           // NEW: Navigation to advanced notification features
-       ListTile(
+          ListTile(
             leading: const Icon(Icons.history, color: Colors.green),
             title: Text(l10n.notificationHistory),
             subtitle: Text(l10n.viewPastNotifications),
@@ -260,14 +308,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
             onTap: () => Navigator.pushNamed(context, '/notification_history'),
           ),
           const Divider(height: 1),
-             ListTile(
+          ListTile(
             leading: const Icon(Icons.settings_outlined, color: Colors.blue),
             title: Text(l10n.notificationPreferences),
             subtitle: Text(l10n.customizeNotificationBehavior),
             trailing: const Icon(Icons.chevron_right),
-            onTap: () => Navigator.pushNamed(context, '/notification_preferences'),
+            onTap: () =>
+                Navigator.pushNamed(context, '/notification_preferences'),
           ),
-         /*  const Divider(height: 1),
+          /*  const Divider(height: 1),
           ListTile(
             leading: const Icon(Icons.science, color: Colors.deepPurple),
             title: Text(l10n.testNotifications),
@@ -338,7 +387,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   if (taskSoundService.soundEnabled) ...[
                     ListTile(
                       title: Text(l10n.soundSelection),
-                      subtitle: Text(taskSoundService.availableSounds[taskSoundService.selectedSound] ?? 'Unknown'),
+                      subtitle: Text(
+                        taskSoundService.availableSounds[taskSoundService
+                                .selectedSound] ??
+                            'Unknown',
+                      ),
                       trailing: DropdownButton<String>(
                         value: taskSoundService.selectedSound,
                         onChanged: (value) {
@@ -346,8 +399,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             taskSoundService.setSelectedSound(value);
                           }
                         },
-                        items: taskSoundService.availableSounds.entries.map((entry) {
-                          return DropdownMenuItem(value: entry.key, child: Text(entry.value));
+                        items: taskSoundService.availableSounds.entries.map((
+                          entry,
+                        ) {
+                          return DropdownMenuItem(
+                            value: entry.key,
+                            child: Text(entry.value),
+                          );
                         }).toList(),
                       ),
                     ),
@@ -386,7 +444,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Widget _buildPomodoroSection(settings.SettingsService settingsService) {
-    return AnimatedExpansionCard(leading: const Icon(Icons.timer), title: Text(AppLocalizations.of(context)!.pomodoroSection), children: [_buildPomodoroSettings(settingsService)]);
+    return AnimatedExpansionCard(
+      leading: const Icon(Icons.timer),
+      title: Text(AppLocalizations.of(context)!.pomodoroSection),
+      children: [_buildPomodoroSettings(settingsService)],
+    );
   }
 
   Widget _buildPomodoroSettings(settings.SettingsService settingsService) {
@@ -410,7 +472,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
         children: [
           ListTile(
             title: Text(l10n.pomodoroPreset),
-            subtitle: Text(getPomodoroPresetName(settingsService.settings.pomodoroPreset)),
+            subtitle: Text(
+              getPomodoroPresetName(settingsService.settings.pomodoroPreset),
+            ),
             trailing: DropdownButton<settings.PomodoroPreset>(
               value: settingsService.settings.pomodoroPreset,
               onChanged: (value) {
@@ -419,17 +483,24 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 }
               },
               items: settings.PomodoroPreset.values.map((preset) {
-                return DropdownMenuItem(value: preset, child: Text(getPomodoroPresetName(preset)));
+                return DropdownMenuItem(
+                  value: preset,
+                  child: Text(getPomodoroPresetName(preset)),
+                );
               }).toList(),
             ),
           ),
-          if (settingsService.settings.pomodoroPreset == settings.PomodoroPreset.custom) _buildCustomPomodoroSettings(settingsService),
+          if (settingsService.settings.pomodoroPreset ==
+              settings.PomodoroPreset.custom)
+            _buildCustomPomodoroSettings(settingsService),
         ],
       ),
     );
   }
 
-  Widget _buildCustomPomodoroSettings(settings.SettingsService settingsService) {
+  Widget _buildCustomPomodoroSettings(
+    settings.SettingsService settingsService,
+  ) {
     final l10n = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.all(AppSpacing.md),
@@ -443,7 +514,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
             value: settingsService.settings.customWorkDuration.toDouble(),
             min: 5,
             max: 60,
-            onChanged: (value) => settingsService.setCustomPomodoroDurations(workDuration: value.toInt()),
+            onChanged: (value) => settingsService.setCustomPomodoroDurations(
+              workDuration: value.toInt(),
+            ),
           ),
           const SizedBox(height: AppSpacing.md),
           _buildDurationSlider(
@@ -451,7 +524,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
             value: settingsService.settings.customShortBreakDuration.toDouble(),
             min: 1,
             max: 15,
-            onChanged: (value) => settingsService.setCustomPomodoroDurations(shortBreakDuration: value.toInt()),
+            onChanged: (value) => settingsService.setCustomPomodoroDurations(
+              shortBreakDuration: value.toInt(),
+            ),
           ),
           const SizedBox(height: AppSpacing.md),
           _buildDurationSlider(
@@ -459,7 +534,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
             value: settingsService.settings.customLongBreakDuration.toDouble(),
             min: 5,
             max: 30,
-            onChanged: (value) => settingsService.setCustomPomodoroDurations(longBreakDuration: value.toInt()),
+            onChanged: (value) => settingsService.setCustomPomodoroDurations(
+              longBreakDuration: value.toInt(),
+            ),
           ),
           const SizedBox(height: AppSpacing.md),
           _buildDurationSlider(
@@ -467,28 +544,47 @@ class _SettingsScreenState extends State<SettingsScreen> {
             value: settingsService.settings.sessionsUntilLongBreak.toDouble(),
             min: 2,
             max: 8,
-            onChanged: (value) => settingsService.setCustomPomodoroDurations(sessionsUntilLongBreak: value.toInt()),
+            onChanged: (value) => settingsService.setCustomPomodoroDurations(
+              sessionsUntilLongBreak: value.toInt(),
+            ),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildDurationSlider({required String label, required double value, required double min, required double max, required ValueChanged<double> onChanged}) {
+  Widget _buildDurationSlider({
+    required String label,
+    required double value,
+    required double min,
+    required double max,
+    required ValueChanged<double> onChanged,
+  }) {
     return Tooltip(
       message: 'Adjust the duration in minutes: $label',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('$label: ${value.toInt()} minutes'),
-          Slider(value: value, min: min, max: max, divisions: (max - min).toInt(), label: '${value.toInt()}', onChanged: onChanged),
+          Slider(
+            value: value,
+            min: min,
+            max: max,
+            divisions: (max - min).toInt(),
+            label: '${value.toInt()}',
+            onChanged: onChanged,
+          ),
         ],
       ),
     );
   }
 
   Widget _buildBackupSection(settings.SettingsService settingsService) {
-    return AnimatedExpansionCard(leading: const Icon(Icons.backup), title: Text(AppLocalizations.of(context)!.dataBackupSection), children: [_buildBackupSettings(settingsService)]);
+    return AnimatedExpansionCard(
+      leading: const Icon(Icons.backup),
+      title: Text(AppLocalizations.of(context)!.dataBackupSection),
+      children: [_buildBackupSettings(settingsService)],
+    );
   }
 
   Widget _buildBackupSettings(settings.SettingsService settingsService) {
@@ -503,22 +599,33 @@ class _SettingsScreenState extends State<SettingsScreen> {
             subtitle: Text(l10n.automaticallyBackupData),
             value: settingsService.settings.enableAutoBackup,
             onChanged: (value) {
-              settingsService.updateSettings(settingsService.settings.copyWith(enableAutoBackup: value));
+              settingsService.updateSettings(
+                settingsService.settings.copyWith(enableAutoBackup: value),
+              );
             },
           ),
           if (settingsService.settings.enableAutoBackup)
             ListTile(
               title: Text(l10n.backupFrequency),
-              subtitle: Text(l10n.days(settingsService.settings.backupFrequencyDays)),
+              subtitle: Text(
+                l10n.days(settingsService.settings.backupFrequencyDays),
+              ),
               trailing: DropdownButton<int>(
                 value: settingsService.settings.backupFrequencyDays,
                 onChanged: (value) {
                   if (value != null) {
-                    settingsService.updateSettings(settingsService.settings.copyWith(backupFrequencyDays: value));
+                    settingsService.updateSettings(
+                      settingsService.settings.copyWith(
+                        backupFrequencyDays: value,
+                      ),
+                    );
                   }
                 },
                 items: [1, 3, 7, 14, 30].map((days) {
-                  return DropdownMenuItem(value: days, child: Text(l10n.days(days)));
+                  return DropdownMenuItem(
+                    value: days,
+                    child: Text(l10n.days(days)),
+                  );
                 }).toList(),
               ),
             ),
@@ -528,7 +635,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Widget _buildPrivacySection(settings.SettingsService settingsService) {
-    return AnimatedExpansionCard(leading: const Icon(Icons.privacy_tip), title: Text(AppLocalizations.of(context)!.privacyAnalyticsSection), children: [_buildPrivacySettings(settingsService)]);
+    return AnimatedExpansionCard(
+      leading: const Icon(Icons.privacy_tip),
+      title: Text(AppLocalizations.of(context)!.privacyAnalyticsSection),
+      children: [_buildPrivacySettings(settingsService)],
+    );
   }
 
   Widget _buildPrivacySettings(settings.SettingsService settingsService) {
@@ -543,7 +654,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
             subtitle: Text(l10n.helpImproveTheAppWithUsageData),
             value: settingsService.settings.enableAnalytics,
             onChanged: (value) {
-              settingsService.updateSettings(settingsService.settings.copyWith(enableAnalytics: value));
+              settingsService.updateSettings(
+                settingsService.settings.copyWith(enableAnalytics: value),
+              );
             },
           ),
           SwitchListTile(
@@ -551,7 +664,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
             subtitle: Text(l10n.sendCrashReportsToHelpFixIssues),
             value: settingsService.settings.enableCrashReporting,
             onChanged: (value) {
-              settingsService.updateSettings(settingsService.settings.copyWith(enableCrashReporting: value));
+              settingsService.updateSettings(
+                settingsService.settings.copyWith(enableCrashReporting: value),
+              );
             },
           ),
         ],
@@ -560,7 +675,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Widget _buildRegionalSection(settings.SettingsService settingsService) {
-    return AnimatedExpansionCard(leading: const Icon(Icons.language), title: Text(AppLocalizations.of(context)!.regionalSection), children: [_buildRegionalSettings(settingsService)]);
+    return AnimatedExpansionCard(
+      leading: const Icon(Icons.language),
+      title: Text(AppLocalizations.of(context)!.regionalSection),
+      children: [_buildRegionalSettings(settingsService)],
+    );
   }
 
   Widget _buildRegionalSettings(settings.SettingsService settingsService) {
@@ -577,11 +696,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
               value: settingsService.settings.language,
               onChanged: (value) {
                 if (value != null) {
-                  settingsService.updateSettings(settingsService.settings.copyWith(language: value));
+                  settingsService.updateSettings(
+                    settingsService.settings.copyWith(language: value),
+                  );
                 }
               },
               items: ['en', 'ar', 'es', 'fr', 'de'].map((lang) {
-                return DropdownMenuItem(value: lang, child: Text(_getLanguageName(lang)));
+                return DropdownMenuItem(
+                  value: lang,
+                  child: Text(_getLanguageName(lang)),
+                );
               }).toList(),
             ),
           ),
@@ -592,7 +716,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
               value: settingsService.settings.dateFormat,
               onChanged: (value) {
                 if (value != null) {
-                  settingsService.updateSettings(settingsService.settings.copyWith(dateFormat: value));
+                  settingsService.updateSettings(
+                    settingsService.settings.copyWith(dateFormat: value),
+                  );
                 }
               },
               items: ['MM/dd/yyyy', 'dd/MM/yyyy', 'yyyy-MM-dd'].map((format) {
@@ -607,7 +733,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
               value: settingsService.settings.timeFormat,
               onChanged: (value) {
                 if (value != null) {
-                  settingsService.updateSettings(settingsService.settings.copyWith(timeFormat: value));
+                  settingsService.updateSettings(
+                    settingsService.settings.copyWith(timeFormat: value),
+                  );
                 }
               },
               items: ['12h', '24h'].map((format) {
@@ -650,24 +778,54 @@ class _SettingsScreenState extends State<SettingsScreen> {
               margin: EdgeInsets.zero,
               child: Column(
                 children: [
-                  ListTile(title: Text(AppLocalizations.of(context)!.currentVersion), subtitle: Text(AppLocalizations.of(context)!.version(updateService.currentVersion))),
+                  ListTile(
+                    title: Text(AppLocalizations.of(context)!.currentVersion),
+                    subtitle: Text(
+                      AppLocalizations.of(
+                        context,
+                      )!.version(updateService.currentVersion),
+                    ),
+                  ),
                   const Divider(),
                   ListTile(
                     title: Text(AppLocalizations.of(context)!.checkForUpdates),
                     subtitle: Text(_getUpdateStatusText(updateService)),
                     trailing: updateService.isChecking
-                        ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                        : IconButton(icon: const Icon(Icons.refresh), onPressed: () => _checkForUpdates(updateService)),
+                        ? const SizedBox(
+                            width: 20,
+                            height: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : IconButton(
+                            icon: const Icon(Icons.refresh),
+                            onPressed: () => _checkForUpdates(updateService),
+                          ),
                     onTap: () => _checkForUpdates(updateService),
                   ),
                   if (updateService.isUpdateAvailable) ...[
                     const Divider(),
                     ListTile(
-                      title: Text(AppLocalizations.of(context)!.updateAvailable),
-                      subtitle: Text(AppLocalizations.of(context)!.version(updateService.updateInfo?.version ?? '')),
+                      title: Text(
+                        AppLocalizations.of(context)!.updateAvailable,
+                      ),
+                      subtitle: Text(
+                        AppLocalizations.of(
+                          context,
+                        )!.version(updateService.updateInfo?.version ?? ''),
+                      ),
                       trailing: updateService.isDownloading
-                          ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                          : ElevatedButton(onPressed: () => _startUpdate(updateService), style: AppButtonStyles.primary(context), child: Text(AppLocalizations.of(context)!.installUpdate)),
+                          ? const SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : ElevatedButton(
+                              onPressed: () => _startUpdate(updateService),
+                              style: AppButtonStyles.primary(context),
+                              child: Text(
+                                AppLocalizations.of(context)!.installUpdate,
+                              ),
+                            ),
                     ),
                   ],
                   if (updateService.hasError) ...[
@@ -675,7 +833,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ListTile(
                       title: Text(AppLocalizations.of(context)!.updateError),
                       subtitle: Text(l10n.failedToCheckForUpdates),
-                      trailing: TextButton(onPressed: () => _checkForUpdates(updateService), style: AppButtonStyles.secondary(context), child: Text(AppLocalizations.of(context)!.retry)),
+                      trailing: TextButton(
+                        onPressed: () => _checkForUpdates(updateService),
+                        style: AppButtonStyles.secondary(context),
+                        child: Text(AppLocalizations.of(context)!.retry),
+                      ),
                     ),
                   ],
                 ],
@@ -712,22 +874,44 @@ class _SettingsScreenState extends State<SettingsScreen> {
     }
   }
 
-  List<Widget> _filteredSections(settings.SettingsService settingsService, ColorCustomizationService colorService) {
+  List<Widget> _filteredSections(
+    settings.SettingsService settingsService,
+    ColorCustomizationService colorService,
+  ) {
     final l10n = AppLocalizations.of(context)!;
     final allSections = [
       {'title': l10n.profile, 'widget': _buildProfileSection()},
       {'title': l10n.mood, 'widget': _buildMoodSection()},
-      {'title': l10n.appearance, 'widget': _buildAppearanceSection(settingsService, colorService)},
-      {'title': l10n.notifications, 'widget': _buildNotificationsSection(settingsService)},
+      {
+        'title': l10n.appearance,
+        'widget': _buildAppearanceSection(settingsService, colorService),
+      },
+      {
+        'title': l10n.notifications,
+        'widget': _buildNotificationsSection(settingsService),
+      },
       {'title': l10n.taskSounds, 'widget': _buildTaskSoundsSection()},
-      {'title': l10n.pomodoro, 'widget': _buildPomodoroSection(settingsService)},
+      {
+        'title': l10n.pomodoro,
+        'widget': _buildPomodoroSection(settingsService),
+      },
       {'title': l10n.backup, 'widget': _buildBackupSection(settingsService)},
       {'title': l10n.privacy, 'widget': _buildPrivacySection(settingsService)},
-      {'title': l10n.regional, 'widget': _buildRegionalSection(settingsService)},
+      {
+        'title': l10n.regional,
+        'widget': _buildRegionalSection(settingsService),
+      },
       {'title': l10n.updates, 'widget': _buildUpdatesSection()},
     ];
 
-    final filtered = _searchQuery.isEmpty ? allSections : allSections.where((section) => (section['title'] as String).contains(_searchQuery)).toList();
+    final filtered = _searchQuery.isEmpty
+        ? allSections
+        : allSections
+              .where(
+                (section) =>
+                    (section['title'] as String).contains(_searchQuery),
+              )
+              .toList();
 
     final widgets = <Widget>[];
     for (final section in filtered) {

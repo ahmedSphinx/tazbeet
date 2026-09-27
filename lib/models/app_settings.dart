@@ -32,17 +32,27 @@ class AppSettings extends Equatable {
 
   /// القيم الافتراضية
   factory AppSettings.defaults() {
-    return AppSettings(maintenanceMode: false, maintenanceMessage: 'التطبيق قيد الصيانة حالياً. سنعود قريباً!', registrationEnabled: true, supportEmail: 'support@tazbeet.com', lastUpdated: DateTime.now());
+    return AppSettings(
+      maintenanceMode: false,
+      maintenanceMessage: 'التطبيق قيد الصيانة حالياً. سنعود قريباً!',
+      registrationEnabled: true,
+      supportEmail: 'support@tazbeet.com',
+      lastUpdated: DateTime.now(),
+    );
   }
 
   /// من JSON
   factory AppSettings.fromJson(Map<String, dynamic> json) {
     return AppSettings(
       maintenanceMode: json['maintenanceMode'] as bool? ?? false,
-      maintenanceMessage: json['maintenanceMessage'] as String? ?? 'التطبيق قيد الصيانة حالياً. سنعود قريباً!',
+      maintenanceMessage:
+          json['maintenanceMessage'] as String? ??
+          'التطبيق قيد الصيانة حالياً. سنعود قريباً!',
       registrationEnabled: json['registrationEnabled'] as bool? ?? true,
       supportEmail: json['supportEmail'] as String? ?? 'support@tazbeet.com',
-      lastUpdated: json['lastUpdated'] != null ? DateTime.fromMillisecondsSinceEpoch(json['lastUpdated'] as int) : DateTime.now(),
+      lastUpdated: json['lastUpdated'] != null
+          ? DateTime.fromMillisecondsSinceEpoch(json['lastUpdated'] as int)
+          : DateTime.now(),
       lastUpdatedBy: json['lastUpdatedBy'] as String?,
     );
   }
@@ -60,7 +70,14 @@ class AppSettings extends Equatable {
   }
 
   /// نسخ مع تعديلات
-  AppSettings copyWith({bool? maintenanceMode, String? maintenanceMessage, bool? registrationEnabled, String? supportEmail, DateTime? lastUpdated, String? lastUpdatedBy}) {
+  AppSettings copyWith({
+    bool? maintenanceMode,
+    String? maintenanceMessage,
+    bool? registrationEnabled,
+    String? supportEmail,
+    DateTime? lastUpdated,
+    String? lastUpdatedBy,
+  }) {
     return AppSettings(
       maintenanceMode: maintenanceMode ?? this.maintenanceMode,
       maintenanceMessage: maintenanceMessage ?? this.maintenanceMessage,
@@ -72,5 +89,12 @@ class AppSettings extends Equatable {
   }
 
   @override
-  List<Object?> get props => [maintenanceMode, maintenanceMessage, registrationEnabled, supportEmail, lastUpdated, lastUpdatedBy];
+  List<Object?> get props => [
+    maintenanceMode,
+    maintenanceMessage,
+    registrationEnabled,
+    supportEmail,
+    lastUpdated,
+    lastUpdatedBy,
+  ];
 }

@@ -45,6 +45,12 @@ class DSElevation {
   static List<BoxShadow> getBoxShadow(BuildContext context, double elevation) {
     if (elevation == 0) return [];
 
-    return [BoxShadow(color: getShadowColor(context, elevation), blurRadius: elevation * 2, offset: Offset(0, elevation / 2))];
+    return [
+      BoxShadow(
+        color: getShadowColor(context, elevation),
+        blurRadius: elevation * 2,
+        offset: Offset(0, elevation / 2),
+      ),
+    ];
   }
 }

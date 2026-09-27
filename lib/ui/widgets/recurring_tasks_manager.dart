@@ -30,7 +30,8 @@ class _RecurringTasksManagerState extends State<RecurringTasksManager> {
 
     try {
       final stats = await _repeatService.getRecurringTaskStats();
-      final tasksNeedingInstances = await _repeatService.getTasksNeedingRecurringInstances();
+      final tasksNeedingInstances = await _repeatService
+          .getTasksNeedingRecurringInstances();
 
       setState(() {
         _stats = stats;
@@ -39,7 +40,9 @@ class _RecurringTasksManagerState extends State<RecurringTasksManager> {
       });
     } catch (e) {
       setState(() => _isLoading = false);
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('${AppLocalizations.of(context)!.error}: $e')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('${AppLocalizations.of(context)!.error}: $e')),
+      );
     }
   }
 
@@ -48,10 +51,20 @@ class _RecurringTasksManagerState extends State<RecurringTasksManager> {
       context: context,
       builder: (context) => AlertDialog(
         title: Text(AppLocalizations.of(context)!.generateRecurringInstances),
-        content: Text('This will generate new instances for all recurring tasks that need them. Continue?'),
+        content: Text(
+          'This will generate new instances for all recurring tasks that need them. Continue?',
+        ),
         actions: [
-          TextButton(onPressed: () => Navigator.of(context).pop(false), child: Text(AppLocalizations.of(context)!.cancelButton)),
-          ElevatedButton(onPressed: () => Navigator.of(context).pop(true), child: Text(AppLocalizations.of(context)!.generateRecurringInstances)),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(AppLocalizations.of(context)!.cancelButton),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(
+              AppLocalizations.of(context)!.generateRecurringInstances,
+            ),
+          ),
         ],
       ),
     );
@@ -61,7 +74,9 @@ class _RecurringTasksManagerState extends State<RecurringTasksManager> {
 
       try {
         for (final task in _tasksNeedingInstances) {
-          final nextInstance = await _repeatService.generateNextRecurringTask(task);
+          final nextInstance = await _repeatService.generateNextRecurringTask(
+            task,
+          );
           if (nextInstance != null) {
             context.read<TaskListBloc>().add(AddTask(nextInstance));
           }
@@ -69,10 +84,22 @@ class _RecurringTasksManagerState extends State<RecurringTasksManager> {
 
         await _loadRecurringData();
 
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.recurringInstancesGenerated)));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              AppLocalizations.of(context)!.recurringInstancesGenerated,
+            ),
+          ),
+        );
       } catch (e) {
         setState(() => _isLoading = false);
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('${AppLocalizations.of(context)!.errorGeneratingInstances}: $e')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              '${AppLocalizations.of(context)!.errorGeneratingInstances}: $e',
+            ),
+          ),
+        );
       }
     }
   }
@@ -96,9 +123,16 @@ class _RecurringTasksManagerState extends State<RecurringTasksManager> {
               children: [
                 Icon(Icons.repeat, color: theme.colorScheme.primary),
                 const SizedBox(width: 8),
-                Text(AppLocalizations.of(context)!.recurringTasksManager, style: theme.textTheme.titleLarge),
+                Text(
+                  AppLocalizations.of(context)!.recurringTasksManager,
+                  style: theme.textTheme.titleLarge,
+                ),
                 const Spacer(),
-                IconButton(onPressed: _loadRecurringData, icon: const Icon(Icons.refresh), tooltip: AppLocalizations.of(context)!.refreshRecurringTasks),
+                IconButton(
+                  onPressed: _loadRecurringData,
+                  icon: const Icon(Icons.refresh),
+                  tooltip: AppLocalizations.of(context)!.refreshRecurringTasks,
+                ),
               ],
             ),
 
@@ -108,15 +142,32 @@ class _RecurringTasksManagerState extends State<RecurringTasksManager> {
             Row(
               children: [
                 Expanded(
-                  child: _StatCard(title: AppLocalizations.of(context)!.activeRecurringTasks, value: _stats['activeRecurringTasks']?.toString() ?? '0', icon: Icons.repeat_one, color: Colors.blue),
+                  child: _StatCard(
+                    title: AppLocalizations.of(context)!.activeRecurringTasks,
+                    value: _stats['activeRecurringTasks']?.toString() ?? '0',
+                    icon: Icons.repeat_one,
+                    color: Colors.blue,
+                  ),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: _StatCard(title: AppLocalizations.of(context)!.totalRecurringInstances, value: _stats['totalRecurringInstances']?.toString() ?? '0', icon: Icons.copy_all, color: Colors.green),
+                  child: _StatCard(
+                    title: AppLocalizations.of(
+                      context,
+                    )!.totalRecurringInstances,
+                    value: _stats['totalRecurringInstances']?.toString() ?? '0',
+                    icon: Icons.copy_all,
+                    color: Colors.green,
+                  ),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: _StatCard(title: AppLocalizations.of(context)!.tasksNeedingInstances, value: _tasksNeedingInstances.length.toString(), icon: Icons.add_circle_outline, color: Colors.orange),
+                  child: _StatCard(
+                    title: AppLocalizations.of(context)!.tasksNeedingInstances,
+                    value: _tasksNeedingInstances.length.toString(),
+                    icon: Icons.add_circle_outline,
+                    color: Colors.orange,
+                  ),
                 ),
               ],
             ),
@@ -125,33 +176,54 @@ class _RecurringTasksManagerState extends State<RecurringTasksManager> {
 
             // Tasks Needing Instances
             if (_tasksNeedingInstances.isNotEmpty) ...[
-              Text('${AppLocalizations.of(context)!.tasksNeedingInstances}:', style: theme.textTheme.titleMedium),
+              Text(
+                '${AppLocalizations.of(context)!.tasksNeedingInstances}:',
+                style: theme.textTheme.titleMedium,
+              ),
               const SizedBox(height: 8),
               ..._tasksNeedingInstances
                   .take(3)
                   .map(
                     (task) => ListTile(
                       title: Text(task.title),
-                      subtitle: Text('Next: ${task.repeatRule?.getDisplayText() ?? ''}'),
+                      subtitle: Text(
+                        'Next: ${task.repeatRule?.getDisplayText() ?? ''}',
+                      ),
                       leading: const Icon(Icons.schedule),
                       trailing: IconButton(
                         icon: const Icon(Icons.add),
                         onPressed: () async {
-                          final nextInstance = await _repeatService.generateNextRecurringTask(task);
+                          final nextInstance = await _repeatService
+                              .generateNextRecurringTask(task);
                           if (nextInstance != null) {
-                            context.read<TaskListBloc>().add(AddTask(nextInstance));
+                            context.read<TaskListBloc>().add(
+                              AddTask(nextInstance),
+                            );
                             await _loadRecurringData();
-                            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('${AppLocalizations.of(context)!.recurringInstancesGenerated} for "${task.title}"')));
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  '${AppLocalizations.of(context)!.recurringInstancesGenerated} for "${task.title}"',
+                                ),
+                              ),
+                            );
                           }
                         },
-                        tooltip: AppLocalizations.of(context)!.generateNextInstance,
+                        tooltip: AppLocalizations.of(
+                          context,
+                        )!.generateNextInstance,
                       ),
                     ),
                   ),
               if (_tasksNeedingInstances.length > 3) ...[
                 const SizedBox(height: 8),
                 Center(
-                  child: TextButton(onPressed: _generateRecurringInstances, child: Text('${AppLocalizations.of(context)!.generateAllInstances} (${_tasksNeedingInstances.length})')),
+                  child: TextButton(
+                    onPressed: _generateRecurringInstances,
+                    child: Text(
+                      '${AppLocalizations.of(context)!.generateAllInstances} (${_tasksNeedingInstances.length})',
+                    ),
+                  ),
                 ),
               ],
             ] else ...[
@@ -160,7 +232,10 @@ class _RecurringTasksManagerState extends State<RecurringTasksManager> {
                   children: [
                     Icon(Icons.check_circle, color: Colors.green, size: 48),
                     const SizedBox(height: 8),
-                    Text(AppLocalizations.of(context)!.allRecurringUpToDate, style: theme.textTheme.bodyMedium),
+                    Text(
+                      AppLocalizations.of(context)!.allRecurringUpToDate,
+                      style: theme.textTheme.bodyMedium,
+                    ),
                   ],
                 ),
               ),
@@ -173,10 +248,17 @@ class _RecurringTasksManagerState extends State<RecurringTasksManager> {
               children: [
                 Expanded(
                   child: ElevatedButton.icon(
-                    onPressed: _tasksNeedingInstances.isEmpty ? null : _generateRecurringInstances,
+                    onPressed: _tasksNeedingInstances.isEmpty
+                        ? null
+                        : _generateRecurringInstances,
                     icon: const Icon(Icons.auto_awesome),
-                    label: Text(AppLocalizations.of(context)!.generateAllInstances),
-                    style: ElevatedButton.styleFrom(backgroundColor: theme.colorScheme.primary, foregroundColor: theme.colorScheme.onPrimary),
+                    label: Text(
+                      AppLocalizations.of(context)!.generateAllInstances,
+                    ),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: theme.colorScheme.primary,
+                      foregroundColor: theme.colorScheme.onPrimary,
+                    ),
                   ),
                 ),
               ],
@@ -194,7 +276,12 @@ class _StatCard extends StatelessWidget {
   final IconData icon;
   final Color color;
 
-  const _StatCard({required this.title, required this.value, required this.icon, required this.color});
+  const _StatCard({
+    required this.title,
+    required this.value,
+    required this.icon,
+    required this.color,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -207,9 +294,16 @@ class _StatCard extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               value,
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold, color: color),
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.bold,
+                color: color,
+              ),
             ),
-            Text(title, style: Theme.of(context).textTheme.bodySmall, textAlign: TextAlign.center),
+            Text(
+              title,
+              style: Theme.of(context).textTheme.bodySmall,
+              textAlign: TextAlign.center,
+            ),
           ],
         ),
       ),

@@ -5,10 +5,7 @@ import '../../services/color_customization_service.dart';
 class ColorCustomizationWidget extends StatelessWidget {
   final ColorCustomizationService colorService;
 
-  const ColorCustomizationWidget({
-    super.key,
-    required this.colorService,
-  });
+  const ColorCustomizationWidget({super.key, required this.colorService});
 
   @override
   Widget build(BuildContext context) {
@@ -71,7 +68,9 @@ class ColorCustomizationWidget extends StatelessWidget {
               color: color,
               shape: BoxShape.circle,
               border: Border.all(
-                color: colorService.customPrimaryColor == color ? Colors.black : Colors.grey.shade300,
+                color: colorService.customPrimaryColor == color
+                    ? Colors.black
+                    : Colors.grey.shade300,
                 width: colorService.customPrimaryColor == color ? 3 : 1,
               ),
             ),

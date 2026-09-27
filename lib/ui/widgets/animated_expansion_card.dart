@@ -11,13 +11,24 @@ class AnimatedExpansionCard extends StatefulWidget {
   final Color? backgroundColor;
   final BoxDecoration? decoration;
 
-  const AnimatedExpansionCard({super.key, required this.title, this.leading, required this.children, this.initiallyExpanded = false, this.onExpansionChanged, this.padding, this.backgroundColor, this.decoration});
+  const AnimatedExpansionCard({
+    super.key,
+    required this.title,
+    this.leading,
+    required this.children,
+    this.initiallyExpanded = false,
+    this.onExpansionChanged,
+    this.padding,
+    this.backgroundColor,
+    this.decoration,
+  });
 
   @override
   State<AnimatedExpansionCard> createState() => _AnimatedExpansionCardState();
 }
 
-class _AnimatedExpansionCardState extends State<AnimatedExpansionCard> with SingleTickerProviderStateMixin {
+class _AnimatedExpansionCardState extends State<AnimatedExpansionCard>
+    with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _iconTurns;
   late Animation<double> _heightFactor;
@@ -28,11 +39,19 @@ class _AnimatedExpansionCardState extends State<AnimatedExpansionCard> with Sing
     super.initState();
     _isExpanded = widget.initiallyExpanded;
 
-    _controller = AnimationController(duration: AppAnimations.normal, vsync: this);
+    _controller = AnimationController(
+      duration: AppAnimations.normal,
+      vsync: this,
+    );
 
-    _iconTurns = Tween<double>(begin: 0.0, end: 0.5).animate(CurvedAnimation(parent: _controller, curve: AppAnimations.standard));
+    _iconTurns = Tween<double>(begin: 0.0, end: 0.5).animate(
+      CurvedAnimation(parent: _controller, curve: AppAnimations.standard),
+    );
 
-    _heightFactor = CurvedAnimation(parent: _controller, curve: AppAnimations.standard);
+    _heightFactor = CurvedAnimation(
+      parent: _controller,
+      curve: AppAnimations.standard,
+    );
 
     if (_isExpanded) {
       _controller.value = 1.0;
@@ -74,14 +93,21 @@ class _AnimatedExpansionCardState extends State<AnimatedExpansionCard> with Sing
                 onTap: _handleTap,
                 borderRadius: BorderRadius.circular(AppRadius.md),
                 child: Padding(
-                  padding: widget.padding ?? const EdgeInsets.all(AppSpacing.md),
+                  padding:
+                      widget.padding ?? const EdgeInsets.all(AppSpacing.md),
                   child: Row(
                     children: [
-                      if (widget.leading != null) ...[widget.leading!, const SizedBox(width: AppSpacing.sm)],
+                      if (widget.leading != null) ...[
+                        widget.leading!,
+                        const SizedBox(width: AppSpacing.sm),
+                      ],
                       Expanded(child: widget.title),
                       RotationTransition(
                         turns: _iconTurns,
-                        child: Icon(Icons.expand_more, color: Theme.of(context).colorScheme.onSurfaceVariant),
+                        child: Icon(
+                          Icons.expand_more,
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
                       ),
                     ],
                   ),
@@ -92,8 +118,12 @@ class _AnimatedExpansionCardState extends State<AnimatedExpansionCard> with Sing
                   alignment: Alignment.centerLeft,
                   heightFactor: _heightFactor.value,
                   child: Padding(
-                    padding: widget.padding ?? const EdgeInsets.all(AppSpacing.md),
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: widget.children),
+                    padding:
+                        widget.padding ?? const EdgeInsets.all(AppSpacing.md),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: widget.children,
+                    ),
                   ),
                 ),
               ),

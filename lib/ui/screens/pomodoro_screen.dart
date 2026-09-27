@@ -20,7 +20,8 @@ class PomodoroScreen extends StatefulWidget {
   State<PomodoroScreen> createState() => _PomodoroScreenState();
 }
 
-class _PomodoroScreenState extends State<PomodoroScreen> with TickerProviderStateMixin {
+class _PomodoroScreenState extends State<PomodoroScreen>
+    with TickerProviderStateMixin {
   late AnimationController _animationController;
   bool _initialTaskSet = false;
 
@@ -39,10 +40,15 @@ class _PomodoroScreenState extends State<PomodoroScreen> with TickerProviderStat
   @override
   void initState() {
     super.initState();
-    _animationController = AnimationController(duration: const Duration(milliseconds: 300), vsync: this);
+    _animationController = AnimationController(
+      duration: const Duration(milliseconds: 300),
+      vsync: this,
+    );
 
     // Initialize enhanced features
-    _confettiController = ConfettiController(duration: const Duration(seconds: 2));
+    _confettiController = ConfettiController(
+      duration: const Duration(seconds: 2),
+    );
     _flutterTts = FlutterTts();
     _audioPlayer = AudioPlayer();
 
@@ -62,7 +68,11 @@ class _PomodoroScreenState extends State<PomodoroScreen> with TickerProviderStat
     super.dispose();
   }
 
-  String _getLocalizedLabel(PomodoroState state, bool isPaused, BuildContext context) {
+  String _getLocalizedLabel(
+    PomodoroState state,
+    bool isPaused,
+    BuildContext context,
+  ) {
     final l10n = AppLocalizations.of(context)!;
     String label;
     switch (state) {
@@ -92,13 +102,23 @@ class _PomodoroScreenState extends State<PomodoroScreen> with TickerProviderStat
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (context) => StatefulBuilder(builder: (context, modalSetState) => _buildCustomizationSheet(modalSetState, () => setState(() => _showCustomization = false))),
+      builder: (context) => StatefulBuilder(
+        builder: (context, modalSetState) => _buildCustomizationSheet(
+          modalSetState,
+          () => setState(() => _showCustomization = false),
+        ),
+      ),
     );
   }
 
-  Widget _buildCustomizationSheet(StateSetter modalSetState, VoidCallback onStart) {
+  Widget _buildCustomizationSheet(
+    StateSetter modalSetState,
+    VoidCallback onStart,
+  ) {
     return Container(
-      padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.of(context).viewInsets.bottom,
+      ),
       decoration: BoxDecoration(
         color: Theme.of(context).scaffoldBackgroundColor,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
@@ -109,9 +129,17 @@ class _PomodoroScreenState extends State<PomodoroScreen> with TickerProviderStat
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(AppLocalizations.of(context)!.customizePomodoroSession, style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
+            Text(
+              AppLocalizations.of(context)!.customizePomodoroSession,
+              style: Theme.of(
+                context,
+              ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
+            ),
             const SizedBox(height: 24),
-            Text(AppLocalizations.of(context)!.workDurationLabel, style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              AppLocalizations.of(context)!.workDurationLabel,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             Slider(
               value: _workDuration.toDouble(),
               min: 15,
@@ -125,7 +153,12 @@ class _PomodoroScreenState extends State<PomodoroScreen> with TickerProviderStat
               },
             ),
             const SizedBox(height: 16),
-            Text(AppLocalizations.of(context)!.shortBreakLabel, /* 'Short Break: $_breakDuration minutes', */ style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              AppLocalizations.of(context)!.shortBreakLabel,
+              /* 'Short Break: $_breakDuration minutes', */ style: Theme.of(
+                context,
+              ).textTheme.titleMedium,
+            ),
             Slider(
               value: _breakDuration.toDouble(),
               min: 3,
@@ -139,7 +172,12 @@ class _PomodoroScreenState extends State<PomodoroScreen> with TickerProviderStat
               },
             ),
             const SizedBox(height: 16),
-            Text(AppLocalizations.of(context)!.longBreakLabel, /* 'Long Break: $_longBreakDuration minutes' */ style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              AppLocalizations.of(context)!.longBreakLabel,
+              /* 'Long Break: $_longBreakDuration minutes' */ style: Theme.of(
+                context,
+              ).textTheme.titleMedium,
+            ),
             Slider(
               value: _longBreakDuration.toDouble(),
               min: 10,
@@ -156,7 +194,10 @@ class _PomodoroScreenState extends State<PomodoroScreen> with TickerProviderStat
             Row(
               children: [
                 Expanded(
-                  child: OutlinedButton(onPressed: () => Navigator.pop(context), child: Text(AppLocalizations.of(context)!.cancelButton)),
+                  child: OutlinedButton(
+                    onPressed: () => Navigator.pop(context),
+                    child: Text(AppLocalizations.of(context)!.cancelButton),
+                  ),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
@@ -187,21 +228,37 @@ class _PomodoroScreenState extends State<PomodoroScreen> with TickerProviderStat
             const SizedBox(height: 24),
             Text(
               AppLocalizations.of(context)!.pomodoroFocus,
-              style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+              ),
             ),
             const SizedBox(height: 16),
             Text(
               AppLocalizations.of(context)!.pomodoroDescription,
               /*               'Choose a task to focus on and customize your session',
  */
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: Colors.white.withOpacity(0.8)),
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                color: Colors.white.withOpacity(0.8),
+              ),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 32),
             ElevatedButton(
               onPressed: () => _showCustomizationSheet(context),
-              style: ElevatedButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16), backgroundColor: Colors.white, foregroundColor: Theme.of(context).primaryColor),
-              child: Text(AppLocalizations.of(context)!.startSession /* 'Start Pomodoro Session' */),
+              style: ElevatedButton.styleFrom(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 32,
+                  vertical: 16,
+                ),
+                backgroundColor: Colors.white,
+                foregroundColor: Theme.of(context).primaryColor,
+              ),
+              child: Text(
+                AppLocalizations.of(
+                  context,
+                )!.startSession /* 'Start Pomodoro Session' */,
+              ),
             ),
           ],
         ),
@@ -218,7 +275,10 @@ class _PomodoroScreenState extends State<PomodoroScreen> with TickerProviderStat
           if (timer.selectedTask != null) ...[
             Container(
               padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(color: Colors.white.withOpacity(0.1), borderRadius: BorderRadius.circular(12)),
+              decoration: BoxDecoration(
+                color: Colors.white.withOpacity(0.1),
+                borderRadius: BorderRadius.circular(12),
+              ),
               child: Row(
                 children: [
                   Icon(Icons.task, color: Colors.white),
@@ -226,7 +286,10 @@ class _PomodoroScreenState extends State<PomodoroScreen> with TickerProviderStat
                   Expanded(
                     child: Text(
                       timer.selectedTask!.title,
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                 ],
@@ -242,12 +305,29 @@ class _PomodoroScreenState extends State<PomodoroScreen> with TickerProviderStat
                 axes: <RadialAxis>[
                   RadialAxis(
                     minimum: 0,
-                    maximum: math.max((timer.remainingMinutes * 60 + timer.remainingSecondsInMinute).toDouble(), 1.0),
+                    maximum: math.max(
+                      (timer.remainingMinutes * 60 +
+                              timer.remainingSecondsInMinute)
+                          .toDouble(),
+                      1.0,
+                    ),
                     showLabels: false,
                     showTicks: false,
-                    axisLineStyle: AxisLineStyle(thickness: 20, color: Colors.white.withOpacity(0.2)),
+                    axisLineStyle: AxisLineStyle(
+                      thickness: 20,
+                      color: Colors.white.withOpacity(0.2),
+                    ),
                     pointers: <GaugePointer>[
-                      RangePointer(value: (timer.remainingMinutes * 60 + timer.remainingSecondsInMinute).toDouble(), width: 20, color: Colors.white, enableAnimation: true, animationDuration: 1000),
+                      RangePointer(
+                        value:
+                            (timer.remainingMinutes * 60 +
+                                    timer.remainingSecondsInMinute)
+                                .toDouble(),
+                        width: 20,
+                        color: Colors.white,
+                        enableAnimation: true,
+                        animationDuration: 1000,
+                      ),
                     ],
                     annotations: <GaugeAnnotation>[
                       GaugeAnnotation(
@@ -256,10 +336,24 @@ class _PomodoroScreenState extends State<PomodoroScreen> with TickerProviderStat
                           children: [
                             Text(
                               '${timer.remainingMinutes.toString().padLeft(2, '0')}:${timer.remainingSecondsInMinute.toString().padLeft(2, '0')}',
-                              style: Theme.of(context).textTheme.displayLarge?.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+                              style: Theme.of(context).textTheme.displayLarge
+                                  ?.copyWith(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                             ),
                             const SizedBox(height: 8),
-                            Text(_getLocalizedLabel(timer.effectiveState, timer.isPaused, context), style: Theme.of(context).textTheme.titleMedium?.copyWith(color: Colors.white.withOpacity(0.8))),
+                            Text(
+                              _getLocalizedLabel(
+                                timer.effectiveState,
+                                timer.isPaused,
+                                context,
+                              ),
+                              style: Theme.of(context).textTheme.titleMedium
+                                  ?.copyWith(
+                                    color: Colors.white.withOpacity(0.8),
+                                  ),
+                            ),
                           ],
                         ),
                         angle: 90,
@@ -275,12 +369,24 @@ class _PomodoroScreenState extends State<PomodoroScreen> with TickerProviderStat
           // Progress indicator
           Container(
             padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(color: Colors.white.withOpacity(0.1), borderRadius: BorderRadius.circular(12)),
+            decoration: BoxDecoration(
+              color: Colors.white.withOpacity(0.1),
+              borderRadius: BorderRadius.circular(12),
+            ),
             child: Column(
               children: [
-                Text(AppLocalizations.of(context)!.sessionProgress, style: Theme.of(context).textTheme.titleMedium?.copyWith(color: Colors.white)),
+                Text(
+                  AppLocalizations.of(context)!.sessionProgress,
+                  style: Theme.of(
+                    context,
+                  ).textTheme.titleMedium?.copyWith(color: Colors.white),
+                ),
                 const SizedBox(height: 8),
-                LinearProgressIndicator(value: timer.progress, backgroundColor: Colors.white.withOpacity(0.3), valueColor: AlwaysStoppedAnimation<Color>(Colors.white)),
+                LinearProgressIndicator(
+                  value: timer.progress,
+                  backgroundColor: Colors.white.withOpacity(0.3),
+                  valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                ),
               ],
             ),
           ),
@@ -293,13 +399,22 @@ class _PomodoroScreenState extends State<PomodoroScreen> with TickerProviderStat
             children: [
               _buildControlButton(
                 icon: timer.isRunning ? Icons.pause : Icons.play_arrow,
-                label: timer.isRunning ? AppLocalizations.of(context)!.pause : AppLocalizations.of(context)!.start,
+                label: timer.isRunning
+                    ? AppLocalizations.of(context)!.pause
+                    : AppLocalizations.of(context)!.start,
                 onPressed: () {
                   if (timer.isRunning) {
                     timer.pause();
                     _animationController.reverse();
                   } else {
-                    timer.updateSession(PomodoroSession(workDuration: _workDuration, shortBreakDuration: _breakDuration, longBreakDuration: _longBreakDuration, sessionsUntilLongBreak: _sessionsBeforeLongBreak));
+                    timer.updateSession(
+                      PomodoroSession(
+                        workDuration: _workDuration,
+                        shortBreakDuration: _breakDuration,
+                        longBreakDuration: _longBreakDuration,
+                        sessionsUntilLongBreak: _sessionsBeforeLongBreak,
+                      ),
+                    );
                     timer.start();
                     _animationController.forward();
                   }
@@ -317,7 +432,11 @@ class _PomodoroScreenState extends State<PomodoroScreen> with TickerProviderStat
                 backgroundColor: Colors.red.withOpacity(0.3),
               ),
               const SizedBox(width: 24),
-              _buildControlButton(icon: Icons.skip_next, label: AppLocalizations.of(context)!.skip, onPressed: timer.skip),
+              _buildControlButton(
+                icon: Icons.skip_next,
+                label: AppLocalizations.of(context)!.skip,
+                onPressed: timer.skip,
+              ),
             ],
           ),
 
@@ -350,9 +469,17 @@ class _PomodoroScreenState extends State<PomodoroScreen> with TickerProviderStat
 
                 return Container(
                   decoration: BoxDecoration(
-                    gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: _getBackgroundColors(timer.effectiveState)),
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: _getBackgroundColors(timer.effectiveState),
+                    ),
                   ),
-                  child: SafeArea(child: _showCustomization ? _buildTaskSelectionView(timer) : _buildTimerView(timer)),
+                  child: SafeArea(
+                    child: _showCustomization
+                        ? _buildTaskSelectionView(timer)
+                        : _buildTimerView(timer),
+                  ),
                 );
               },
             ),
@@ -363,7 +490,13 @@ class _PomodoroScreenState extends State<PomodoroScreen> with TickerProviderStat
                 confettiController: _confettiController,
                 blastDirectionality: BlastDirectionality.explosive,
                 shouldLoop: false,
-                colors: const [Colors.green, Colors.blue, Colors.pink, Colors.orange, Colors.purple],
+                colors: const [
+                  Colors.green,
+                  Colors.blue,
+                  Colors.pink,
+                  Colors.orange,
+                  Colors.purple,
+                ],
               ),
             ),
           ],
@@ -384,15 +517,30 @@ class _PomodoroScreenState extends State<PomodoroScreen> with TickerProviderStat
         children: [
           Text(
             AppLocalizations.of(context)!.statistics,
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(color: Colors.white, fontWeight: FontWeight.w600),
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+              color: Colors.white,
+              fontWeight: FontWeight.w600,
+            ),
           ),
           const SizedBox(height: 16),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              _buildStatItem(AppLocalizations.of(context)!.completedLabel, '${timer.completedSessions}', Icons.check_circle),
-              _buildStatItem(AppLocalizations.of(context)!.workTime, '${timer.getTotalWorkTime().inMinutes}m', Icons.work),
-              _buildStatItem(AppLocalizations.of(context)!.breakTime, '${timer.getTotalBreakTime().inMinutes}m', Icons.coffee),
+              _buildStatItem(
+                AppLocalizations.of(context)!.completedLabel,
+                '${timer.completedSessions}',
+                Icons.check_circle,
+              ),
+              _buildStatItem(
+                AppLocalizations.of(context)!.workTime,
+                '${timer.getTotalWorkTime().inMinutes}m',
+                Icons.work,
+              ),
+              _buildStatItem(
+                AppLocalizations.of(context)!.breakTime,
+                '${timer.getTotalBreakTime().inMinutes}m',
+                Icons.coffee,
+              ),
             ],
           ),
         ],
@@ -407,27 +555,48 @@ class _PomodoroScreenState extends State<PomodoroScreen> with TickerProviderStat
         const SizedBox(height: 4),
         Text(
           value,
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+            color: Colors.white,
+            fontWeight: FontWeight.bold,
+          ),
         ),
-        Text(label, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.white.withOpacity(0.7))),
+        Text(
+          label,
+          style: Theme.of(
+            context,
+          ).textTheme.bodySmall?.copyWith(color: Colors.white.withOpacity(0.7)),
+        ),
       ],
     );
   }
 
-  Widget _buildControlButton({required IconData icon, required String label, required VoidCallback onPressed, Color? backgroundColor}) {
+  Widget _buildControlButton({
+    required IconData icon,
+    required String label,
+    required VoidCallback onPressed,
+    Color? backgroundColor,
+  }) {
     return Column(
       children: [
         Container(
           width: 64,
           height: 64,
-          decoration: BoxDecoration(shape: BoxShape.circle, color: backgroundColor ?? Colors.white.withOpacity(0.2)),
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: backgroundColor ?? Colors.white.withOpacity(0.2),
+          ),
           child: IconButton(
             icon: Icon(icon, color: Colors.white),
             onPressed: onPressed,
           ),
         ),
         const SizedBox(height: 8),
-        Text(label, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.white)),
+        Text(
+          label,
+          style: Theme.of(
+            context,
+          ).textTheme.bodySmall?.copyWith(color: Colors.white),
+        ),
       ],
     );
   }

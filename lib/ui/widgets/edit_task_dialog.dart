@@ -10,7 +10,11 @@ class EditTaskDialog extends StatefulWidget {
   final Task task;
   final Function(Task) onTaskUpdated;
 
-  const EditTaskDialog({super.key, required this.task, required this.onTaskUpdated});
+  const EditTaskDialog({
+    super.key,
+    required this.task,
+    required this.onTaskUpdated,
+  });
 
   @override
   State<EditTaskDialog> createState() => _EditTaskDialogState();
@@ -28,7 +32,9 @@ class _EditTaskDialogState extends State<EditTaskDialog> {
   void initState() {
     super.initState();
     _titleController = TextEditingController(text: widget.task.title);
-    _descriptionController = TextEditingController(text: widget.task.description ?? '');
+    _descriptionController = TextEditingController(
+      text: widget.task.description ?? '',
+    );
     selectedPriority = widget.task.priority;
     selectedDueDate = widget.task.dueDate;
     selectedRepeatRule = widget.task.repeatRule;
@@ -44,7 +50,9 @@ class _EditTaskDialogState extends State<EditTaskDialog> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.of(context).viewInsets.bottom,
+      ),
       child: Material(
         child: Container(
           padding: const EdgeInsets.all(24),
@@ -53,14 +61,19 @@ class _EditTaskDialogState extends State<EditTaskDialog> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(AppLocalizations.of(context)!.editTaskTitle, style: Theme.of(context).textTheme.titleLarge),
+                Text(
+                  AppLocalizations.of(context)!.editTaskTitle,
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
                 const SizedBox(height: 24),
                 TextField(
                   controller: _titleController,
                   decoration: InputDecoration(
                     labelText: AppLocalizations.of(context)!.taskTitleLabel,
                     hintText: AppLocalizations.of(context)!.taskTitleLabel,
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
                   ),
                   autofocus: true,
                   inputFormatters: [LengthLimitingTextInputFormatter(100)],
@@ -69,9 +82,15 @@ class _EditTaskDialogState extends State<EditTaskDialog> {
                 TextField(
                   controller: _descriptionController,
                   decoration: InputDecoration(
-                    labelText: AppLocalizations.of(context)!.taskDescriptionLabel,
-                    hintText: AppLocalizations.of(context)!.taskDescriptionLabel,
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                    labelText: AppLocalizations.of(
+                      context,
+                    )!.taskDescriptionLabel,
+                    hintText: AppLocalizations.of(
+                      context,
+                    )!.taskDescriptionLabel,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
                   ),
                   maxLines: 3,
                   inputFormatters: [LengthLimitingTextInputFormatter(500)],
@@ -81,14 +100,19 @@ class _EditTaskDialogState extends State<EditTaskDialog> {
                   value: selectedPriority,
                   decoration: InputDecoration(
                     labelText: AppLocalizations.of(context)!.priorityLabel,
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
                   ),
                   items: TaskPriority.values.map((priority) {
                     return DropdownMenuItem(
                       value: priority,
                       child: Text(
                         _getPriorityLabel(priority, context),
-                        style: TextStyle(color: _getPriorityColor(priority), fontWeight: FontWeight.w600),
+                        style: TextStyle(
+                          color: _getPriorityColor(priority),
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     );
                   }).toList(),
@@ -101,7 +125,12 @@ class _EditTaskDialogState extends State<EditTaskDialog> {
                 const SizedBox(height: 16),
                 InkWell(
                   onTap: () async {
-                    final pickedDate = await showDatePicker(context: context, initialDate: selectedDueDate ?? DateTime.now(), firstDate: DateTime.now(), lastDate: DateTime.now().add(const Duration(days: 365)));
+                    final pickedDate = await showDatePicker(
+                      context: context,
+                      initialDate: selectedDueDate ?? DateTime.now(),
+                      firstDate: DateTime.now(),
+                      lastDate: DateTime.now().add(const Duration(days: 365)),
+                    );
                     if (pickedDate != null) {
                       setState(() => selectedDueDate = pickedDate);
                     }
@@ -110,11 +139,21 @@ class _EditTaskDialogState extends State<EditTaskDialog> {
                     decoration: InputDecoration(
                       labelText: AppLocalizations.of(context)!.dueDateLabel,
                       suffixIcon: const Icon(Icons.calendar_today),
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                     ),
                     child: Text(
-                      selectedDueDate != null ? '${selectedDueDate!.day}/${selectedDueDate!.month}/${selectedDueDate!.year}' : AppLocalizations.of(context)!.selectDueDate,
-                      style: TextStyle(color: selectedDueDate != null ? Theme.of(context).colorScheme.onSurface : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6)),
+                      selectedDueDate != null
+                          ? '${selectedDueDate!.day}/${selectedDueDate!.month}/${selectedDueDate!.year}'
+                          : AppLocalizations.of(context)!.selectDueDate,
+                      style: TextStyle(
+                        color: selectedDueDate != null
+                            ? Theme.of(context).colorScheme.onSurface
+                            : Theme.of(
+                                context,
+                              ).colorScheme.onSurface.withValues(alpha: 0.6),
+                      ),
                     ),
                   ),
                 ),
@@ -126,8 +165,15 @@ class _EditTaskDialogState extends State<EditTaskDialog> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('Subtasks (${widget.task.subtasks.length})', style: Theme.of(context).textTheme.titleMedium),
-                    TextButton.icon(onPressed: () => _showAddSubtaskDialog(), icon: const Icon(Icons.add), label: Text(AppLocalizations.of(context)!.addSubtask)),
+                    Text(
+                      'Subtasks (${widget.task.subtasks.length})',
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    TextButton.icon(
+                      onPressed: () => _showAddSubtaskDialog(),
+                      icon: const Icon(Icons.add),
+                      label: Text(AppLocalizations.of(context)!.addSubtask),
+                    ),
                   ],
                 ),
                 if (widget.task.subtasks.isNotEmpty) ...[
@@ -146,8 +192,18 @@ class _EditTaskDialogState extends State<EditTaskDialog> {
                               _toggleSubtaskCompletion(index, value ?? false);
                             },
                           ),
-                          title: Text(subtask.title, style: TextStyle(decoration: subtask.isCompleted ? TextDecoration.lineThrough : null)),
-                          trailing: IconButton(icon: const Icon(Icons.delete, size: 20), onPressed: () => _deleteSubtask(index)),
+                          title: Text(
+                            subtask.title,
+                            style: TextStyle(
+                              decoration: subtask.isCompleted
+                                  ? TextDecoration.lineThrough
+                                  : null,
+                            ),
+                          ),
+                          trailing: IconButton(
+                            icon: const Icon(Icons.delete, size: 20),
+                            onPressed: () => _deleteSubtask(index),
+                          ),
                           dense: true,
                         );
                       },
@@ -163,12 +219,19 @@ class _EditTaskDialogState extends State<EditTaskDialog> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(AppLocalizations.of(context)!.repeatSettings, style: Theme.of(context).textTheme.titleMedium),
+                      Text(
+                        AppLocalizations.of(context)!.repeatSettings,
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
                       IconButton(
                         onPressed: () => setState(() {
                           _showRepeatSettings = !_showRepeatSettings;
                         }),
-                        icon: Icon(_showRepeatSettings ? Icons.expand_less : Icons.expand_more),
+                        icon: Icon(
+                          _showRepeatSettings
+                              ? Icons.expand_less
+                              : Icons.expand_more,
+                        ),
                       ),
                     ],
                   ),
@@ -189,9 +252,15 @@ class _EditTaskDialogState extends State<EditTaskDialog> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(AppLocalizations.of(context)!.cancelButton)),
+                    TextButton(
+                      onPressed: () => Navigator.of(context).pop(),
+                      child: Text(AppLocalizations.of(context)!.cancelButton),
+                    ),
                     const SizedBox(width: 8),
-                    ElevatedButton(onPressed: _handleUpdateTask, child: Text(AppLocalizations.of(context)!.updateButton)),
+                    ElevatedButton(
+                      onPressed: _handleUpdateTask,
+                      child: Text(AppLocalizations.of(context)!.updateButton),
+                    ),
                   ],
                 ),
               ],
@@ -206,7 +275,9 @@ class _EditTaskDialogState extends State<EditTaskDialog> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
       builder: (context) => _AddSubtaskDialog(
         parentTask: widget.task,
         onSubtaskAdded: (subtask) {
@@ -220,7 +291,10 @@ class _EditTaskDialogState extends State<EditTaskDialog> {
 
   void _toggleSubtaskCompletion(int index, bool isCompleted) {
     setState(() {
-      widget.task.subtasks[index] = widget.task.subtasks[index].copyWith(isCompleted: isCompleted, updatedAt: DateTime.now());
+      widget.task.subtasks[index] = widget.task.subtasks[index].copyWith(
+        isCompleted: isCompleted,
+        updatedAt: DateTime.now(),
+      );
     });
   }
 
@@ -232,13 +306,20 @@ class _EditTaskDialogState extends State<EditTaskDialog> {
 
   void _handleUpdateTask() {
     if (_titleController.text.trim().isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.nameRequired), backgroundColor: Colors.red));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.nameRequired),
+          backgroundColor: Colors.red,
+        ),
+      );
       return;
     }
 
     final updatedTask = widget.task.copyWith(
       title: _titleController.text.trim(),
-      description: _descriptionController.text.trim().isEmpty ? null : _descriptionController.text.trim(),
+      description: _descriptionController.text.trim().isEmpty
+          ? null
+          : _descriptionController.text.trim(),
       priority: selectedPriority,
       dueDate: selectedDueDate,
       repeatRule: selectedRepeatRule,
@@ -276,7 +357,10 @@ class _AddSubtaskDialog extends StatefulWidget {
   final Task parentTask;
   final Function(Task) onSubtaskAdded;
 
-  const _AddSubtaskDialog({required this.parentTask, required this.onSubtaskAdded});
+  const _AddSubtaskDialog({
+    required this.parentTask,
+    required this.onSubtaskAdded,
+  });
 
   @override
   State<_AddSubtaskDialog> createState() => _AddSubtaskDialogState();
@@ -297,19 +381,29 @@ class _AddSubtaskDialogState extends State<_AddSubtaskDialog> {
   Widget build(BuildContext context) {
     return Material(
       child: Container(
-        padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.of(context).viewInsets.bottom,
+        ),
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(AppLocalizations.of(context)!.addSubtask, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+              Text(
+                AppLocalizations.of(context)!.addSubtask,
+                style: const TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
               const SizedBox(height: 16),
               TextField(
                 controller: _titleController,
                 decoration: InputDecoration(
                   labelText: AppLocalizations.of(context)!.subtaskTitle,
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
                 ),
                 autofocus: true,
               ),
@@ -318,7 +412,9 @@ class _AddSubtaskDialogState extends State<_AddSubtaskDialog> {
                 controller: _descriptionController,
                 decoration: InputDecoration(
                   labelText: AppLocalizations.of(context)!.subtaskDescription,
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
                 ),
                 maxLines: 3,
               ),
@@ -326,9 +422,15 @@ class _AddSubtaskDialogState extends State<_AddSubtaskDialog> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(AppLocalizations.of(context)!.cancelButton)),
+                  TextButton(
+                    onPressed: () => Navigator.of(context).pop(),
+                    child: Text(AppLocalizations.of(context)!.cancelButton),
+                  ),
                   const SizedBox(width: 8),
-                  ElevatedButton(onPressed: _saveSubtask, child: Text(AppLocalizations.of(context)!.addButton)),
+                  ElevatedButton(
+                    onPressed: _saveSubtask,
+                    child: Text(AppLocalizations.of(context)!.addButton),
+                  ),
                 ],
               ),
             ],
@@ -340,7 +442,11 @@ class _AddSubtaskDialogState extends State<_AddSubtaskDialog> {
 
   void _saveSubtask() {
     if (_titleController.text.trim().isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.pleaseEnterSubtaskTitle)));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.pleaseEnterSubtaskTitle),
+        ),
+      );
       return;
     }
 
@@ -348,7 +454,9 @@ class _AddSubtaskDialogState extends State<_AddSubtaskDialog> {
     final subtask = Task(
       id: DateTime.now().millisecondsSinceEpoch.toString(),
       title: _titleController.text.trim(),
-      description: _descriptionController.text.trim().isEmpty ? null : _descriptionController.text.trim(),
+      description: _descriptionController.text.trim().isEmpty
+          ? null
+          : _descriptionController.text.trim(),
       isCompleted: false,
       parentId: widget.parentTask.id,
       maxSubtaskDepth: widget.parentTask.maxSubtaskDepth,

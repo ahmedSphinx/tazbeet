@@ -115,7 +115,13 @@ class QuickActionsCard extends StatelessWidget {
     );
   }
 
-  Widget _buildActionButton(BuildContext context, String title, IconData icon, VoidCallback onTap, Color color) {
+  Widget _buildActionButton(
+    BuildContext context,
+    String title,
+    IconData icon,
+    VoidCallback onTap,
+    Color color,
+  ) {
     return GestureDetector(
       onTap: onTap,
       child: Container(

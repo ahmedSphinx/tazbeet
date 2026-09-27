@@ -26,7 +26,10 @@ class NotificationInitialized extends NotificationState {
   final bool permissionsGranted;
   final NotificationPreferences preferences;
 
-  const NotificationInitialized({required this.permissionsGranted, required this.preferences});
+  const NotificationInitialized({
+    required this.permissionsGranted,
+    required this.preferences,
+  });
 
   @override
   List<Object?> get props => [permissionsGranted, preferences];
@@ -75,13 +78,18 @@ class NotificationLoaded extends NotificationState {
   }) {
     return NotificationLoaded(
       allNotifications: allNotifications ?? this.allNotifications,
-      filteredNotifications: filteredNotifications ?? this.filteredNotifications,
+      filteredNotifications:
+          filteredNotifications ?? this.filteredNotifications,
       preferences: preferences ?? this.preferences,
       permissionsGranted: permissionsGranted ?? this.permissionsGranted,
       pendingNotifications: pendingNotifications ?? this.pendingNotifications,
       isDoNotDisturbActive: isDoNotDisturbActive ?? this.isDoNotDisturbActive,
-      activeFilter: clearActiveFilter ? null : (activeFilter ?? this.activeFilter),
-      statusFilter: clearStatusFilter ? null : (statusFilter ?? this.statusFilter),
+      activeFilter: clearActiveFilter
+          ? null
+          : (activeFilter ?? this.activeFilter),
+      statusFilter: clearStatusFilter
+          ? null
+          : (statusFilter ?? this.statusFilter),
       searchQuery: clearSearchQuery ? null : (searchQuery ?? this.searchQuery),
       analytics: analytics ?? this.analytics,
     );
@@ -91,11 +99,21 @@ class NotificationLoaded extends NotificationState {
   Map<String, int> get notificationCounts {
     return {
       'total': allNotifications.length,
-      'delivered': allNotifications.where((n) => n.status == NotificationDeliveryStatus.delivered).length,
-      'pending': allNotifications.where((n) => n.status == NotificationDeliveryStatus.pending).length,
-      'failed': allNotifications.where((n) => n.status == NotificationDeliveryStatus.failed).length,
-      'opened': allNotifications.where((n) => n.action == NotificationAction.opened).length,
-      'dismissed': allNotifications.where((n) => n.action == NotificationAction.dismissed).length,
+      'delivered': allNotifications
+          .where((n) => n.status == NotificationDeliveryStatus.delivered)
+          .length,
+      'pending': allNotifications
+          .where((n) => n.status == NotificationDeliveryStatus.pending)
+          .length,
+      'failed': allNotifications
+          .where((n) => n.status == NotificationDeliveryStatus.failed)
+          .length,
+      'opened': allNotifications
+          .where((n) => n.action == NotificationAction.opened)
+          .length,
+      'dismissed': allNotifications
+          .where((n) => n.action == NotificationAction.dismissed)
+          .length,
     };
   }
 
@@ -114,7 +132,18 @@ class NotificationLoaded extends NotificationState {
   }
 
   @override
-  List<Object?> get props => [allNotifications, filteredNotifications, preferences, permissionsGranted, pendingNotifications, isDoNotDisturbActive, activeFilter, statusFilter, searchQuery, analytics];
+  List<Object?> get props => [
+    allNotifications,
+    filteredNotifications,
+    preferences,
+    permissionsGranted,
+    pendingNotifications,
+    isDoNotDisturbActive,
+    activeFilter,
+    statusFilter,
+    searchQuery,
+    analytics,
+  ];
 }
 
 /// Notification permission denied state

@@ -23,7 +23,12 @@ class _EmergencyScreenState extends State<EmergencyScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(AppLocalizations.of(context)!.emergencyControls), backgroundColor: Theme.of(context).colorScheme.surface, foregroundColor: Theme.of(context).colorScheme.onSurface, elevation: 0),
+      appBar: AppBar(
+        title: Text(AppLocalizations.of(context)!.emergencyControls),
+        backgroundColor: Theme.of(context).colorScheme.surface,
+        foregroundColor: Theme.of(context).colorScheme.onSurface,
+        elevation: 0,
+      ),
       body: Consumer<EmergencyService>(
         builder: (context, emergencyService, child) {
           return Padding(
@@ -33,21 +38,38 @@ class _EmergencyScreenState extends State<EmergencyScreen> {
               children: [
                 Text(
                   AppLocalizations.of(context)!.emergencyMode,
-                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.onSurface),
+                  style: TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                    color: Theme.of(context).colorScheme.onSurface,
+                  ),
                 ),
                 const SizedBox(height: 8),
-                Text(AppLocalizations.of(context)!.activateEmergencyMode, style: TextStyle(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7), fontSize: 14)),
+                Text(
+                  AppLocalizations.of(context)!.activateEmergencyMode,
+                  style: TextStyle(
+                    color: Theme.of(
+                      context,
+                    ).colorScheme.onSurface.withValues(alpha: 0.7),
+                    fontSize: 14,
+                  ),
+                ),
                 const SizedBox(height: 24),
                 _buildEmergencyModeToggle(emergencyService),
                 const SizedBox(height: 32),
                 Text(
                   AppLocalizations.of(context)!.quickControls,
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.onSurface),
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w600,
+                    color: Theme.of(context).colorScheme.onSurface,
+                  ),
                 ),
                 const SizedBox(height: 16),
                 _buildQuickControls(emergencyService),
                 const SizedBox(height: 32),
-                if (emergencyService.isSuspended) _buildSuspensionStatus(emergencyService),
+                if (emergencyService.isSuspended)
+                  _buildSuspensionStatus(emergencyService),
               ],
             ),
           );
@@ -58,7 +80,9 @@ class _EmergencyScreenState extends State<EmergencyScreen> {
 
   Widget _buildEmergencyModeToggle(EmergencyService emergencyService) {
     return Card(
-      color: emergencyService.isEmergencyMode ? Theme.of(context).colorScheme.errorContainer : Theme.of(context).colorScheme.surfaceContainerHighest,
+      color: emergencyService.isEmergencyMode
+          ? Theme.of(context).colorScheme.errorContainer
+          : Theme.of(context).colorScheme.surfaceContainerHighest,
       elevation: 2,
       child: Padding(
         padding: const EdgeInsets.all(20),
@@ -67,9 +91,13 @@ class _EmergencyScreenState extends State<EmergencyScreen> {
             Row(
               children: [
                 Icon(
-                  emergencyService.isEmergencyMode ? Icons.warning_amber_rounded : Icons.shield_outlined,
+                  emergencyService.isEmergencyMode
+                      ? Icons.warning_amber_rounded
+                      : Icons.shield_outlined,
                   size: 32,
-                  color: emergencyService.isEmergencyMode ? Theme.of(context).colorScheme.error : Theme.of(context).colorScheme.primary,
+                  color: emergencyService.isEmergencyMode
+                      ? Theme.of(context).colorScheme.error
+                      : Theme.of(context).colorScheme.primary,
                 ),
                 const SizedBox(width: 16),
                 Expanded(
@@ -77,13 +105,32 @@ class _EmergencyScreenState extends State<EmergencyScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        emergencyService.isEmergencyMode ? AppLocalizations.of(context)!.emergencyModeActive : AppLocalizations.of(context)!.emergencyMode,
-                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: emergencyService.isEmergencyMode ? Theme.of(context).colorScheme.error : Theme.of(context).colorScheme.onSurface),
+                        emergencyService.isEmergencyMode
+                            ? AppLocalizations.of(context)!.emergencyModeActive
+                            : AppLocalizations.of(context)!.emergencyMode,
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                          color: emergencyService.isEmergencyMode
+                              ? Theme.of(context).colorScheme.error
+                              : Theme.of(context).colorScheme.onSurface,
+                        ),
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        emergencyService.isEmergencyMode ? AppLocalizations.of(context)!.allRemindersSuspended : AppLocalizations.of(context)!.suspendRemindersTimers,
-                        style: TextStyle(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7), fontSize: 14),
+                        emergencyService.isEmergencyMode
+                            ? AppLocalizations.of(
+                                context,
+                              )!.allRemindersSuspended
+                            : AppLocalizations.of(
+                                context,
+                              )!.suspendRemindersTimers,
+                        style: TextStyle(
+                          color: Theme.of(
+                            context,
+                          ).colorScheme.onSurface.withValues(alpha: 0.7),
+                          fontSize: 14,
+                        ),
                       ),
                     ],
                   ),
@@ -92,7 +139,9 @@ class _EmergencyScreenState extends State<EmergencyScreen> {
                   value: emergencyService.isEmergencyMode,
                   onChanged: (value) => emergencyService.toggleEmergencyMode(),
                   activeColor: Theme.of(context).colorScheme.error,
-                  activeTrackColor: Theme.of(context).colorScheme.error.withValues(alpha: 0.5),
+                  activeTrackColor: Theme.of(
+                    context,
+                  ).colorScheme.error.withValues(alpha: 0.5),
                 ),
               ],
             ),
@@ -112,20 +161,38 @@ class _EmergencyScreenState extends State<EmergencyScreen> {
                 context,
                 AppLocalizations.of(context)!.fifteenMinPause,
                 Icons.pause_circle_outline,
-                () => emergencyService.quickPause(duration: const Duration(minutes: 15)),
+                () => emergencyService.quickPause(
+                  duration: const Duration(minutes: 15),
+                ),
                 emergencyService,
               ),
             ),
             const SizedBox(width: 12),
             Expanded(
-              child: _buildQuickControlButton(context, AppLocalizations.of(context)!.oneHourPause, Icons.hourglass_empty, () => emergencyService.suspendReminders(duration: const Duration(hours: 1)), emergencyService),
+              child: _buildQuickControlButton(
+                context,
+                AppLocalizations.of(context)!.oneHourPause,
+                Icons.hourglass_empty,
+                () => emergencyService.suspendReminders(
+                  duration: const Duration(hours: 1),
+                ),
+                emergencyService,
+              ),
             ),
           ],
         ),
         const SizedBox(height: 12),
         Row(
           children: [
-            Expanded(child: _buildQuickControlButton(context, AppLocalizations.of(context)!.resumeAll, Icons.play_circle_outline, () => emergencyService.resumeReminders(), emergencyService)),
+            Expanded(
+              child: _buildQuickControlButton(
+                context,
+                AppLocalizations.of(context)!.resumeAll,
+                Icons.play_circle_outline,
+                () => emergencyService.resumeReminders(),
+                emergencyService,
+              ),
+            ),
             const SizedBox(width: 12),
             Expanded(
               child: Container(), // Empty space for layout
@@ -136,7 +203,13 @@ class _EmergencyScreenState extends State<EmergencyScreen> {
     );
   }
 
-  Widget _buildQuickControlButton(BuildContext context, String label, IconData icon, VoidCallback onPressed, EmergencyService emergencyService) {
+  Widget _buildQuickControlButton(
+    BuildContext context,
+    String label,
+    IconData icon,
+    VoidCallback onPressed,
+    EmergencyService emergencyService,
+  ) {
     return ElevatedButton(
       onPressed: onPressed,
       style: ElevatedButton.styleFrom(
@@ -153,7 +226,11 @@ class _EmergencyScreenState extends State<EmergencyScreen> {
           Text(
             label,
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurface, fontWeight: FontWeight.w500),
+            style: TextStyle(
+              fontSize: 12,
+              color: Theme.of(context).colorScheme.onSurface,
+              fontWeight: FontWeight.w500,
+            ),
           ),
         ],
       ),
@@ -168,7 +245,10 @@ class _EmergencyScreenState extends State<EmergencyScreen> {
         padding: const EdgeInsets.all(16),
         child: Row(
           children: [
-            Icon(Icons.timer_off, color: Theme.of(context).colorScheme.secondary),
+            Icon(
+              Icons.timer_off,
+              color: Theme.of(context).colorScheme.secondary,
+            ),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -176,18 +256,30 @@ class _EmergencyScreenState extends State<EmergencyScreen> {
                 children: [
                   Text(
                     AppLocalizations.of(context)!.remindersSuspended,
-                    style: TextStyle(fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.onSecondaryContainer),
+                    style: TextStyle(
+                      fontWeight: FontWeight.w600,
+                      color: Theme.of(context).colorScheme.onSecondaryContainer,
+                    ),
                   ),
                   Text(
-                    AppLocalizations.of(context)!.timeRemaining(emergencyService.getSuspensionTimeRemaining()),
-                    style: TextStyle(color: Theme.of(context).colorScheme.onSecondaryContainer.withValues(alpha: 0.7), fontSize: 14),
+                    AppLocalizations.of(context)!.timeRemaining(
+                      emergencyService.getSuspensionTimeRemaining(),
+                    ),
+                    style: TextStyle(
+                      color: Theme.of(
+                        context,
+                      ).colorScheme.onSecondaryContainer.withValues(alpha: 0.7),
+                      fontSize: 14,
+                    ),
                   ),
                 ],
               ),
             ),
             TextButton(
               onPressed: () => emergencyService.resumeReminders(),
-              style: TextButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.primary),
+              style: TextButton.styleFrom(
+                foregroundColor: Theme.of(context).colorScheme.primary,
+              ),
               child: Text(AppLocalizations.of(context)!.resumeNow),
             ),
           ],

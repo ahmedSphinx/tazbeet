@@ -24,19 +24,27 @@ class EmptyState extends StatelessWidget {
             const SizedBox(height: AppSpacing.lg),
             Text(
               AppLocalizations.of(context)!.noTasksFound,
-              style: context.headlineSmall.copyWith(color: Theme.of(context).colorScheme.onSurface),
+              style: context.headlineSmall.copyWith(
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: AppSpacing.md),
             Text(
               AppLocalizations.of(context)!.noTasksYet,
-              style: context.bodyMedium.copyWith(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6)),
+              style: context.bodyMedium.copyWith(
+                color: Theme.of(
+                  context,
+                ).colorScheme.onSurface.withValues(alpha: 0.6),
+              ),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: AppSpacing.md),
             Text(
               'Tap the + button to add your first task!',
-              style: context.bodyMedium.copyWith(color: Theme.of(context).colorScheme.primary),
+              style: context.bodyMedium.copyWith(
+                color: Theme.of(context).colorScheme.primary,
+              ),
               textAlign: TextAlign.center,
             ),
           ],

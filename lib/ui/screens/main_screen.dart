@@ -51,7 +51,8 @@ class MainScreen extends StatefulWidget {
   State<MainScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<MainScreen> with TickerProviderStateMixin, WidgetsBindingObserver {
+class _HomeScreenState extends State<MainScreen>
+    with TickerProviderStateMixin, WidgetsBindingObserver {
   late ScrollController _scrollController;
   late TextEditingController _searchController;
   late TabController moodTabController;
@@ -84,7 +85,11 @@ class _HomeScreenState extends State<MainScreen> with TickerProviderStateMixin, 
 
     // Check connectivity (returns List<ConnectivityResult>)
     final connectivityResults = await Connectivity().checkConnectivity();
-    setState(() => _isConnected = connectivityResults.isNotEmpty && !connectivityResults.contains(ConnectivityResult.none));
+    setState(
+      () => _isConnected =
+          connectivityResults.isNotEmpty &&
+          !connectivityResults.contains(ConnectivityResult.none),
+    );
 
     if (_isConnected) {
       context.read<TaskListBloc>().add(LoadTasks());
@@ -115,7 +120,8 @@ class _HomeScreenState extends State<MainScreen> with TickerProviderStateMixin, 
     // Listen for connectivity changes
 
     Connectivity().onConnectivityChanged.listen((results) {
-      _isConnected = results.isNotEmpty && !results.contains(ConnectivityResult.none);
+      _isConnected =
+          results.isNotEmpty && !results.contains(ConnectivityResult.none);
     });
 
     // Show tutorial for first time users
@@ -140,7 +146,14 @@ class _HomeScreenState extends State<MainScreen> with TickerProviderStateMixin, 
     if (!tutorialShown) {
       // Wait for the widget to build
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        _tutorialService.initTargets(addTaskKey: _addTaskKey, pomodoroKey: _pomodoroKey, categoryFilterKey: _categoryFilterKey, moodTrackingKey: _moodTrackingKey, taskDetailsKey: _taskDetailsKey, context: context);
+        _tutorialService.initTargets(
+          addTaskKey: _addTaskKey,
+          pomodoroKey: _pomodoroKey,
+          categoryFilterKey: _categoryFilterKey,
+          moodTrackingKey: _moodTrackingKey,
+          taskDetailsKey: _taskDetailsKey,
+          context: context,
+        );
         _tutorialService.showTutorial(context, () {
           setState(() => _hasShownTutorial = true);
           prefs.setBool('hasShownTutorial', true);
@@ -168,10 +181,18 @@ class _HomeScreenState extends State<MainScreen> with TickerProviderStateMixin, 
     // Show Pomodoro tutorial step if Pomodoro tab selected and tutorial not shown
     if (index == 2) {
       SharedPreferences.getInstance().then((prefs) {
-        bool hasShownPomodoroTutorial = prefs.getBool('hasShownPomodoroTutorial') ?? false;
+        bool hasShownPomodoroTutorial =
+            prefs.getBool('hasShownPomodoroTutorial') ?? false;
         if (!hasShownPomodoroTutorial) {
           // Ensure targets are initialized before showing tutorial
-          _tutorialService.initTargets(addTaskKey: _addTaskKey, pomodoroKey: _pomodoroKey, categoryFilterKey: _categoryFilterKey, moodTrackingKey: _moodTrackingKey, taskDetailsKey: _taskDetailsKey, context: context);
+          _tutorialService.initTargets(
+            addTaskKey: _addTaskKey,
+            pomodoroKey: _pomodoroKey,
+            categoryFilterKey: _categoryFilterKey,
+            moodTrackingKey: _moodTrackingKey,
+            taskDetailsKey: _taskDetailsKey,
+            context: context,
+          );
           _tutorialService.showTutorial(context, () {
             prefs.setBool('hasShownPomodoroTutorial', true);
           }, targetIds: ['Pomodoro']);
@@ -189,7 +210,9 @@ class _HomeScreenState extends State<MainScreen> with TickerProviderStateMixin, 
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
       builder: (context) => AddTaskDialog(
         onTaskAdded: (task) {
           context.read<TaskListBloc>().add(AddTask(task));
@@ -216,28 +239,47 @@ class _HomeScreenState extends State<MainScreen> with TickerProviderStateMixin, 
       listener: (context, state) {
         if (state is AuthProfileIncomplete) {
           // Navigate to profile completion screen
-          Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => const ProfileScreen(isProfileCompletion: true)));
+          Navigator.of(context).pushReplacement(
+            MaterialPageRoute(
+              builder: (context) =>
+                  const ProfileScreen(isProfileCompletion: true),
+            ),
+          );
         }
       },
       child: Directionality(
-        textDirection: (AppLocalizations.of(context)?.localeName ?? 'en') == 'ar' ? TextDirection.rtl : TextDirection.ltr,
+        textDirection:
+            (AppLocalizations.of(context)?.localeName ?? 'en') == 'ar'
+            ? TextDirection.rtl
+            : TextDirection.ltr,
         child: AnnotatedRegion<SystemUiOverlayStyle>(
-          value: SystemUiOverlayStyle(statusBarColor: Colors.transparent, statusBarIconBrightness: Theme.of(context).brightness == Brightness.dark ? Brightness.light : Brightness.dark),
+          value: SystemUiOverlayStyle(
+            statusBarColor: Colors.transparent,
+            statusBarIconBrightness:
+                Theme.of(context).brightness == Brightness.dark
+                ? Brightness.light
+                : Brightness.dark,
+          ),
           child: Scaffold(
             key: _scaffoldGlobalKey,
             appBar: _selectedIndex != 0 ? _buildAppBar() : null,
             drawer: _buildDrawer(),
             backgroundColor: Theme.of(context).colorScheme.background,
             body: _buildBody(),
-            bottomNavigationBar: _hasShownTutorial ? _buildBottomNavigationBar() : _buildBottomNavigationBarTutorial(),
+            bottomNavigationBar: _hasShownTutorial
+                ? _buildBottomNavigationBar()
+                : _buildBottomNavigationBarTutorial(),
             // FAB removed - HomeScreenRedesigned has its own FAB
-            floatingActionButton: _selectedIndex == 0 ? null : _buildFloatingActionButton(),
+            floatingActionButton: _selectedIndex == 0
+                ? null
+                : _buildFloatingActionButton(),
           ),
         ),
       ),
     );
   }
-final GlobalKey<ScaffoldState> _scaffoldGlobalKey = GlobalKey();
+
+  final GlobalKey<ScaffoldState> _scaffoldGlobalKey = GlobalKey();
 
   AppBar _buildAppBar() {
     AppLogging.logInfo(_getAppBarTitle());
@@ -246,7 +288,10 @@ final GlobalKey<ScaffoldState> _scaffoldGlobalKey = GlobalKey();
       title: /* _selectedIndex == 0 && !_isSearching && _searchController.text.isEmpty
           ? */ Text(
         _getAppBarTitle(),
-        style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold, color: Colors.white),
+        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+          fontWeight: FontWeight.bold,
+          color: Colors.white,
+        ),
       ),
       /* : null */
       actions: _buildAppBarActions(),
@@ -261,12 +306,24 @@ final GlobalKey<ScaffoldState> _scaffoldGlobalKey = GlobalKey();
           },
           tooltip: AppLocalizations.of(context)!.priorityLabel,
         ) ], */
-      bottom: _selectedIndex == 4 ? _buildTabBar() : (_selectedIndex == 0 && (_isSearching || _searchController.text.isNotEmpty) ? _buildSearchBar() : null),
+      bottom: _selectedIndex == 4
+          ? _buildTabBar()
+          : (_selectedIndex == 0 &&
+                    (_isSearching || _searchController.text.isNotEmpty)
+                ? _buildSearchBar()
+                : null),
       elevation: 0,
       backgroundColor: Colors.transparent,
       flexibleSpace: Container(
         decoration: BoxDecoration(
-          gradient: LinearGradient(colors: [Theme.of(context).colorScheme.primary, Theme.of(context).colorScheme.primary.withAlpha(204)], begin: Alignment.topLeft, end: Alignment.bottomRight),
+          gradient: LinearGradient(
+            colors: [
+              Theme.of(context).colorScheme.primary,
+              Theme.of(context).colorScheme.primary.withAlpha(204),
+            ],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
         ),
       ),
     );
@@ -301,7 +358,12 @@ final GlobalKey<ScaffoldState> _scaffoldGlobalKey = GlobalKey();
           tooltip: AppLocalizations.of(context)?.priorityLabel ?? 'Priority',
         ),
         IconButton(
-          icon: Icon(_isSearching || _searchController.text.isNotEmpty ? Icons.close : Icons.search, color: Colors.white),
+          icon: Icon(
+            _isSearching || _searchController.text.isNotEmpty
+                ? Icons.close
+                : Icons.search,
+            color: Colors.white,
+          ),
           onPressed: () {
             HapticFeedback.lightImpact();
             setState(() {
@@ -313,7 +375,9 @@ final GlobalKey<ScaffoldState> _scaffoldGlobalKey = GlobalKey();
               }
             });
           },
-          tooltip: _isSearching || _searchController.text.isNotEmpty ? 'Close search' : (AppLocalizations.of(context)?.searchHint ?? 'Search'),
+          tooltip: _isSearching || _searchController.text.isNotEmpty
+              ? 'Close search'
+              : (AppLocalizations.of(context)?.searchHint ?? 'Search'),
         ),
       ];
     } else if (_selectedIndex == 2) {
@@ -331,7 +395,12 @@ final GlobalKey<ScaffoldState> _scaffoldGlobalKey = GlobalKey();
         IconButton(
           icon: const Icon(Icons.settings, color: Colors.white),
           onPressed: () {
-            Navigator.push(context, MaterialPageRoute(builder: (context) => const MoodSettingsScreen()));
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const MoodSettingsScreen(),
+              ),
+            );
           },
           tooltip: AppLocalizations.of(context)!.settingsScreenTitle,
         ),
@@ -349,8 +418,14 @@ final GlobalKey<ScaffoldState> _scaffoldGlobalKey = GlobalKey();
           text: AppLocalizations.of(context)?.today ?? 'Today',
           icon: const Icon(Icons.today, color: Colors.white),
         ),
-        Tab(text: AppLocalizations.of(context)?.history ?? 'History', icon: const Icon(Icons.history)),
-        Tab(text: AppLocalizations.of(context)?.insights ?? 'Insights', icon: const Icon(Icons.insights)),
+        Tab(
+          text: AppLocalizations.of(context)?.history ?? 'History',
+          icon: const Icon(Icons.history),
+        ),
+        Tab(
+          text: AppLocalizations.of(context)?.insights ?? 'Insights',
+          icon: const Icon(Icons.insights),
+        ),
       ],
     );
   }
@@ -361,8 +436,17 @@ final GlobalKey<ScaffoldState> _scaffoldGlobalKey = GlobalKey();
       child: Container(
         decoration: BoxDecoration(
           color: Theme.of(context).colorScheme.surface.withOpacity(0.95),
-          borderRadius: const BorderRadius.only(bottomLeft: Radius.circular(20), bottomRight: Radius.circular(20)),
-          boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 10, offset: const Offset(0, 2))],
+          borderRadius: const BorderRadius.only(
+            bottomLeft: Radius.circular(20),
+            bottomRight: Radius.circular(20),
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.1),
+              blurRadius: 10,
+              offset: const Offset(0, 2),
+            ),
+          ],
         ),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         child: CustomSearchBar(
@@ -398,7 +482,14 @@ final GlobalKey<ScaffoldState> _scaffoldGlobalKey = GlobalKey();
 
   Widget _buildDrawerHeader() {
     return DrawerHeader(
-      decoration: BoxDecoration(gradient: LinearGradient(colors: [Theme.of(context).colorScheme.primary, Theme.of(context).colorScheme.primary.withValues(alpha: 0.8)])),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [
+            Theme.of(context).colorScheme.primary,
+            Theme.of(context).colorScheme.primary.withValues(alpha: 0.8),
+          ],
+        ),
+      ),
       child: BlocBuilder<UserBloc, UserState>(
         builder: (context, state) {
           String userName = AppLocalizations.of(context)!.appTitle;
@@ -423,8 +514,14 @@ final GlobalKey<ScaffoldState> _scaffoldGlobalKey = GlobalKey();
                     errorBuilder: (context, error, stackTrace) {
                       return CircleAvatar(
                         radius: 30,
-                        backgroundColor: Theme.of(context).colorScheme.primaryContainer,
-                        child: Icon(Icons.person, size: 40, color: Theme.of(context).colorScheme.onPrimary),
+                        backgroundColor: Theme.of(
+                          context,
+                        ).colorScheme.primaryContainer,
+                        child: Icon(
+                          Icons.person,
+                          size: 40,
+                          color: Theme.of(context).colorScheme.onPrimary,
+                        ),
                       );
                     },
                   ),
@@ -432,15 +529,29 @@ final GlobalKey<ScaffoldState> _scaffoldGlobalKey = GlobalKey();
               else
                 CircleAvatar(
                   radius: 30,
-                  backgroundColor: Theme.of(context).colorScheme.primaryContainer,
-                  child: Icon(Icons.person, size: 40, color: Theme.of(context).colorScheme.onPrimary),
+                  backgroundColor: Theme.of(
+                    context,
+                  ).colorScheme.primaryContainer,
+                  child: Icon(
+                    Icons.person,
+                    size: 40,
+                    color: Theme.of(context).colorScheme.onPrimary,
+                  ),
                 ),
               const SizedBox(height: 12),
               Text(
                 userName,
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
-              Text(AppLocalizations.of(context)!.splashTagline, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Colors.white.withValues(alpha: 0.8))),
+              Text(
+                AppLocalizations.of(context)!.splashTagline,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: Colors.white.withValues(alpha: 0.8),
+                ),
+              ),
             ],
           );
         },
@@ -451,21 +562,61 @@ final GlobalKey<ScaffoldState> _scaffoldGlobalKey = GlobalKey();
   Widget _buildDrawerItems() {
     return Column(
       children: [
-        _buildDrawerItem(icon: Icons.home, title: AppLocalizations.of(context)!.homeScreenTitle, isSelected: _selectedIndex == 0, onTap: () => _onItemTapped(0)),
-        _buildDrawerItem(icon: Icons.bar_chart, title: AppLocalizations.of(context)!.progressSaved, isSelected: _selectedIndex == 1, onTap: () => _onItemTapped(1)),
-        _buildDrawerItem(icon: Icons.timer, title: AppLocalizations.of(context)!.pomodoroSection, isSelected: _selectedIndex == 2, onTap: () => _onItemTapped(2)),
-        _buildDrawerItem(icon: Icons.folder, title: AppLocalizations.of(context)!.allCategories, isSelected: _selectedIndex == 3, onTap: () => _onItemTapped(3)),
-        _buildDrawerItem(icon: Icons.mood, title: AppLocalizations.of(context)!.moodTracking, isSelected: _selectedIndex == 4, onTap: () => _onItemTapped(4)),
+        _buildDrawerItem(
+          icon: Icons.home,
+          title: AppLocalizations.of(context)!.homeScreenTitle,
+          isSelected: _selectedIndex == 0,
+          onTap: () => _onItemTapped(0),
+        ),
+        _buildDrawerItem(
+          icon: Icons.bar_chart,
+          title: AppLocalizations.of(context)!.progressSaved,
+          isSelected: _selectedIndex == 1,
+          onTap: () => _onItemTapped(1),
+        ),
+        _buildDrawerItem(
+          icon: Icons.timer,
+          title: AppLocalizations.of(context)!.pomodoroSection,
+          isSelected: _selectedIndex == 2,
+          onTap: () => _onItemTapped(2),
+        ),
+        _buildDrawerItem(
+          icon: Icons.folder,
+          title: AppLocalizations.of(context)!.allCategories,
+          isSelected: _selectedIndex == 3,
+          onTap: () => _onItemTapped(3),
+        ),
+        _buildDrawerItem(
+          icon: Icons.mood,
+          title: AppLocalizations.of(context)!.moodTracking,
+          isSelected: _selectedIndex == 4,
+          onTap: () => _onItemTapped(4),
+        ),
       ],
     );
   }
 
-  Widget _buildDrawerItem({required IconData icon, required String title, required bool isSelected, required VoidCallback onTap}) {
+  Widget _buildDrawerItem({
+    required IconData icon,
+    required String title,
+    required bool isSelected,
+    required VoidCallback onTap,
+  }) {
     return ListTile(
-      leading: Icon(icon, color: isSelected ? Theme.of(context).colorScheme.primary : Theme.of(context).colorScheme.onSurface),
+      leading: Icon(
+        icon,
+        color: isSelected
+            ? Theme.of(context).colorScheme.primary
+            : Theme.of(context).colorScheme.onSurface,
+      ),
       title: Text(
         title,
-        style: TextStyle(color: isSelected ? Theme.of(context).colorScheme.primary : Theme.of(context).colorScheme.onSurface, fontWeight: isSelected ? FontWeight.bold : FontWeight.normal),
+        style: TextStyle(
+          color: isSelected
+              ? Theme.of(context).colorScheme.primary
+              : Theme.of(context).colorScheme.onSurface,
+          fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+        ),
       ),
       selected: isSelected,
       onTap: () {
@@ -487,10 +638,18 @@ final GlobalKey<ScaffoldState> _scaffoldGlobalKey = GlobalKey();
                 onTap: () {
                   // Track admin panel access
                   final analytics = context.read<AnalyticsService>();
-                  analytics.logCustomEvent(name: 'admin_panel_opened', parameters: {'user_id': userState.user.id});
+                  analytics.logCustomEvent(
+                    name: 'admin_panel_opened',
+                    parameters: {'user_id': userState.user.id},
+                  );
 
                   Navigator.pop(context);
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => const AdminPanelScreen()));
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const AdminPanelScreen(),
+                    ),
+                  );
                 },
               );
             }
@@ -502,7 +661,10 @@ final GlobalKey<ScaffoldState> _scaffoldGlobalKey = GlobalKey();
           title: Text(AppLocalizations.of(context)!.ambientMode),
           onTap: () {
             Navigator.pop(context);
-            Navigator.push(context, MaterialPageRoute(builder: (context) => const AmbientScreen()));
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const AmbientScreen()),
+            );
           },
         ),
         ListTile(
@@ -510,7 +672,10 @@ final GlobalKey<ScaffoldState> _scaffoldGlobalKey = GlobalKey();
           title: Text(AppLocalizations.of(context)!.emergency),
           onTap: () {
             Navigator.pop(context);
-            Navigator.push(context, MaterialPageRoute(builder: (context) => const EmergencyScreen()));
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const EmergencyScreen()),
+            );
           },
         ),
         /*  ListTile(
@@ -526,7 +691,12 @@ final GlobalKey<ScaffoldState> _scaffoldGlobalKey = GlobalKey();
           title: Text(AppLocalizations.of(context)!.recurringTasksManager),
           onTap: () {
             Navigator.pop(context);
-            Navigator.push(context, MaterialPageRoute(builder: (context) => const RecurringTasksScreen()));
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const RecurringTasksScreen(),
+              ),
+            );
           },
         ),
         ListTile(
@@ -534,15 +704,25 @@ final GlobalKey<ScaffoldState> _scaffoldGlobalKey = GlobalKey();
           title: Text(AppLocalizations.of(context)!.settingsScreenTitle),
           onTap: () {
             Navigator.pop(context);
-            Navigator.push(context, MaterialPageRoute(builder: (context) => const SettingsScreen()));
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const SettingsScreen()),
+            );
           },
         ),
         ListTile(
           leading: Icon(Icons.logout, color: Colors.red),
-          title: Text(AppLocalizations.of(context)!.signOut, style: const TextStyle(color: Colors.red)),
+          title: Text(
+            AppLocalizations.of(context)!.signOut,
+            style: const TextStyle(color: Colors.red),
+          ),
           onTap: () {
             context.read<AuthBloc>().add(AuthSignOutRequested());
-            Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => const SplashScreen()), (route) => false);
+            Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(builder: (context) => const SplashScreen()),
+              (route) => false,
+            );
           },
         ),
       ],
@@ -550,7 +730,12 @@ final GlobalKey<ScaffoldState> _scaffoldGlobalKey = GlobalKey();
   }
 
   Widget _buildBody() {
-    return RefreshIndicator(onRefresh: _onRefresh, child: _isRefreshing && !_isConnected ? _buildOfflineView() : _screens[_selectedIndex]);
+    return RefreshIndicator(
+      onRefresh: _onRefresh,
+      child: _isRefreshing && !_isConnected
+          ? _buildOfflineView()
+          : _screens[_selectedIndex],
+    );
   }
 
   Widget _buildOfflineView() {
@@ -560,14 +745,25 @@ final GlobalKey<ScaffoldState> _scaffoldGlobalKey = GlobalKey();
           padding: const EdgeInsets.all(24),
           child: Column(
             children: [
-              Icon(Icons.wifi_off, size: 64, color: Theme.of(context).colorScheme.error),
+              Icon(
+                Icons.wifi_off,
+                size: 64,
+                color: Theme.of(context).colorScheme.error,
+              ),
               const SizedBox(height: 16),
-              Text(AppLocalizations.of(context)!.noInternetConnection, style: Theme.of(context).textTheme.headlineSmall),
+              Text(
+                AppLocalizations.of(context)!.noInternetConnection,
+                style: Theme.of(context).textTheme.headlineSmall,
+              ),
               const SizedBox(height: 8),
               Text(
                 AppLocalizations.of(context)!.pullToRefresh,
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6)),
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: Theme.of(
+                    context,
+                  ).colorScheme.onSurface.withValues(alpha: 0.6),
+                ),
               ),
             ],
           ),
@@ -584,11 +780,26 @@ final GlobalKey<ScaffoldState> _scaffoldGlobalKey = GlobalKey();
       unselectedItemColor: Theme.of(context).colorScheme.onSurfaceVariant,
       type: BottomNavigationBarType.shifting,
       items: [
-        BottomNavigationBarItem(icon: const Icon(Icons.home), label: AppLocalizations.of(context)?.homeScreenTitle ?? 'Home'),
-        BottomNavigationBarItem(icon: const Icon(Icons.bar_chart), label: AppLocalizations.of(context)?.progressSaved ?? 'Progress'),
-        BottomNavigationBarItem(icon: const Icon(Icons.timer), label: AppLocalizations.of(context)?.pomodoroSection ?? 'Pomodoro'),
-        BottomNavigationBarItem(icon: const Icon(Icons.folder), label: AppLocalizations.of(context)?.allCategories ?? 'Categories'),
-        BottomNavigationBarItem(icon: const Icon(Icons.mood), label: AppLocalizations.of(context)?.moodTracking ?? 'Mood'),
+        BottomNavigationBarItem(
+          icon: const Icon(Icons.home),
+          label: AppLocalizations.of(context)?.homeScreenTitle ?? 'Home',
+        ),
+        BottomNavigationBarItem(
+          icon: const Icon(Icons.bar_chart),
+          label: AppLocalizations.of(context)?.progressSaved ?? 'Progress',
+        ),
+        BottomNavigationBarItem(
+          icon: const Icon(Icons.timer),
+          label: AppLocalizations.of(context)?.pomodoroSection ?? 'Pomodoro',
+        ),
+        BottomNavigationBarItem(
+          icon: const Icon(Icons.folder),
+          label: AppLocalizations.of(context)?.allCategories ?? 'Categories',
+        ),
+        BottomNavigationBarItem(
+          icon: const Icon(Icons.mood),
+          label: AppLocalizations.of(context)?.moodTracking ?? 'Mood',
+        ),
       ],
     );
   }
@@ -597,24 +808,57 @@ final GlobalKey<ScaffoldState> _scaffoldGlobalKey = GlobalKey();
     return Container(
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.surface,
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 8, offset: const Offset(0, -2))],
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.1),
+            blurRadius: 8,
+            offset: const Offset(0, -2),
+          ),
+        ],
       ),
       child: SafeArea(
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
-            _buildNavItem(0, Icons.home, AppLocalizations.of(context)?.homeScreenTitle ?? 'Home'),
-            _buildNavItem(1, Icons.bar_chart, AppLocalizations.of(context)?.progressSaved ?? 'Progress'),
-            _buildNavItem(2, Icons.timer, AppLocalizations.of(context)?.pomodoroSection ?? 'Pomodoro', key: _pomodoroKey),
-            _buildNavItem(3, Icons.folder, AppLocalizations.of(context)?.allCategories ?? 'Categories'),
-            _buildNavItem(4, Icons.mood, AppLocalizations.of(context)?.moodTracking ?? 'Mood', key: _moodTrackingKey),
+            _buildNavItem(
+              0,
+              Icons.home,
+              AppLocalizations.of(context)?.homeScreenTitle ?? 'Home',
+            ),
+            _buildNavItem(
+              1,
+              Icons.bar_chart,
+              AppLocalizations.of(context)?.progressSaved ?? 'Progress',
+            ),
+            _buildNavItem(
+              2,
+              Icons.timer,
+              AppLocalizations.of(context)?.pomodoroSection ?? 'Pomodoro',
+              key: _pomodoroKey,
+            ),
+            _buildNavItem(
+              3,
+              Icons.folder,
+              AppLocalizations.of(context)?.allCategories ?? 'Categories',
+            ),
+            _buildNavItem(
+              4,
+              Icons.mood,
+              AppLocalizations.of(context)?.moodTracking ?? 'Mood',
+              key: _moodTrackingKey,
+            ),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildNavItem(int index, IconData icon, String label, {GlobalKey? key}) {
+  Widget _buildNavItem(
+    int index,
+    IconData icon,
+    String label, {
+    GlobalKey? key,
+  }) {
     final isSelected = _selectedIndex == index;
     return Expanded(
       child: GestureDetector(
@@ -625,11 +869,23 @@ final GlobalKey<ScaffoldState> _scaffoldGlobalKey = GlobalKey();
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, color: isSelected ? Theme.of(context).colorScheme.primary : Theme.of(context).colorScheme.onSurfaceVariant, size: 24),
+              Icon(
+                icon,
+                color: isSelected
+                    ? Theme.of(context).colorScheme.primary
+                    : Theme.of(context).colorScheme.onSurfaceVariant,
+                size: 24,
+              ),
               const SizedBox(height: 4),
               Text(
                 label,
-                style: TextStyle(color: isSelected ? Theme.of(context).colorScheme.primary : Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 12, fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal),
+                style: TextStyle(
+                  color: isSelected
+                      ? Theme.of(context).colorScheme.primary
+                      : Theme.of(context).colorScheme.onSurfaceVariant,
+                  fontSize: 12,
+                  fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
+                ),
                 textAlign: TextAlign.center,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -649,9 +905,24 @@ final GlobalKey<ScaffoldState> _scaffoldGlobalKey = GlobalKey();
       child: Container(
         key: _addTaskKey,
         decoration: BoxDecoration(
-          gradient: LinearGradient(colors: [Theme.of(context).colorScheme.primary, Theme.of(context).colorScheme.primaryContainer], begin: Alignment.topLeft, end: Alignment.bottomRight),
+          gradient: LinearGradient(
+            colors: [
+              Theme.of(context).colorScheme.primary,
+              Theme.of(context).colorScheme.primaryContainer,
+            ],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
           shape: BoxShape.circle,
-          boxShadow: [BoxShadow(color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.3), blurRadius: 12, offset: const Offset(0, 6))],
+          boxShadow: [
+            BoxShadow(
+              color: Theme.of(
+                context,
+              ).colorScheme.primary.withValues(alpha: 0.3),
+              blurRadius: 12,
+              offset: const Offset(0, 6),
+            ),
+          ],
         ),
         child: FloatingActionButton(
           onPressed: _showAddTaskDialog,
@@ -662,8 +933,14 @@ final GlobalKey<ScaffoldState> _scaffoldGlobalKey = GlobalKey();
       ),
     );
   }
- 
-  List<Widget> get _screens => [HomeScreenRedesigned(scaffoldGlobalKey: _scaffoldGlobalKey), const ProgressScreen(), const PomodoroScreen(), const CategoryScreen(), const MoodScreen()];
+
+  List<Widget> get _screens => [
+    HomeScreenRedesigned(scaffoldGlobalKey: _scaffoldGlobalKey),
+    const ProgressScreen(),
+    const PomodoroScreen(),
+    const CategoryScreen(),
+    const MoodScreen(),
+  ];
 }
 
 late final GlobalKey<ScaffoldState> _scaffoldGlobleKey = GlobalKey();
@@ -703,7 +980,15 @@ class TaskListSection extends StatelessWidget {
     }
 
     final l10n = AppLocalizations.of(context)!;
-    final groupOrder = ['Overdue', 'Today', 'Tomorrow', 'This Week', 'Later', 'No Date', 'Completed'];
+    final groupOrder = [
+      'Overdue',
+      'Today',
+      'Tomorrow',
+      'This Week',
+      'Later',
+      'No Date',
+      'Completed',
+    ];
     final groupTitles = {
       'Overdue': l10n.overdueTasks,
       'Today': l10n.todayTasks,
@@ -726,9 +1011,13 @@ class TaskListSection extends StatelessWidget {
     return ListView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      itemCount: groupOrder.where((k) => groups.containsKey(k) && groups[k]!.isNotEmpty).length,
+      itemCount: groupOrder
+          .where((k) => groups.containsKey(k) && groups[k]!.isNotEmpty)
+          .length,
       itemBuilder: (context, groupIndex) {
-        final key = groupOrder.where((k) => groups.containsKey(k) && groups[k]!.isNotEmpty).elementAt(groupIndex);
+        final key = groupOrder
+            .where((k) => groups.containsKey(k) && groups[k]!.isNotEmpty)
+            .elementAt(groupIndex);
         final tasksInGroup = groups[key]!;
 
         return Column(
@@ -740,14 +1029,25 @@ class TaskListSection extends StatelessWidget {
               decoration: BoxDecoration(
                 color: Theme.of(context).colorScheme.surface,
                 borderRadius: BorderRadius.circular(12),
-                boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 4, offset: const Offset(0, 2))],
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.1),
+                    blurRadius: 4,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
               ),
               child: Row(
                 children: [
                   Icon(_getGroupIcon(key), color: _getGroupColor(context, key)),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: Text(groupTitles[key] ?? key, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+                    child: Text(
+                      groupTitles[key] ?? key,
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -779,11 +1079,27 @@ class TaskListSection extends StatelessWidget {
                               onToggle: task.subtasks.isEmpty
                                   ? () => onTaskToggle(task.id)
                                   : () async {
-                                      await Navigator.push(context, MaterialPageRoute(builder: (context) => TaskDetailsScreen(taskId: task.id)));
-                                      context.read<TaskListBloc>().add(LoadTasks());
+                                      await Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) =>
+                                              TaskDetailsScreen(
+                                                taskId: task.id,
+                                              ),
+                                        ),
+                                      );
+                                      context.read<TaskListBloc>().add(
+                                        LoadTasks(),
+                                      );
                                     },
                               onLongTap: () async {
-                                await Navigator.push(context, MaterialPageRoute(builder: (context) => TaskDetailsScreen(taskId: task.id)));
+                                await Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) =>
+                                        TaskDetailsScreen(taskId: task.id),
+                                  ),
+                                );
                                 context.read<TaskListBloc>().add(LoadTasks());
                               },
                             ),
@@ -803,7 +1119,9 @@ class TaskListSection extends StatelessWidget {
 
   Map<String, List<Task>> _applyFilters(List<Task> tasks) {
     // Filter tasks by category
-    var filteredTasks = selectedCategoryId == null ? tasks : tasks.where((task) => task.categoryId == selectedCategoryId).toList();
+    var filteredTasks = selectedCategoryId == null
+        ? tasks
+        : tasks.where((task) => task.categoryId == selectedCategoryId).toList();
 
     // Apply search filter
     if (searchQuery.isNotEmpty) {
@@ -811,18 +1129,23 @@ class TaskListSection extends StatelessWidget {
       filteredTasks = filteredTasks.where((task) {
         final titleLower = task.title.toLowerCase();
         final descLower = task.description?.toLowerCase() ?? '';
-        return titleLower.contains(queryLower) || descLower.contains(queryLower);
+        return titleLower.contains(queryLower) ||
+            descLower.contains(queryLower);
       }).toList();
     }
 
     // Apply priority filter
     if (filterPriority != null) {
-      filteredTasks = filteredTasks.where((task) => task.priority == filterPriority).toList();
+      filteredTasks = filteredTasks
+          .where((task) => task.priority == filterPriority)
+          .toList();
     }
 
     // Apply completion filter
     if (filterCompleted != null) {
-      filteredTasks = filteredTasks.where((task) => task.isCompleted == filterCompleted).toList();
+      filteredTasks = filteredTasks
+          .where((task) => task.isCompleted == filterCompleted)
+          .toList();
     }
 
     // Group tasks by due date categories
@@ -910,7 +1233,14 @@ class FilterDialog extends StatefulWidget {
   final Function(bool?) onCompletedChanged;
   final VoidCallback onClear;
 
-  const FilterDialog({super.key, this.initialPriority, this.initialCompleted, required this.onPriorityChanged, required this.onCompletedChanged, required this.onClear});
+  const FilterDialog({
+    super.key,
+    this.initialPriority,
+    this.initialCompleted,
+    required this.onPriorityChanged,
+    required this.onCompletedChanged,
+    required this.onClear,
+  });
 
   @override
   State<FilterDialog> createState() => _FilterDialogState();
@@ -930,17 +1260,27 @@ class _FilterDialogState extends State<FilterDialog> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.of(context).viewInsets.bottom,
+      ),
       child: Wrap(
         children: [
-          ListTile(title: Text(AppLocalizations.of(context)!.filterTasksTitle, style: Theme.of(context).textTheme.titleLarge)),
+          ListTile(
+            title: Text(
+              AppLocalizations.of(context)!.filterTasksTitle,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+          ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(AppLocalizations.of(context)!.priorityLabel, style: Theme.of(context).textTheme.titleMedium),
+                Text(
+                  AppLocalizations.of(context)!.priorityLabel,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 8,
@@ -954,7 +1294,9 @@ class _FilterDialogState extends State<FilterDialog> {
                       },
                     ),
                     ChoiceChip(
-                      label: Text(AppLocalizations.of(context)!.highPriorityLabel),
+                      label: Text(
+                        AppLocalizations.of(context)!.highPriorityLabel,
+                      ),
                       selected: _selectedPriority == TaskPriority.high,
                       onSelected: (selected) {
                         setState(() => _selectedPriority = TaskPriority.high);
@@ -962,7 +1304,9 @@ class _FilterDialogState extends State<FilterDialog> {
                       },
                     ),
                     ChoiceChip(
-                      label: Text(AppLocalizations.of(context)!.mediumPriorityLabel),
+                      label: Text(
+                        AppLocalizations.of(context)!.mediumPriorityLabel,
+                      ),
                       selected: _selectedPriority == TaskPriority.medium,
                       onSelected: (selected) {
                         setState(() => _selectedPriority = TaskPriority.medium);
@@ -970,7 +1314,9 @@ class _FilterDialogState extends State<FilterDialog> {
                       },
                     ),
                     ChoiceChip(
-                      label: Text(AppLocalizations.of(context)!.lowPriorityLabel),
+                      label: Text(
+                        AppLocalizations.of(context)!.lowPriorityLabel,
+                      ),
                       selected: _selectedPriority == TaskPriority.low,
                       onSelected: (selected) {
                         setState(() => _selectedPriority = TaskPriority.low);
@@ -980,7 +1326,10 @@ class _FilterDialogState extends State<FilterDialog> {
                   ],
                 ),
                 const SizedBox(height: 16),
-                Text(AppLocalizations.of(context)!.statusLabel, style: Theme.of(context).textTheme.titleMedium),
+                Text(
+                  AppLocalizations.of(context)!.statusLabel,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 8,
@@ -994,7 +1343,9 @@ class _FilterDialogState extends State<FilterDialog> {
                       },
                     ),
                     ChoiceChip(
-                      label: Text(AppLocalizations.of(context)!.incompleteLabel),
+                      label: Text(
+                        AppLocalizations.of(context)!.incompleteLabel,
+                      ),
                       selected: _selectedCompleted == false,
                       onSelected: (selected) {
                         setState(() => _selectedCompleted = false);
@@ -1017,7 +1368,10 @@ class _FilterDialogState extends State<FilterDialog> {
           OverflowBar(
             alignment: MainAxisAlignment.end,
             children: [
-              TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(AppLocalizations.of(context)!.cancelButton)),
+              TextButton(
+                onPressed: () => Navigator.of(context).pop(),
+                child: Text(AppLocalizations.of(context)!.cancelButton),
+              ),
               TextButton(
                 onPressed: () {
                   widget.onClear();
@@ -1028,7 +1382,10 @@ class _FilterDialogState extends State<FilterDialog> {
                 },
                 child: Text(AppLocalizations.of(context)!.clearAllButton),
               ),
-              ElevatedButton(onPressed: () => Navigator.of(context).pop(), child: Text(AppLocalizations.of(context)!.applyButton)),
+              ElevatedButton(
+                onPressed: () => Navigator.of(context).pop(),
+                child: Text(AppLocalizations.of(context)!.applyButton),
+              ),
             ],
           ),
         ],
@@ -1036,4 +1393,5 @@ class _FilterDialogState extends State<FilterDialog> {
     );
   }
 }
+
 ///Volumes/work/tazbeet/lib/ui/screens/data_management_screen.dart

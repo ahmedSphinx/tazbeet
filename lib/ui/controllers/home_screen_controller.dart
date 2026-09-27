@@ -7,11 +7,15 @@ enum TaskSortOption { dueDate, priority, title, createdDate }
 /// UI-only controller to manage Home screen selections/state
 class HomeScreenController {
   final ValueNotifier<DateTime?> selectedDate = ValueNotifier<DateTime?>(null);
-  final ValueNotifier<String?> selectedCategoryId = ValueNotifier<String?>(null);
+  final ValueNotifier<String?> selectedCategoryId = ValueNotifier<String?>(
+    null,
+  );
   final ValueNotifier<bool> showCalendar = ValueNotifier<bool>(true);
-  final ValueNotifier<TaskPriority?> filterPriority = ValueNotifier<TaskPriority?>(null);
+  final ValueNotifier<TaskPriority?> filterPriority =
+      ValueNotifier<TaskPriority?>(null);
   final ValueNotifier<String> searchQuery = ValueNotifier<String>('');
-  final ValueNotifier<TaskSortOption> sortOption = ValueNotifier<TaskSortOption>(TaskSortOption.dueDate);
+  final ValueNotifier<TaskSortOption> sortOption =
+      ValueNotifier<TaskSortOption>(TaskSortOption.dueDate);
   final ValueNotifier<bool> sortAscending = ValueNotifier<bool>(true);
   final ValueNotifier<bool> showOverdueOnly = ValueNotifier<bool>(false);
   final ValueNotifier<bool> showUndatedOnly = ValueNotifier<bool>(false);
@@ -80,7 +84,9 @@ class HomeScreenController {
         sorted.sort((a, b) => b.priority.index.compareTo(a.priority.index));
         break;
       case TaskSortOption.title:
-        sorted.sort((a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()));
+        sorted.sort(
+          (a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()),
+        );
         break;
       case TaskSortOption.createdDate:
         sorted.sort((a, b) => b.createdAt.compareTo(a.createdAt));
@@ -101,7 +107,13 @@ class HomeScreenController {
   }
 
   /// Returns true if any filter is active
-  bool get hasActiveFilters => selectedDate.value != null || selectedCategoryId.value != null || filterPriority.value != null || searchQuery.value.isNotEmpty || showOverdueOnly.value || showUndatedOnly.value;
+  bool get hasActiveFilters =>
+      selectedDate.value != null ||
+      selectedCategoryId.value != null ||
+      filterPriority.value != null ||
+      searchQuery.value.isNotEmpty ||
+      showOverdueOnly.value ||
+      showUndatedOnly.value;
 
   void dispose() {
     selectedDate.dispose();

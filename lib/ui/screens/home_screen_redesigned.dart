@@ -46,8 +46,17 @@ class _HomeScreenRedesignedState extends State<HomeScreenRedesigned> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Stack(children: [_buildBackgroundGradient(context), _buildMainContent(context)]),
-      floatingActionButton: DSEnhancedFAB(onPressed: () => _showAddTaskDialog(context), icon: Icons.add_rounded, tooltip: 'Add Task'),
+      body: Stack(
+        children: [
+          _buildBackgroundGradient(context),
+          _buildMainContent(context),
+        ],
+      ),
+      floatingActionButton: DSEnhancedFAB(
+        onPressed: () => _showAddTaskDialog(context),
+        icon: Icons.add_rounded,
+        tooltip: 'Add Task',
+      ),
     );
   }
 
@@ -62,7 +71,17 @@ class _HomeScreenRedesignedState extends State<HomeScreenRedesigned> {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: isDark ? [const Color(0xFF0F172A), const Color(0xFF1E293B), const Color(0xFF334155)] : [const Color(0xFFF8FAFC), const Color(0xFFE2E8F0), const Color(0xFFCBD5E1)],
+          colors: isDark
+              ? [
+                  const Color(0xFF0F172A),
+                  const Color(0xFF1E293B),
+                  const Color(0xFF334155),
+                ]
+              : [
+                  const Color(0xFFF8FAFC),
+                  const Color(0xFFE2E8F0),
+                  const Color(0xFFCBD5E1),
+                ],
         ),
       ),
     );
@@ -81,7 +100,9 @@ class _HomeScreenRedesignedState extends State<HomeScreenRedesigned> {
           valueListenable: _controller.showCalendar,
           builder: (context, showCalendar, _) {
             return CustomScrollView(
-              physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+              physics: const BouncingScrollPhysics(
+                parent: AlwaysScrollableScrollPhysics(),
+              ),
               slivers: [
                 // App Bar
                 _buildAppBar(context),
@@ -127,11 +148,27 @@ class _HomeScreenRedesignedState extends State<HomeScreenRedesigned> {
       snap: true,
       elevation: 0,
       backgroundColor: Colors.transparent,
-      leading: IconButton(icon: const Icon(Icons.menu_rounded), onPressed: () => widget.scaffoldGlobalKey.currentState?.openDrawer()),
-      title: Text(AppLocalizations.of(context)!.appTitle, style: DSTypography.title(context).copyWith(color: Theme.of(context).colorScheme.primary)),
+      leading: IconButton(
+        icon: const Icon(Icons.menu_rounded),
+        onPressed: () => widget.scaffoldGlobalKey.currentState?.openDrawer(),
+      ),
+      title: Text(
+        AppLocalizations.of(context)!.appTitle,
+        style: DSTypography.title(
+          context,
+        ).copyWith(color: Theme.of(context).colorScheme.primary),
+      ),
       actions: [
-        IconButton(icon: const Icon(Icons.search_rounded), onPressed: () => _showSearchDialog(context), tooltip: 'Search'),
-        IconButton(icon: const Icon(Icons.sort), onPressed: () => _showOptionsMenu(context), tooltip: 'Options'),
+        IconButton(
+          icon: const Icon(Icons.search_rounded),
+          onPressed: () => _showSearchDialog(context),
+          tooltip: 'Search',
+        ),
+        IconButton(
+          icon: const Icon(Icons.sort),
+          onPressed: () => _showOptionsMenu(context),
+          tooltip: 'Options',
+        ),
       ],
     );
   }
@@ -156,16 +193,31 @@ class _HomeScreenRedesignedState extends State<HomeScreenRedesigned> {
 
         final completedToday = state.tasks.where((task) {
           final d = task.dueDate;
-          return task.isCompleted && d != null && !d.isBefore(todayStart) && d.isBefore(todayEnd);
+          return task.isCompleted &&
+              d != null &&
+              !d.isBefore(todayStart) &&
+              d.isBefore(todayEnd);
         }).length;
 
         return RepaintBoundary(
           child: Container(
-            margin: const EdgeInsets.fromLTRB(DSSpacing.md, DSSpacing.md, DSSpacing.md, DSSpacing.sm),
+            margin: const EdgeInsets.fromLTRB(
+              DSSpacing.md,
+              DSSpacing.md,
+              DSSpacing.md,
+              DSSpacing.sm,
+            ),
             padding: const EdgeInsets.all(DSSpacing.md),
             decoration: BoxDecoration(
               gradient: LinearGradient(
-                colors: [Theme.of(context).colorScheme.primaryContainer.withValues(alpha: 0.6), Theme.of(context).colorScheme.secondaryContainer.withValues(alpha: 0.6)],
+                colors: [
+                  Theme.of(
+                    context,
+                  ).colorScheme.primaryContainer.withValues(alpha: 0.6),
+                  Theme.of(
+                    context,
+                  ).colorScheme.secondaryContainer.withValues(alpha: 0.6),
+                ],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
@@ -178,16 +230,41 @@ class _HomeScreenRedesignedState extends State<HomeScreenRedesigned> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Today', style: DSTypography.subtitle(context).copyWith(color: Theme.of(context).colorScheme.onPrimaryContainer)),
+                      Text(
+                        'Today',
+                        style: DSTypography.subtitle(context).copyWith(
+                          color: Theme.of(
+                            context,
+                          ).colorScheme.onPrimaryContainer,
+                        ),
+                      ),
                       const SizedBox(height: DSSpacing.xs),
-                      Text('$completedToday / $todayTasks completed tasks', style: DSTypography.body(context).copyWith(color: Theme.of(context).colorScheme.onPrimaryContainer)),
+                      Text(
+                        '$completedToday / $todayTasks completed tasks',
+                        style: DSTypography.body(context).copyWith(
+                          color: Theme.of(
+                            context,
+                          ).colorScheme.onPrimaryContainer,
+                        ),
+                      ),
                     ],
                   ),
                 ),
                 Container(
                   padding: const EdgeInsets.all(DSSpacing.sm),
-                  decoration: BoxDecoration(color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.15), shape: BoxShape.circle),
-                  child: Icon(todayTasks > 0 && completedToday == todayTasks ? Icons.check_circle_rounded : Icons.today_rounded, size: 28, color: Theme.of(context).colorScheme.primary),
+                  decoration: BoxDecoration(
+                    color: Theme.of(
+                      context,
+                    ).colorScheme.primary.withValues(alpha: 0.15),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    todayTasks > 0 && completedToday == todayTasks
+                        ? Icons.check_circle_rounded
+                        : Icons.today_rounded,
+                    size: 28,
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
                 ),
               ],
             ),
@@ -216,17 +293,29 @@ class _HomeScreenRedesignedState extends State<HomeScreenRedesigned> {
               children: [
                 // Header
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(DSSpacing.md, DSSpacing.md, DSSpacing.sm, DSSpacing.sm),
+                  padding: const EdgeInsets.fromLTRB(
+                    DSSpacing.md,
+                    DSSpacing.md,
+                    DSSpacing.sm,
+                    DSSpacing.sm,
+                  ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Row(
                         children: [
-                          Icon(Icons.filter_list_rounded, size: 18, color: Theme.of(context).colorScheme.primary),
+                          Icon(
+                            Icons.filter_list_rounded,
+                            size: 18,
+                            color: Theme.of(context).colorScheme.primary,
+                          ),
                           const SizedBox(width: DSSpacing.sm),
                           Text(
                             'Category',
-                            style: DSTypography.label(context).copyWith(fontWeight: FontWeight.w600, color: DSColors.getOnSurfaceColor(context)),
+                            style: DSTypography.label(context).copyWith(
+                              fontWeight: FontWeight.w600,
+                              color: DSColors.getOnSurfaceColor(context),
+                            ),
                           ),
                         ],
                       ),
@@ -238,7 +327,10 @@ class _HomeScreenRedesignedState extends State<HomeScreenRedesigned> {
                   height: 56,
                   child: ListView(
                     scrollDirection: Axis.horizontal,
-                    padding: const EdgeInsets.symmetric(horizontal: DSSpacing.md, vertical: DSSpacing.sm),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: DSSpacing.md,
+                      vertical: DSSpacing.sm,
+                    ),
                     children: [
                       DSCategoryChip(
                         id: null,
@@ -249,7 +341,14 @@ class _HomeScreenRedesignedState extends State<HomeScreenRedesigned> {
                         onTap: () => _controller.setCategory(null),
                       ),
                       ...state.categories.map(
-                        (c) => DSCategoryChip(id: c.id, label: c.name, icon: Icons.folder_rounded, color: c.color, isSelected: selectedCategoryId == c.id, onTap: () => _controller.setCategory(c.id)),
+                        (c) => DSCategoryChip(
+                          id: c.id,
+                          label: c.name,
+                          icon: Icons.folder_rounded,
+                          color: c.color,
+                          isSelected: selectedCategoryId == c.id,
+                          onTap: () => _controller.setCategory(c.id),
+                        ),
                       ),
                     ],
                   ),
@@ -269,7 +368,10 @@ class _HomeScreenRedesignedState extends State<HomeScreenRedesigned> {
   Widget _buildQuickStats(BuildContext context) {
     return RepaintBoundary(
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: DSSpacing.md, vertical: DSSpacing.sm),
+        padding: const EdgeInsets.symmetric(
+          horizontal: DSSpacing.md,
+          vertical: DSSpacing.sm,
+        ),
         child: BlocBuilder<TaskListBloc, TaskListState>(
           builder: (context, state) {
             if (state is! TaskListLoaded) {
@@ -277,11 +379,22 @@ class _HomeScreenRedesignedState extends State<HomeScreenRedesigned> {
             }
 
             final now = DateTime.now();
-            final overdueCount = state.tasks.where((t) => !t.isCompleted && t.dueDate != null && t.dueDate!.isBefore(now)).length;
+            final overdueCount = state.tasks
+                .where(
+                  (t) =>
+                      !t.isCompleted &&
+                      t.dueDate != null &&
+                      t.dueDate!.isBefore(now),
+                )
+                .length;
 
-            final highPriorityCount = state.tasks.where((t) => !t.isCompleted && t.priority == TaskPriority.high).length;
+            final highPriorityCount = state.tasks
+                .where((t) => !t.isCompleted && t.priority == TaskPriority.high)
+                .length;
 
-            final undatedCount = state.tasks.where((t) => t.dueDate == null).length;
+            final undatedCount = state.tasks
+                .where((t) => t.dueDate == null)
+                .length;
 
             return LayoutBuilder(
               builder: (context, constraints) {
@@ -305,8 +418,11 @@ class _HomeScreenRedesignedState extends State<HomeScreenRedesigned> {
                               value: '$highPriorityCount',
                               label: 'High Priority',
                               color: DSColors.getHighPriorityColor(context),
-                              onTap: () => _controller.setPriorityFilter(TaskPriority.high),
-                              semanticLabel: 'High priority tasks: $highPriorityCount',
+                              onTap: () => _controller.setPriorityFilter(
+                                TaskPriority.high,
+                              ),
+                              semanticLabel:
+                                  'High priority tasks: $highPriorityCount',
                             ),
                           ),
                           const SizedBox(width: DSSpacing.sm),
@@ -328,7 +444,13 @@ class _HomeScreenRedesignedState extends State<HomeScreenRedesigned> {
                   return Row(
                     children: [
                       Expanded(
-                        child: DSStatCard(icon: Icons.warning_amber_rounded, value: '$overdueCount', label: 'Overdue', color: DSColors.getOverdueColor(context), onTap: () => _controller.setOverdueFilter()),
+                        child: DSStatCard(
+                          icon: Icons.warning_amber_rounded,
+                          value: '$overdueCount',
+                          label: 'Overdue',
+                          color: DSColors.getOverdueColor(context),
+                          onTap: () => _controller.setOverdueFilter(),
+                        ),
                       ),
                       const SizedBox(width: DSSpacing.sm),
                       Expanded(
@@ -337,12 +459,19 @@ class _HomeScreenRedesignedState extends State<HomeScreenRedesigned> {
                           value: '$highPriorityCount',
                           label: 'High Priority',
                           color: DSColors.getHighPriorityColor(context),
-                          onTap: () => _controller.setPriorityFilter(TaskPriority.high),
+                          onTap: () =>
+                              _controller.setPriorityFilter(TaskPriority.high),
                         ),
                       ),
                       const SizedBox(width: DSSpacing.sm),
                       Expanded(
-                        child: DSStatCard(icon: Icons.event_busy_rounded, value: '$undatedCount', label: 'No Due Date', color: DSColors.getUndatedColor(context), onTap: () => _controller.setUndatedFilter()),
+                        child: DSStatCard(
+                          icon: Icons.event_busy_rounded,
+                          value: '$undatedCount',
+                          label: 'No Due Date',
+                          color: DSColors.getUndatedColor(context),
+                          onTap: () => _controller.setUndatedFilter(),
+                        ),
                       ),
                     ],
                   );
@@ -371,20 +500,37 @@ class _HomeScreenRedesignedState extends State<HomeScreenRedesigned> {
             }
 
             return Padding(
-              padding: const EdgeInsets.symmetric(horizontal: DSSpacing.md, vertical: DSSpacing.sm),
+              padding: const EdgeInsets.symmetric(
+                horizontal: DSSpacing.md,
+                vertical: DSSpacing.sm,
+              ),
               child: Wrap(
                 spacing: DSSpacing.sm,
                 runSpacing: DSSpacing.sm,
                 children: [
-                  if (selectedDate != null) Chip(label: Text('${selectedDate.month}/${selectedDate.day}/${selectedDate.year}'), onDeleted: () => _controller.clearDate(), deleteIcon: const Icon(Icons.close, size: 18)),
+                  if (selectedDate != null)
+                    Chip(
+                      label: Text(
+                        '${selectedDate.month}/${selectedDate.day}/${selectedDate.year}',
+                      ),
+                      onDeleted: () => _controller.clearDate(),
+                      deleteIcon: const Icon(Icons.close, size: 18),
+                    ),
                   if (selectedCategoryId != null)
                     BlocBuilder<CategoryBloc, CategoryState>(
                       builder: (context, state) {
                         if (state is! CategoryLoaded) {
                           return const SizedBox.shrink();
                         }
-                        final category = state.categories.firstWhere((c) => c.id == selectedCategoryId);
-                        return Chip(label: Text(category.name), avatar: const Icon(Icons.folder, size: 16), onDeleted: () => _controller.setCategory(null), deleteIcon: const Icon(Icons.close, size: 18));
+                        final category = state.categories.firstWhere(
+                          (c) => c.id == selectedCategoryId,
+                        );
+                        return Chip(
+                          label: Text(category.name),
+                          avatar: const Icon(Icons.folder, size: 16),
+                          onDeleted: () => _controller.setCategory(null),
+                          deleteIcon: const Icon(Icons.close, size: 18),
+                        );
                       },
                     ),
                 ],
@@ -408,7 +554,11 @@ class _HomeScreenRedesignedState extends State<HomeScreenRedesigned> {
           taskCount = state.tasks.where((t) => !t.isCompleted).length;
         }
 
-        return DSSectionHeader(title: 'Tasks', icon: Icons.task_alt_rounded, badge: '$taskCount');
+        return DSSectionHeader(
+          title: 'Tasks',
+          icon: Icons.task_alt_rounded,
+          badge: '$taskCount',
+        );
       },
     );
   }
@@ -430,20 +580,30 @@ class _HomeScreenRedesignedState extends State<HomeScreenRedesigned> {
                 return BlocBuilder<TaskListBloc, TaskListState>(
                   builder: (context, state) {
                     if (state is TaskListLoading) {
-                      return const SliverFillRemaining(child: Center(child: CircularProgressIndicator()));
+                      return const SliverFillRemaining(
+                        child: Center(child: CircularProgressIndicator()),
+                      );
                     }
 
                     if (state is TaskListLoaded) {
-                      var tasks = state.tasks.where((t) => t.dueDate != null && !t.isCompleted).toList();
+                      var tasks = state.tasks
+                          .where((t) => t.dueDate != null && !t.isCompleted)
+                          .toList();
 
                       // Apply category filter
                       if (selectedCategoryId != null) {
-                        tasks = tasks.where((t) => t.categoryId == selectedCategoryId).toList();
+                        tasks = tasks
+                            .where((t) => t.categoryId == selectedCategoryId)
+                            .toList();
                       }
 
                       // Apply date filter
                       if (selectedDate != null) {
-                        final start = DateTime(selectedDate.year, selectedDate.month, selectedDate.day);
+                        final start = DateTime(
+                          selectedDate.year,
+                          selectedDate.month,
+                          selectedDate.day,
+                        );
                         final end = start.add(const Duration(days: 1));
                         tasks = tasks.where((t) {
                           final d = t.dueDate!;
@@ -455,7 +615,9 @@ class _HomeScreenRedesignedState extends State<HomeScreenRedesigned> {
                       if (searchQuery.isNotEmpty) {
                         final query = searchQuery.toLowerCase();
                         tasks = tasks.where((t) {
-                          return t.title.toLowerCase().contains(query) || (t.description?.toLowerCase().contains(query) ?? false);
+                          return t.title.toLowerCase().contains(query) ||
+                              (t.description?.toLowerCase().contains(query) ??
+                                  false);
                         }).toList();
                       }
 
@@ -466,10 +628,18 @@ class _HomeScreenRedesignedState extends State<HomeScreenRedesigned> {
                         return SliverFillRemaining(
                           child: DSEmptyState(
                             icon: Icons.task_alt_rounded,
-                            title: searchQuery.isNotEmpty ? 'No matching tasks' : 'No tasks',
-                            message: searchQuery.isNotEmpty ? 'Try a different search term' : 'Add a task to get started',
-                            actionLabel: searchQuery.isNotEmpty ? null : 'Add Task',
-                            onAction: searchQuery.isNotEmpty ? null : () => _showAddTaskDialog(context),
+                            title: searchQuery.isNotEmpty
+                                ? 'No matching tasks'
+                                : 'No tasks',
+                            message: searchQuery.isNotEmpty
+                                ? 'Try a different search term'
+                                : 'Add a task to get started',
+                            actionLabel: searchQuery.isNotEmpty
+                                ? null
+                                : 'Add Task',
+                            onAction: searchQuery.isNotEmpty
+                                ? null
+                                : () => _showAddTaskDialog(context),
                           ),
                         );
                       }
@@ -480,17 +650,23 @@ class _HomeScreenRedesignedState extends State<HomeScreenRedesigned> {
                           return RepaintBoundary(
                             child: DSTaskCard(
                               task: task,
-                              onTap: () => _navigateToTaskDetails(context, task),
-                              onToggle: () => context.read<TaskListBloc>().add(ToggleTaskCompletion(task.id)),
+                              onTap: () =>
+                                  _navigateToTaskDetails(context, task),
+                              onToggle: () => context.read<TaskListBloc>().add(
+                                ToggleTaskCompletion(task.id),
+                              ),
                               onDelete: () => _deleteTask(context, task),
-                              onLongPress: () => _showQuickActions(context, task),
+                              onLongPress: () =>
+                                  _showQuickActions(context, task),
                             ),
                           );
                         }, childCount: tasks.length),
                       );
                     }
 
-                    return const SliverFillRemaining(child: Center(child: Text('Error loading tasks')));
+                    return const SliverFillRemaining(
+                      child: Center(child: Text('Error loading tasks')),
+                    );
                   },
                 );
               },
@@ -510,21 +686,38 @@ class _HomeScreenRedesignedState extends State<HomeScreenRedesigned> {
       builder: (context, state) {
         if (state is! TaskListLoaded) return const SizedBox.shrink();
 
-        final undatedTasks = state.tasks.where((t) => t.dueDate == null).toList();
+        final undatedTasks = state.tasks
+            .where((t) => t.dueDate == null)
+            .toList();
 
         if (undatedTasks.isEmpty) return const SizedBox.shrink();
 
         return Padding(
           padding: const EdgeInsets.all(DSSpacing.md),
           child: ExpansionTile(
-            title: Text('Tasks without dates', style: DSTypography.subtitle(context)),
-            leading: Icon(Icons.event_busy_rounded, color: Theme.of(context).colorScheme.primary),
+            title: Text(
+              'Tasks without dates',
+              style: DSTypography.subtitle(context),
+            ),
+            leading: Icon(
+              Icons.event_busy_rounded,
+              color: Theme.of(context).colorScheme.primary,
+            ),
             trailing: Container(
-              padding: const EdgeInsets.symmetric(horizontal: DSSpacing.sm, vertical: DSSpacing.xs),
-              decoration: BoxDecoration(color: Theme.of(context).colorScheme.errorContainer, borderRadius: DSBorderRadius.fullRadius),
+              padding: const EdgeInsets.symmetric(
+                horizontal: DSSpacing.sm,
+                vertical: DSSpacing.xs,
+              ),
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.errorContainer,
+                borderRadius: DSBorderRadius.fullRadius,
+              ),
               child: Text(
                 '${undatedTasks.length}',
-                style: DSTypography.caption(context).copyWith(color: Theme.of(context).colorScheme.onErrorContainer, fontWeight: FontWeight.w600),
+                style: DSTypography.caption(context).copyWith(
+                  color: Theme.of(context).colorScheme.onErrorContainer,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
             children: undatedTasks
@@ -534,7 +727,9 @@ class _HomeScreenRedesignedState extends State<HomeScreenRedesigned> {
                     child: DSTaskCard(
                       task: task,
                       onTap: () => _navigateToTaskDetails(context, task),
-                      onToggle: () => context.read<TaskListBloc>().add(ToggleTaskCompletion(task.id)),
+                      onToggle: () => context.read<TaskListBloc>().add(
+                        ToggleTaskCompletion(task.id),
+                      ),
                       onDelete: () => _deleteTask(context, task),
                       onLongPress: () => _showQuickActions(context, task),
                     ),
@@ -579,7 +774,14 @@ class _HomeScreenRedesignedState extends State<HomeScreenRedesigned> {
   void _showAddTaskDialog(BuildContext context) {
     // Create empty task for new task dialog
     final now = DateTime.now();
-    final newTask = Task(id: '', title: '', isCompleted: false, createdAt: now, updatedAt: now, priority: TaskPriority.medium);
+    final newTask = Task(
+      id: '',
+      title: '',
+      isCompleted: false,
+      createdAt: now,
+      updatedAt: now,
+      priority: TaskPriority.medium,
+    );
     showDialog(
       context: context,
       builder: (context) => EditTaskDialog(
@@ -604,7 +806,12 @@ class _HomeScreenRedesignedState extends State<HomeScreenRedesigned> {
   }
 
   void _navigateToTaskDetails(BuildContext context, Task task) async {
-    final result = await Navigator.push(context, MaterialPageRoute(builder: (context) => TaskDetailsScreen(taskId: task.id)));
+    final result = await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => TaskDetailsScreen(taskId: task.id),
+      ),
+    );
 
     // Refresh if task was modified
     if (result == true) {
@@ -626,10 +833,16 @@ class _HomeScreenRedesignedState extends State<HomeScreenRedesigned> {
         ),
         content: Text('Are you sure you want to delete "${task.title}"?'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
           ElevatedButton(
             onPressed: () => Navigator.pop(context, true),
-            style: ElevatedButton.styleFrom(backgroundColor: Colors.red, foregroundColor: Colors.white),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.red,
+              foregroundColor: Colors.white,
+            ),
             child: const Text('Delete'),
           ),
         ],
@@ -713,7 +926,10 @@ class _HomeScreenRedesignedState extends State<HomeScreenRedesigned> {
           children: [
             ListTile(
               title: const Text('Sort By'),
-              trailing: IconButton(icon: const Icon(Icons.close), onPressed: () => Navigator.pop(context)),
+              trailing: IconButton(
+                icon: const Icon(Icons.close),
+                onPressed: () => Navigator.pop(context),
+              ),
             ),
             const Divider(),
             ValueListenableBuilder<TaskSortOption>(
@@ -724,7 +940,12 @@ class _HomeScreenRedesignedState extends State<HomeScreenRedesigned> {
                     ListTile(
                       leading: const Icon(Icons.calendar_today),
                       title: const Text('Due Date'),
-                      trailing: currentSort == TaskSortOption.dueDate ? Icon(Icons.check, color: Theme.of(context).colorScheme.primary) : null,
+                      trailing: currentSort == TaskSortOption.dueDate
+                          ? Icon(
+                              Icons.check,
+                              color: Theme.of(context).colorScheme.primary,
+                            )
+                          : null,
                       onTap: () {
                         _controller.setSortOption(TaskSortOption.dueDate);
                         Navigator.pop(context);
@@ -733,7 +954,12 @@ class _HomeScreenRedesignedState extends State<HomeScreenRedesigned> {
                     ListTile(
                       leading: const Icon(Icons.priority_high),
                       title: const Text('Priority'),
-                      trailing: currentSort == TaskSortOption.priority ? Icon(Icons.check, color: Theme.of(context).colorScheme.primary) : null,
+                      trailing: currentSort == TaskSortOption.priority
+                          ? Icon(
+                              Icons.check,
+                              color: Theme.of(context).colorScheme.primary,
+                            )
+                          : null,
                       onTap: () {
                         _controller.setSortOption(TaskSortOption.priority);
                         Navigator.pop(context);
@@ -742,7 +968,12 @@ class _HomeScreenRedesignedState extends State<HomeScreenRedesigned> {
                     ListTile(
                       leading: const Icon(Icons.sort_by_alpha),
                       title: const Text('Title'),
-                      trailing: currentSort == TaskSortOption.title ? Icon(Icons.check, color: Theme.of(context).colorScheme.primary) : null,
+                      trailing: currentSort == TaskSortOption.title
+                          ? Icon(
+                              Icons.check,
+                              color: Theme.of(context).colorScheme.primary,
+                            )
+                          : null,
                       onTap: () {
                         _controller.setSortOption(TaskSortOption.title);
                         Navigator.pop(context);
@@ -751,7 +982,12 @@ class _HomeScreenRedesignedState extends State<HomeScreenRedesigned> {
                     ListTile(
                       leading: const Icon(Icons.access_time),
                       title: const Text('Created Date'),
-                      trailing: currentSort == TaskSortOption.createdDate ? Icon(Icons.check, color: Theme.of(context).colorScheme.primary) : null,
+                      trailing: currentSort == TaskSortOption.createdDate
+                          ? Icon(
+                              Icons.check,
+                              color: Theme.of(context).colorScheme.primary,
+                            )
+                          : null,
                       onTap: () {
                         _controller.setSortOption(TaskSortOption.createdDate);
                         Navigator.pop(context);

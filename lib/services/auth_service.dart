@@ -28,7 +28,10 @@ class AuthService {
     AppLogging.logInfo('Starting Google Sign-In process', name: 'AuthService');
     try {
       // Trigger the authentication flow
-      AppLogging.logInfo('Requesting Google Sign-In account', name: 'AuthService');
+      AppLogging.logInfo(
+        'Requesting Google Sign-In account',
+        name: 'AuthService',
+      );
       final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
 
       if (googleUser == null) {
@@ -37,27 +40,51 @@ class AuthService {
         return null;
       }
 
-      AppLogging.logInfo('Google user authenticated: ${googleUser.email}', name: 'AuthService');
+      AppLogging.logInfo(
+        'Google user authenticated: ${googleUser.email}',
+        name: 'AuthService',
+      );
 
       // Obtain the auth details from the request
-      AppLogging.logInfo('Obtaining authentication details', name: 'AuthService');
-      final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
+      AppLogging.logInfo(
+        'Obtaining authentication details',
+        name: 'AuthService',
+      );
+      final GoogleSignInAuthentication googleAuth =
+          await googleUser.authentication;
 
       if (googleAuth.accessToken == null || googleAuth.idToken == null) {
-        AppLogging.logError('Failed to obtain authentication tokens', name: 'AuthService', error: 'Missing tokens');
+        AppLogging.logError(
+          'Failed to obtain authentication tokens',
+          name: 'AuthService',
+          error: 'Missing tokens',
+        );
         throw Exception('Failed to obtain authentication tokens from Google');
       }
 
       // Create a new credential
-      final credential = GoogleAuthProvider.credential(accessToken: googleAuth.accessToken, idToken: googleAuth.idToken);
+      final credential = GoogleAuthProvider.credential(
+        accessToken: googleAuth.accessToken,
+        idToken: googleAuth.idToken,
+      );
 
-      AppLogging.logInfo('Signing in with Firebase using Google credential', name: 'AuthService');
+      AppLogging.logInfo(
+        'Signing in with Firebase using Google credential',
+        name: 'AuthService',
+      );
       // Once signed in, return the UserCredential
       final userCredential = await _auth.signInWithCredential(credential);
-      AppLogging.logInfo('Successfully signed in user: ${userCredential.user?.uid}', name: 'AuthService');
+      AppLogging.logInfo(
+        'Successfully signed in user: ${userCredential.user?.uid}',
+        name: 'AuthService',
+      );
       return userCredential;
     } on FirebaseAuthException catch (e) {
-      AppLogging.logError('Firebase Auth error during Google Sign-In', name: 'AuthService', error: e);
+      AppLogging.logError(
+        'Firebase Auth error during Google Sign-In',
+        name: 'AuthService',
+        error: e,
+      );
       switch (e.code) {
         case 'account-exists-with-different-credential':
           throw Exception('Account exists with different sign-in method');
@@ -73,7 +100,11 @@ class AuthService {
           throw Exception('Authentication failed: ${e.message}');
       }
     } catch (e) {
-      AppLogging.logError('Unexpected error during Google Sign-In', name: 'AuthService', error: e);
+      AppLogging.logError(
+        'Unexpected error during Google Sign-In',
+        name: 'AuthService',
+        error: e,
+      );
       throw Exception('Failed to sign in with Google: $e');
     }
   }
@@ -95,7 +126,10 @@ class AuthService {
         ],
       );
 
-      AppLogging.logInfo('Apple user authenticated: ${appleCredential.email}', name: 'AuthService');
+      AppLogging.logInfo(
+        'Apple user authenticated: ${appleCredential.email}',
+        name: 'AuthService',
+      );
 
       // Create a new Firebase credential
       final oauthCredential = OAuthProvider("apple.com").credential(
@@ -103,13 +137,23 @@ class AuthService {
         accessToken: appleCredential.authorizationCode,
       );
 
-      AppLogging.logInfo('Signing in with Firebase using Apple credential', name: 'AuthService');
+      AppLogging.logInfo(
+        'Signing in with Firebase using Apple credential',
+        name: 'AuthService',
+      );
       // Sign in the user with Firebase
       final userCredential = await _auth.signInWithCredential(oauthCredential);
-      AppLogging.logInfo('Successfully signed in user: ${userCredential.user?.uid}', name: 'AuthService');
+      AppLogging.logInfo(
+        'Successfully signed in user: ${userCredential.user?.uid}',
+        name: 'AuthService',
+      );
       return userCredential;
     } on SignInWithAppleAuthorizationException catch (e) {
-      AppLogging.logError('Apple Sign-In authorization error', name: 'AuthService', error: e);
+      AppLogging.logError(
+        'Apple Sign-In authorization error',
+        name: 'AuthService',
+        error: e,
+      );
       switch (e.code) {
         case AuthorizationErrorCode.canceled:
           throw Exception('User canceled Apple Sign-In');
@@ -125,7 +169,11 @@ class AuthService {
           throw Exception('Apple Sign-In failed: ${e.message}');
       }
     } on FirebaseAuthException catch (e) {
-      AppLogging.logError('Firebase Auth error during Apple Sign-In', name: 'AuthService', error: e);
+      AppLogging.logError(
+        'Firebase Auth error during Apple Sign-In',
+        name: 'AuthService',
+        error: e,
+      );
       switch (e.code) {
         case 'account-exists-with-different-credential':
           throw Exception('Account exists with different sign-in method');
@@ -141,14 +189,21 @@ class AuthService {
           throw Exception('Authentication failed: ${e.message}');
       }
     } catch (e) {
-      AppLogging.logError('Unexpected error during Apple Sign-In', name: 'AuthService', error: e);
+      AppLogging.logError(
+        'Unexpected error during Apple Sign-In',
+        name: 'AuthService',
+        error: e,
+      );
       throw Exception('Failed to sign in with Apple: $e');
     }
   }
 
   // Sign in with Facebook
   Future<UserCredential?> signInWithFacebook() async {
-    AppLogging.logInfo('Facebook Sign-In has been removed', name: 'AuthService');
+    AppLogging.logInfo(
+      'Facebook Sign-In has been removed',
+      name: 'AuthService',
+    );
     return null;
   }
 
@@ -167,12 +222,22 @@ class AuthService {
       await _auth.signOut();
 
       // Clear all caches and memories after successful sign out
-      AppLogging.logInfo('Clearing all caches and memories', name: 'AuthService');
+      AppLogging.logInfo(
+        'Clearing all caches and memories',
+        name: 'AuthService',
+      );
       await _clearAllCachesAndMemories();
 
-      AppLogging.logInfo('Successfully signed out and cleared all data', name: 'AuthService');
+      AppLogging.logInfo(
+        'Successfully signed out and cleared all data',
+        name: 'AuthService',
+      );
     } catch (e) {
-      AppLogging.logError('Error during sign out', name: 'AuthService', error: e);
+      AppLogging.logError(
+        'Error during sign out',
+        name: 'AuthService',
+        error: e,
+      );
       throw Exception('Failed to sign out: $e');
     }
   }
@@ -180,13 +245,19 @@ class AuthService {
   // Clear all caches and memories
   Future<void> _clearAllCachesAndMemories() async {
     try {
-      AppLogging.logInfo('Starting cache and memory cleanup', name: 'AuthService');
+      AppLogging.logInfo(
+        'Starting cache and memory cleanup',
+        name: 'AuthService',
+      );
 
       // Clear SharedPreferences
       AppLogging.logInfo('Clearing SharedPreferences', name: 'AuthService');
       final prefs = await SharedPreferences.getInstance();
       await prefs.clear();
-      AppLogging.logInfo('SharedPreferences cleared successfully', name: 'AuthService');
+      AppLogging.logInfo(
+        'SharedPreferences cleared successfully',
+        name: 'AuthService',
+      );
 
       // Clear all Hive box data but keep boxes intact
       AppLogging.logInfo('Clearing Hive box data', name: 'AuthService');
@@ -199,45 +270,80 @@ class AuthService {
           if (Hive.isBoxOpen(boxName)) {
             final box = Hive.box(boxName);
             await box.clear();
-            AppLogging.logInfo('Cleared data from open box: $boxName', name: 'AuthService');
+            AppLogging.logInfo(
+              'Cleared data from open box: $boxName',
+              name: 'AuthService',
+            );
           } else {
             // Try to open and clear the box
             final box = await Hive.openBox(boxName);
             await box.clear();
             await box.close();
-            AppLogging.logInfo('Opened, cleared, and closed box: $boxName', name: 'AuthService');
+            AppLogging.logInfo(
+              'Opened, cleared, and closed box: $boxName',
+              name: 'AuthService',
+            );
           }
         } catch (e) {
-          AppLogging.logError('Error clearing box $boxName: $e', name: 'AuthService');
+          AppLogging.logError(
+            'Error clearing box $boxName: $e',
+            name: 'AuthService',
+          );
           // Continue with other boxes
         }
       }
 
-      AppLogging.logInfo('All Hive box data cleared successfully', name: 'AuthService');
+      AppLogging.logInfo(
+        'All Hive box data cleared successfully',
+        name: 'AuthService',
+      );
 
       // Clear any cached images or other temporary data
-      AppLogging.logInfo('Cache and memory cleanup completed', name: 'AuthService');
+      AppLogging.logInfo(
+        'Cache and memory cleanup completed',
+        name: 'AuthService',
+      );
     } catch (e) {
-      AppLogging.logError('Error during cache cleanup', name: 'AuthService', error: e);
+      AppLogging.logError(
+        'Error during cache cleanup',
+        name: 'AuthService',
+        error: e,
+      );
       // Don't throw here as sign out was successful, just log the cleanup error
     }
   }
 
   // Sign in with email and password
-  Future<UserCredential?> signInWithEmailAndPassword(String email, String password) async {
+  Future<UserCredential?> signInWithEmailAndPassword(
+    String email,
+    String password,
+  ) async {
     if (_auth == null) {
       AppLogging.logInfo('Firebase Auth not available', name: 'AuthService');
       return null;
     }
 
-    AppLogging.logInfo('Starting email/password sign-in process', name: 'AuthService');
+    AppLogging.logInfo(
+      'Starting email/password sign-in process',
+      name: 'AuthService',
+    );
     try {
       AppLogging.logInfo('Signing in with email: $email', name: 'AuthService');
-      final userCredential = await _auth.signInWithEmailAndPassword(email: email, password: password);
-      AppLogging.logInfo('Successfully signed in user: ${userCredential.user?.uid}', name: 'AuthService');
+      final userCredential = await _auth.signInWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+      AppLogging.logInfo(
+        'Successfully signed in user: ${userCredential.user?.uid}',
+        name: 'AuthService',
+      );
       return userCredential;
     } on FirebaseAuthException catch (e) {
-      AppLogging.logError('Firebase Auth error during email sign-in', name: 'AuthService', error: e);
+      AppLogging.logError(
+        'Firebase Auth error during email sign-in',
+        name: 'AuthService',
+        error: e,
+      );
       switch (e.code) {
         case 'user-disabled':
           throw Exception('User account has been disabled');
@@ -248,31 +354,56 @@ class AuthService {
         case 'invalid-email':
           throw Exception('Invalid email address');
         case 'too-many-requests':
-          throw Exception('Too many failed login attempts. Please try again later');
+          throw Exception(
+            'Too many failed login attempts. Please try again later',
+          );
         default:
           throw Exception('Login failed: ${e.message}');
       }
     } catch (e) {
-      AppLogging.logError('Unexpected error during email sign-in', name: 'AuthService', error: e);
+      AppLogging.logError(
+        'Unexpected error during email sign-in',
+        name: 'AuthService',
+        error: e,
+      );
       throw Exception('Failed to sign in: $e');
     }
   }
 
   // Sign up with email and password
-  Future<UserCredential?> signUpWithEmailAndPassword(String email, String password) async {
+  Future<UserCredential?> signUpWithEmailAndPassword(
+    String email,
+    String password,
+  ) async {
     if (_auth == null) {
       AppLogging.logInfo('Firebase Auth not available', name: 'AuthService');
       return null;
     }
 
-    AppLogging.logInfo('Starting email/password sign-up process', name: 'AuthService');
+    AppLogging.logInfo(
+      'Starting email/password sign-up process',
+      name: 'AuthService',
+    );
     try {
-      AppLogging.logInfo('Creating account with email: $email', name: 'AuthService');
-      final userCredential = await _auth.createUserWithEmailAndPassword(email: email, password: password);
-      AppLogging.logInfo('Successfully created account for user: ${userCredential.user?.uid}', name: 'AuthService');
+      AppLogging.logInfo(
+        'Creating account with email: $email',
+        name: 'AuthService',
+      );
+      final userCredential = await _auth.createUserWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+      AppLogging.logInfo(
+        'Successfully created account for user: ${userCredential.user?.uid}',
+        name: 'AuthService',
+      );
       return userCredential;
     } on FirebaseAuthException catch (e) {
-      AppLogging.logError('Firebase Auth error during email sign-up', name: 'AuthService', error: e);
+      AppLogging.logError(
+        'Firebase Auth error during email sign-up',
+        name: 'AuthService',
+        error: e,
+      );
       switch (e.code) {
         case 'email-already-in-use':
           throw Exception('An account already exists with this email');
@@ -281,12 +412,18 @@ class AuthService {
         case 'operation-not-allowed':
           throw Exception('Email/password accounts are not enabled');
         case 'weak-password':
-          throw Exception('Password is too weak. Please choose a stronger password');
+          throw Exception(
+            'Password is too weak. Please choose a stronger password',
+          );
         default:
           throw Exception('Registration failed: ${e.message}');
       }
     } catch (e) {
-      AppLogging.logError('Unexpected error during email sign-up', name: 'AuthService', error: e);
+      AppLogging.logError(
+        'Unexpected error during email sign-up',
+        name: 'AuthService',
+        error: e,
+      );
       throw Exception('Failed to create account: $e');
     }
   }
@@ -298,19 +435,32 @@ class AuthService {
       return null;
     }
 
-    AppLogging.logInfo('Getting ID token for current user', name: 'AuthService');
+    AppLogging.logInfo(
+      'Getting ID token for current user',
+      name: 'AuthService',
+    );
     try {
       final user = _auth.currentUser;
       if (user == null) {
         AppLogging.logInfo('No current user found', name: 'AuthService');
         return null;
       }
-      AppLogging.logInfo('Retrieving ID token for user: ${user.uid}', name: 'AuthService');
+      AppLogging.logInfo(
+        'Retrieving ID token for user: ${user.uid}',
+        name: 'AuthService',
+      );
       final token = await user.getIdToken();
-      AppLogging.logInfo('Successfully retrieved ID token', name: 'AuthService');
+      AppLogging.logInfo(
+        'Successfully retrieved ID token',
+        name: 'AuthService',
+      );
       return token;
     } catch (e) {
-      AppLogging.logError('Error getting ID token', name: 'AuthService', error: e);
+      AppLogging.logError(
+        'Error getting ID token',
+        name: 'AuthService',
+        error: e,
+      );
       throw Exception('Failed to get ID token: $e');
     }
   }

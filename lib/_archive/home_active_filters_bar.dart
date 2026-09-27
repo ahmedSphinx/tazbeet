@@ -25,13 +25,13 @@ class HomeActiveFiltersBar extends StatelessWidget {
             return AnimatedSwitcher(
               duration: const Duration(milliseconds: 200),
               transitionBuilder: (child, animation) => SlideTransition(
-                position: Tween<Offset>(
-                  begin: const Offset(0, -0.5),
-                  end: Offset.zero,
-                ).animate(CurvedAnimation(
-                  parent: animation,
-                  curve: Curves.easeOut,
-                )),
+                position:
+                    Tween<Offset>(
+                      begin: const Offset(0, -0.5),
+                      end: Offset.zero,
+                    ).animate(
+                      CurvedAnimation(parent: animation, curve: Curves.easeOut),
+                    ),
                 child: FadeTransition(opacity: animation, child: child),
               ),
               child: hasFilters
@@ -72,11 +72,13 @@ class HomeActiveFiltersBar extends StatelessWidget {
               spacing: 8,
               runSpacing: 8,
               children: [
-                if (date != null) _DateFilterChip(date: date, onDelete: controller.clearDate),
-                if (categoryId != null) _CategoryFilterChip(
-                  categoryId: categoryId,
-                  onDelete: () => controller.setCategory(null),
-                ),
+                if (date != null)
+                  _DateFilterChip(date: date, onDelete: controller.clearDate),
+                if (categoryId != null)
+                  _CategoryFilterChip(
+                    categoryId: categoryId,
+                    onDelete: () => controller.setCategory(null),
+                  ),
               ],
             ),
           ),
@@ -158,10 +160,7 @@ class _CategoryFilterChip extends StatelessWidget {
         );
 
         return Chip(
-          avatar: CircleAvatar(
-            backgroundColor: category.color,
-            radius: 8,
-          ),
+          avatar: CircleAvatar(backgroundColor: category.color, radius: 8),
           label: Text(
             category.name,
             style: TextStyle(color: theme.colorScheme.onSecondaryContainer),

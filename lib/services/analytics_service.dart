@@ -16,7 +16,7 @@ class AnalyticsService {
   late FirebaseCrashlytics _crashlytics;
 
   bool _initialized = false;
-  
+
   /// تهيئة الخدمة
   Future<void> initialize() async {
     if (_initialized) return;
@@ -57,11 +57,17 @@ class AnalyticsService {
   // ==================== تتبع الشاشات ====================
 
   /// تتبع عرض شاشة
-  Future<void> logScreenView({required String screenName, String? screenClass}) async {
+  Future<void> logScreenView({
+    required String screenName,
+    String? screenClass,
+  }) async {
     if (!_initialized) return;
 
     try {
-      await _analytics.logScreenView(screenName: screenName, screenClass: screenClass ?? screenName);
+      await _analytics.logScreenView(
+        screenName: screenName,
+        screenClass: screenClass ?? screenName,
+      );
 
       if (kDebugMode) {
         AppLogging.logInfo('📊 Screen View: $screenName');
@@ -76,47 +82,114 @@ class AnalyticsService {
   // ==================== أحداث المهام ====================
 
   /// تتبع إنشاء مهمة
-  Future<void> logTaskCreated({required String categoryId, required String priority, bool hasSubtasks = false, bool hasDueDate = false}) async {
-    await _logEvent('task_created', parameters: {'category_id': categoryId, 'priority': priority, 'has_subtasks': hasSubtasks ? 'true' : 'false', 'has_due_date': hasDueDate ? 'true' : 'false'});
+  Future<void> logTaskCreated({
+    required String categoryId,
+    required String priority,
+    bool hasSubtasks = false,
+    bool hasDueDate = false,
+  }) async {
+    await _logEvent(
+      'task_created',
+      parameters: {
+        'category_id': categoryId,
+        'priority': priority,
+        'has_subtasks': hasSubtasks ? 'true' : 'false',
+        'has_due_date': hasDueDate ? 'true' : 'false',
+      },
+    );
   }
 
   /// تتبع إكمال مهمة
-  Future<void> logTaskCompleted({required String taskId, required String priority, int? completionTimeSeconds}) async {
-    await _logEvent('task_completed', parameters: {'task_id': taskId, 'priority': priority, if (completionTimeSeconds != null) 'completion_time': completionTimeSeconds});
+  Future<void> logTaskCompleted({
+    required String taskId,
+    required String priority,
+    int? completionTimeSeconds,
+  }) async {
+    await _logEvent(
+      'task_completed',
+      parameters: {
+        'task_id': taskId,
+        'priority': priority,
+        if (completionTimeSeconds != null)
+          'completion_time': completionTimeSeconds,
+      },
+    );
   }
 
   /// تتبع حذف مهمة
-  Future<void> logTaskDeleted({required String taskId, required bool wasCompleted}) async {
-    await _logEvent('task_deleted', parameters: {'task_id': taskId, 'was_completed': wasCompleted ? 'true' : 'false'});
+  Future<void> logTaskDeleted({
+    required String taskId,
+    required bool wasCompleted,
+  }) async {
+    await _logEvent(
+      'task_deleted',
+      parameters: {
+        'task_id': taskId,
+        'was_completed': wasCompleted ? 'true' : 'false',
+      },
+    );
   }
 
   /// تتبع تعديل مهمة
-  Future<void> logTaskUpdated({required String taskId, List<String>? changedFields}) async {
-    await _logEvent('task_updated', parameters: {'task_id': taskId, if (changedFields != null) 'changed_fields': changedFields.join(',')});
+  Future<void> logTaskUpdated({
+    required String taskId,
+    List<String>? changedFields,
+  }) async {
+    await _logEvent(
+      'task_updated',
+      parameters: {
+        'task_id': taskId,
+        if (changedFields != null) 'changed_fields': changedFields.join(','),
+      },
+    );
   }
 
   // ==================== أحداث بومودورو ====================
 
   /// تتبع بدء جلسة بومودورو
-  Future<void> logPomodoroStarted({required int workDuration, required int breakDuration}) async {
-    await _logEvent('pomodoro_started', parameters: {'work_duration': workDuration, 'break_duration': breakDuration});
+  Future<void> logPomodoroStarted({
+    required int workDuration,
+    required int breakDuration,
+  }) async {
+    await _logEvent(
+      'pomodoro_started',
+      parameters: {
+        'work_duration': workDuration,
+        'break_duration': breakDuration,
+      },
+    );
   }
 
   /// تتبع إكمال جلسة بومودورو
   Future<void> logPomodoroCompleted({required int sessionsCompleted}) async {
-    await _logEvent('pomodoro_completed', parameters: {'sessions_completed': sessionsCompleted});
+    await _logEvent(
+      'pomodoro_completed',
+      parameters: {'sessions_completed': sessionsCompleted},
+    );
   }
 
   /// تتبع إلغاء جلسة بومودورو
   Future<void> logPomodoroCancelled({required int remainingSeconds}) async {
-    await _logEvent('pomodoro_cancelled', parameters: {'remaining_seconds': remainingSeconds});
+    await _logEvent(
+      'pomodoro_cancelled',
+      parameters: {'remaining_seconds': remainingSeconds},
+    );
   }
 
   // ==================== أحداث المزاج ====================
 
   /// تتبع تسجيل المزاج
-  Future<void> logMoodRecorded({required String moodLevel, bool hasNote = false}) async {
-    await _logEvent('mood_recorded', parameters: {'mood_level': moodLevel, 'has_note': hasNote ? 'true' : 'false'});
+  Future<void> logMoodRecorded({
+    required String moodLevel,
+    bool hasNote = false,
+  }) async {
+    await _logEvent(
+      'mood_recorded',
+      parameters: {
+        'mood_level': moodLevel,
+        'has_note': hasNote ? 'true' : 'false',
+      },
+    );
   }
 
   // ==================== أحداث المستخدم ====================
@@ -156,7 +229,10 @@ class AnalyticsService {
   }
 
   /// تعيين خصائص المستخدم
-  Future<void> setUserProperty({required String name, required String value}) async {
+  Future<void> setUserProperty({
+    required String name,
+    required String value,
+  }) async {
     if (!_initialized) return;
 
     try {
@@ -176,49 +252,98 @@ class AnalyticsService {
 
   /// تتبع إنشاء فئة
   Future<void> logCategoryCreated({required String categoryId}) async {
-    await _logEvent('category_created', parameters: {'category_id': categoryId});
+    await _logEvent(
+      'category_created',
+      parameters: {'category_id': categoryId},
+    );
   }
 
   /// تتبع حذف فئة
-  Future<void> logCategoryDeleted({required String categoryId, required int tasksCount}) async {
-    await _logEvent('category_deleted', parameters: {'category_id': categoryId, 'tasks_count': tasksCount});
+  Future<void> logCategoryDeleted({
+    required String categoryId,
+    required int tasksCount,
+  }) async {
+    await _logEvent(
+      'category_deleted',
+      parameters: {'category_id': categoryId, 'tasks_count': tasksCount},
+    );
   }
 
   // ==================== أحداث الإشعارات ====================
 
   /// تتبع إرسال إشعار
-  Future<void> logNotificationSent({required String type, required String taskId}) async {
-    await _logEvent('notification_sent', parameters: {'type': type, 'task_id': taskId});
+  Future<void> logNotificationSent({
+    required String type,
+    required String taskId,
+  }) async {
+    await _logEvent(
+      'notification_sent',
+      parameters: {'type': type, 'task_id': taskId},
+    );
   }
 
   /// تتبع فتح إشعار
-  Future<void> logNotificationOpened({required String type, required String taskId}) async {
-    await _logEvent('notification_opened', parameters: {'type': type, 'task_id': taskId});
+  Future<void> logNotificationOpened({
+    required String type,
+    required String taskId,
+  }) async {
+    await _logEvent(
+      'notification_opened',
+      parameters: {'type': type, 'task_id': taskId},
+    );
   }
 
   // ==================== أحداث التصدير ====================
 
   /// تتبع تصدير البيانات
-  Future<void> logDataExported({required String format, required int itemsCount}) async {
-    await _logEvent('data_exported', parameters: {'format': format, 'items_count': itemsCount});
+  Future<void> logDataExported({
+    required String format,
+    required int itemsCount,
+  }) async {
+    await _logEvent(
+      'data_exported',
+      parameters: {'format': format, 'items_count': itemsCount},
+    );
   }
 
   // ==================== أحداث البحث ====================
 
   /// تتبع البحث
-  Future<void> logSearch({required String searchTerm, int? resultsCount}) async {
-    await _logEvent('search', parameters: {'search_term': searchTerm, if (resultsCount != null) 'results_count': resultsCount});
+  Future<void> logSearch({
+    required String searchTerm,
+    int? resultsCount,
+  }) async {
+    await _logEvent(
+      'search',
+      parameters: {
+        'search_term': searchTerm,
+        if (resultsCount != null) 'results_count': resultsCount,
+      },
+    );
 
     if (kDebugMode) {
-      AppLogging.logInfo('📊 Search: $searchTerm (${resultsCount ?? 0} results)');
+      AppLogging.logInfo(
+        '📊 Search: $searchTerm (${resultsCount ?? 0} results)',
+      );
     }
   }
 
   // ==================== أحداث المشاركة ====================
 
   /// تتبع المشاركة
-  Future<void> logShare({required String contentType, required String itemId, String? method}) async {
-    await _logEvent('share', parameters: {'content_type': contentType, 'item_id': itemId, if (method != null) 'method': method});
+  Future<void> logShare({
+    required String contentType,
+    required String itemId,
+    String? method,
+  }) async {
+    await _logEvent(
+      'share',
+      parameters: {
+        'content_type': contentType,
+        'item_id': itemId,
+        if (method != null) 'method': method,
+      },
+    );
 
     if (kDebugMode) {
       AppLogging.logInfo('📊 Share: $contentType - $itemId');
@@ -233,12 +358,22 @@ class AnalyticsService {
   }
 
   /// تتبع حذف مستخدم من قبل الأدمن
-  Future<void> logAdminUserDeleted({required String deletedUserId, required String adminId}) async {
-    await _logEvent('admin_user_deleted', parameters: {'deleted_user_id': deletedUserId, 'admin_id': adminId});
+  Future<void> logAdminUserDeleted({
+    required String deletedUserId,
+    required String adminId,
+  }) async {
+    await _logEvent(
+      'admin_user_deleted',
+      parameters: {'deleted_user_id': deletedUserId, 'admin_id': adminId},
+    );
   }
 
   /// تتبع ترقية مستخدم إلى أدمن
-  Future<void> logAdminUserPromoted({required String userId, required String adminId, required bool promoted}) async {
+  Future<void> logAdminUserPromoted({
+    required String userId,
+    required String adminId,
+    required bool promoted,
+  }) async {
     await _logEvent(
       'admin_user_promoted',
       parameters: {
@@ -250,43 +385,89 @@ class AnalyticsService {
   }
 
   /// تتبع إنشاء فئة من قبل الأدمن
-  Future<void> logAdminCategoryCreated({required String categoryId, required String adminId}) async {
-    await _logEvent('admin_category_created', parameters: {'category_id': categoryId, 'admin_id': adminId});
+  Future<void> logAdminCategoryCreated({
+    required String categoryId,
+    required String adminId,
+  }) async {
+    await _logEvent(
+      'admin_category_created',
+      parameters: {'category_id': categoryId, 'admin_id': adminId},
+    );
   }
 
   /// تتبع تعديل فئة من قبل الأدمن
-  Future<void> logAdminCategoryUpdated({required String categoryId, required String adminId}) async {
-    await _logEvent('admin_category_updated', parameters: {'category_id': categoryId, 'admin_id': adminId});
+  Future<void> logAdminCategoryUpdated({
+    required String categoryId,
+    required String adminId,
+  }) async {
+    await _logEvent(
+      'admin_category_updated',
+      parameters: {'category_id': categoryId, 'admin_id': adminId},
+    );
   }
 
   /// تتبع حذف فئة من قبل الأدمن
-  Future<void> logAdminCategoryDeleted({required String categoryId, required String adminId}) async {
-    await _logEvent('admin_category_deleted', parameters: {'category_id': categoryId, 'admin_id': adminId});
+  Future<void> logAdminCategoryDeleted({
+    required String categoryId,
+    required String adminId,
+  }) async {
+    await _logEvent(
+      'admin_category_deleted',
+      parameters: {'category_id': categoryId, 'admin_id': adminId},
+    );
   }
 
   /// تتبع تحديث إعدادات الأدمن
-  Future<void> logAdminSettingsUpdated({required String settingKey, required String adminId}) async {
-    await _logEvent('admin_settings_updated', parameters: {'setting_key': settingKey, 'admin_id': adminId});
+  Future<void> logAdminSettingsUpdated({
+    required String settingKey,
+    required String adminId,
+  }) async {
+    await _logEvent(
+      'admin_settings_updated',
+      parameters: {'setting_key': settingKey, 'admin_id': adminId},
+    );
   }
 
   /// تتبع تعديل مهمة من قبل الأدمن
-  Future<void> logAdminTaskUpdated({required String taskId, required String adminId}) async {
-    await _logEvent('admin_task_updated', parameters: {'task_id': taskId, 'admin_id': adminId});
+  Future<void> logAdminTaskUpdated({
+    required String taskId,
+    required String adminId,
+  }) async {
+    await _logEvent(
+      'admin_task_updated',
+      parameters: {'task_id': taskId, 'admin_id': adminId},
+    );
   }
 
   /// تتبع حذف مهمة من قبل الأدمن
-  Future<void> logAdminTaskDeleted({required String taskId, required String adminId}) async {
-    await _logEvent('admin_task_deleted', parameters: {'task_id': taskId, 'admin_id': adminId});
+  Future<void> logAdminTaskDeleted({
+    required String taskId,
+    required String adminId,
+  }) async {
+    await _logEvent(
+      'admin_task_deleted',
+      parameters: {'task_id': taskId, 'admin_id': adminId},
+    );
   }
 
   // ==================== Crashlytics ====================
 
   /// تسجيل خطأ في Crashlytics
-  Future<void> recordError({required dynamic exception, StackTrace? stackTrace, String? reason, bool fatal = false}) async {
+  Future<void> recordError({
+    required dynamic exception,
+    StackTrace? stackTrace,
+    String? reason,
+    bool fatal = false,
+  }) async {
     if (!_initialized) return;
 
     try {
-      await _crashlytics.recordError(exception, stackTrace, reason: reason, fatal: fatal);
+      await _crashlytics.recordError(
+        exception,
+        stackTrace,
+        reason: reason,
+        fatal: fatal,
+      );
 
       if (kDebugMode) {
         AppLogging.logInfo('🐛 Error recorded: $exception');
@@ -348,7 +529,10 @@ class AnalyticsService {
   }
 
   /// تسجيل حدث مخصص عام
-  Future<void> logCustomEvent({required String name, Map<String, Object>? parameters}) async {
+  Future<void> logCustomEvent({
+    required String name,
+    Map<String, Object>? parameters,
+  }) async {
     await _logEvent(name, parameters: parameters);
   }
 }

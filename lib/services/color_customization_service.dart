@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ColorCustomizationService extends ChangeNotifier {
-  static final ColorCustomizationService _instance = ColorCustomizationService._internal();
+  static final ColorCustomizationService _instance =
+      ColorCustomizationService._internal();
   factory ColorCustomizationService() => _instance;
   ColorCustomizationService._internal();
 

@@ -18,7 +18,8 @@ class AdminPanelScreen extends StatefulWidget {
   State<AdminPanelScreen> createState() => _AdminPanelScreenState();
 }
 
-class _AdminPanelScreenState extends State<AdminPanelScreen> with TickerProviderStateMixin {
+class _AdminPanelScreenState extends State<AdminPanelScreen>
+    with TickerProviderStateMixin {
   late TabController _tabController;
   final AdminService _adminService = AdminService();
 
@@ -63,7 +64,11 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> with TickerProvider
 
     try {
       // Load all data in parallel for better performance
-      final results = await Future.wait([_adminService.getAllUsers(), _adminService.getAllTasks(), _adminService.getAllCategories()]);
+      final results = await Future.wait([
+        _adminService.getAllUsers(),
+        _adminService.getAllTasks(),
+        _adminService.getAllCategories(),
+      ]);
 
       final users = results[0] as List<User>;
       final tasks = results[1] as List<Task>;
@@ -92,7 +97,9 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> with TickerProvider
         if (userState is! UserLoaded || !userState.user.isAdmin!) {
           return Scaffold(
             appBar: AppBar(title: const Text('Access Denied')),
-            body: const Center(child: Text('You do not have admin privileges.')),
+            body: const Center(
+              child: Text('You do not have admin privileges.'),
+            ),
           );
         }
 
@@ -110,7 +117,16 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> with TickerProvider
               ],
             ),
           ),
-          body: TabBarView(controller: _tabController, children: [_buildDashboard(), _buildUsersTab(), _buildTasksTab(), _buildCategoriesTab(), _buildSettingsTab()]),
+          body: TabBarView(
+            controller: _tabController,
+            children: [
+              _buildDashboard(),
+              _buildUsersTab(),
+              _buildTasksTab(),
+              _buildCategoriesTab(),
+              _buildSettingsTab(),
+            ],
+          ),
         );
       },
     );
@@ -131,8 +147,15 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> with TickerProvider
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text('Dashboard', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
-                IconButton(icon: const Icon(Icons.refresh), onPressed: _loadDashboardMetrics, tooltip: 'Refresh Data'),
+                const Text(
+                  'Dashboard',
+                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.refresh),
+                  onPressed: _loadDashboardMetrics,
+                  tooltip: 'Refresh Data',
+                ),
               ],
             ),
             const SizedBox(height: 16),
@@ -143,16 +166,49 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> with TickerProvider
               crossAxisSpacing: 16,
               mainAxisSpacing: 16,
               children: [
-                _buildMetricCard('Total Users', _totalUsers.toString(), Icons.people, Colors.blue),
-                _buildMetricCard('Total Tasks', _totalTasks.toString(), Icons.task, Colors.green),
-                _buildMetricCard('Completed Tasks', _completedTasks.toString(), Icons.check_circle, Colors.orange),
-                _buildMetricCard('Active Users', _activeUsers.toString(), Icons.person, Colors.purple),
-                _buildMetricCard('Categories', _totalCategories.toString(), Icons.folder, Colors.red),
-                _buildMetricCard('App Version', _appVersion, Icons.info, Colors.teal),
+                _buildMetricCard(
+                  'Total Users',
+                  _totalUsers.toString(),
+                  Icons.people,
+                  Colors.blue,
+                ),
+                _buildMetricCard(
+                  'Total Tasks',
+                  _totalTasks.toString(),
+                  Icons.task,
+                  Colors.green,
+                ),
+                _buildMetricCard(
+                  'Completed Tasks',
+                  _completedTasks.toString(),
+                  Icons.check_circle,
+                  Colors.orange,
+                ),
+                _buildMetricCard(
+                  'Active Users',
+                  _activeUsers.toString(),
+                  Icons.person,
+                  Colors.purple,
+                ),
+                _buildMetricCard(
+                  'Categories',
+                  _totalCategories.toString(),
+                  Icons.folder,
+                  Colors.red,
+                ),
+                _buildMetricCard(
+                  'App Version',
+                  _appVersion,
+                  Icons.info,
+                  Colors.teal,
+                ),
               ],
             ),
             const SizedBox(height: 24),
-            const Text('Recent Activity', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+            const Text(
+              'Recent Activity',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            ),
             const SizedBox(height: 16),
             _buildActivityList(),
           ],
@@ -161,7 +217,12 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> with TickerProvider
     );
   }
 
-  Widget _buildMetricCard(String title, String value, IconData icon, Color color) {
+  Widget _buildMetricCard(
+    String title,
+    String value,
+    IconData icon,
+    Color color,
+  ) {
     return Card(
       elevation: 4,
       child: Padding(
@@ -171,9 +232,15 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> with TickerProvider
           children: [
             Icon(icon, size: 48, color: color),
             const SizedBox(height: 8),
-            Text(value, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+            Text(
+              value,
+              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+            ),
             const SizedBox(height: 4),
-            Text(title, style: TextStyle(fontSize: 14, color: Colors.grey[600])),
+            Text(
+              title,
+              style: TextStyle(fontSize: 14, color: Colors.grey[600]),
+            ),
           ],
         ),
       ),
@@ -190,7 +257,9 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> with TickerProvider
           leading: const Icon(Icons.history),
           title: Text('Activity ${index + 1}'),
           subtitle: Text('Description of activity ${index + 1}'),
-          trailing: Text('${DateTime.now().subtract(Duration(hours: index)).hour}:00'),
+          trailing: Text(
+            '${DateTime.now().subtract(Duration(hours: index)).hour}:00',
+          ),
         );
       },
     );
@@ -256,7 +325,16 @@ class _UsersManagementWidgetState extends State<UsersManagementWidget> {
     if (_searchQuery.isEmpty) {
       _filteredUsers = _users;
     } else {
-      _filteredUsers = _users.where((user) => user.name.toLowerCase().contains(_searchQuery.toLowerCase()) || user.email?.toLowerCase().contains(_searchQuery.toLowerCase()) == true).toList();
+      _filteredUsers = _users
+          .where(
+            (user) =>
+                user.name.toLowerCase().contains(_searchQuery.toLowerCase()) ||
+                user.email?.toLowerCase().contains(
+                      _searchQuery.toLowerCase(),
+                    ) ==
+                    true,
+          )
+          .toList();
     }
   }
 
@@ -267,7 +345,11 @@ class _UsersManagementWidgetState extends State<UsersManagementWidget> {
         Padding(
           padding: const EdgeInsets.all(16),
           child: TextField(
-            decoration: const InputDecoration(labelText: 'Search Users', prefixIcon: Icon(Icons.search), border: OutlineInputBorder()),
+            decoration: const InputDecoration(
+              labelText: 'Search Users',
+              prefixIcon: Icon(Icons.search),
+              border: OutlineInputBorder(),
+            ),
             onChanged: (value) {
               setState(() {
                 _searchQuery = value;
@@ -289,14 +371,25 @@ class _UsersManagementWidgetState extends State<UsersManagementWidget> {
                       leading: CircleAvatar(
                         child: user.profileImageUrl == null
                             ? Text(user.name[0].toUpperCase())
-                            : Image.network(user.profileImageUrl!, errorBuilder: (context, error, stackTrace) => CircleAvatar(child: Icon(Icons.person))),
+                            : Image.network(
+                                user.profileImageUrl!,
+                                errorBuilder: (context, error, stackTrace) =>
+                                    CircleAvatar(child: Icon(Icons.person)),
+                              ),
                       ),
                       title: Text(user.name),
                       subtitle: Text(user.email ?? 'No email'),
                       trailing: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          IconButton(icon: Icon(user.isAdmin! ? Icons.admin_panel_settings : Icons.person), onPressed: () => _toggleAdmin(user)),
+                          IconButton(
+                            icon: Icon(
+                              user.isAdmin!
+                                  ? Icons.admin_panel_settings
+                                  : Icons.person,
+                            ),
+                            onPressed: () => _toggleAdmin(user),
+                          ),
                           IconButton(
                             icon: const Icon(Icons.delete, color: Colors.red),
                             onPressed: () => _deleteUser(user),
@@ -318,10 +411,18 @@ class _UsersManagementWidgetState extends State<UsersManagementWidget> {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Toggle Admin Status'),
-        content: Text('Are you sure you want to ${user.isAdmin! ? 'remove admin rights from' : 'grant admin rights to'} ${user.name}?'),
+        content: Text(
+          'Are you sure you want to ${user.isAdmin! ? 'remove admin rights from' : 'grant admin rights to'} ${user.name}?',
+        ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
-          TextButton(onPressed: () => Navigator.pop(context, true), child: const Text('Confirm')),
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Confirm'),
+          ),
         ],
       ),
     );
@@ -341,14 +442,24 @@ class _UsersManagementWidgetState extends State<UsersManagementWidget> {
 
       // Track analytics
       if (_currentAdmin != null) {
-        await _analyticsService.logAdminUserPromoted(userId: user.id, adminId: _currentAdmin!.id, promoted: updatedUser.isAdmin!);
+        await _analyticsService.logAdminUserPromoted(
+          userId: user.id,
+          adminId: _currentAdmin!.id,
+          promoted: updatedUser.isAdmin!,
+        );
       }
 
       await _loadUsers(); // Refresh list
 
       if (mounted) {
         Navigator.pop(context); // Close loading dialog
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('${user.name} is now ${updatedUser.isAdmin! ? 'an admin' : 'not an admin'}')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              '${user.name} is now ${updatedUser.isAdmin! ? 'an admin' : 'not an admin'}',
+            ),
+          ),
+        );
       }
     } catch (e) {
       if (mounted) {
@@ -357,7 +468,10 @@ class _UsersManagementWidgetState extends State<UsersManagementWidget> {
           SnackBar(
             content: Text('Error updating user: $e'),
             backgroundColor: Colors.red,
-            action: SnackBarAction(label: 'Retry', onPressed: () => _toggleAdmin(user)),
+            action: SnackBarAction(
+              label: 'Retry',
+              onPressed: () => _toggleAdmin(user),
+            ),
           ),
         );
       }
@@ -369,9 +483,14 @@ class _UsersManagementWidgetState extends State<UsersManagementWidget> {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Delete User'),
-        content: Text('Are you sure you want to delete ${user.name}?\n\nThis will permanently delete:\n• User account\n• All tasks\n• All categories\n• All moods\n\nThis action cannot be undone.'),
+        content: Text(
+          'Are you sure you want to delete ${user.name}?\n\nThis will permanently delete:\n• User account\n• All tasks\n• All categories\n• All moods\n\nThis action cannot be undone.',
+        ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
             style: TextButton.styleFrom(foregroundColor: Colors.red),
@@ -395,14 +514,23 @@ class _UsersManagementWidgetState extends State<UsersManagementWidget> {
 
       // Track analytics
       if (_currentAdmin != null) {
-        await _analyticsService.logAdminUserDeleted(deletedUserId: user.id, adminId: _currentAdmin!.id);
+        await _analyticsService.logAdminUserDeleted(
+          deletedUserId: user.id,
+          adminId: _currentAdmin!.id,
+        );
       }
 
       await _loadUsers(); // Refresh list
 
       if (mounted) {
         Navigator.pop(context); // Close loading dialog
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('${user.name} and all associated data deleted successfully')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              '${user.name} and all associated data deleted successfully',
+            ),
+          ),
+        );
       }
     } catch (e) {
       if (mounted) {
@@ -411,7 +539,10 @@ class _UsersManagementWidgetState extends State<UsersManagementWidget> {
           SnackBar(
             content: Text('Error deleting user: $e'),
             backgroundColor: Colors.red,
-            action: SnackBarAction(label: 'Retry', onPressed: () => _deleteUser(user)),
+            action: SnackBarAction(
+              label: 'Retry',
+              onPressed: () => _deleteUser(user),
+            ),
           ),
         );
       }
@@ -434,7 +565,12 @@ class _UsersManagementWidgetState extends State<UsersManagementWidget> {
             if (user.birthday != null) Text('Birthday: ${user.birthday}'),
           ],
         ),
-        actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('Close'))],
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Close'),
+          ),
+        ],
       ),
     );
   }
@@ -478,7 +614,10 @@ class _TasksManagementWidgetState extends State<TasksManagementWidget> {
     setState(() => _isLoading = true);
 
     // Load tasks and users in parallel
-    final results = await Future.wait([_adminService.getAllTasks(), _adminService.getAllUsers()]);
+    final results = await Future.wait([
+      _adminService.getAllTasks(),
+      _adminService.getAllUsers(),
+    ]);
 
     _tasks = results[0] as List<Task>;
     final users = results[1] as List<User>;
@@ -506,7 +645,18 @@ class _TasksManagementWidgetState extends State<TasksManagementWidget> {
     } else {
       _filteredTasksByUser = {};
       for (var entry in _tasksByUser.entries) {
-        final userTasks = entry.value.where((task) => task.title.toLowerCase().contains(_searchQuery.toLowerCase()) || task.description?.toLowerCase().contains(_searchQuery.toLowerCase()) == true).toList();
+        final userTasks = entry.value
+            .where(
+              (task) =>
+                  task.title.toLowerCase().contains(
+                    _searchQuery.toLowerCase(),
+                  ) ||
+                  task.description?.toLowerCase().contains(
+                        _searchQuery.toLowerCase(),
+                      ) ==
+                      true,
+            )
+            .toList();
         if (userTasks.isNotEmpty) {
           _filteredTasksByUser[entry.key] = userTasks;
         }
@@ -521,7 +671,11 @@ class _TasksManagementWidgetState extends State<TasksManagementWidget> {
         Padding(
           padding: const EdgeInsets.all(16),
           child: TextField(
-            decoration: const InputDecoration(labelText: 'Search Tasks', prefixIcon: Icon(Icons.search), border: OutlineInputBorder()),
+            decoration: const InputDecoration(
+              labelText: 'Search Tasks',
+              prefixIcon: Icon(Icons.search),
+              border: OutlineInputBorder(),
+            ),
             onChanged: (value) {
               setState(() {
                 _searchQuery = value;
@@ -544,19 +698,38 @@ class _TasksManagementWidgetState extends State<TasksManagementWidget> {
 
                     return ExpansionTile(
                       title: Text(userName),
-                      subtitle: Text('${userTasks.length} task${userTasks.length == 1 ? '' : 's'}'),
-                      leading: CircleAvatar(child: Text(userTasks.length.toString())),
+                      subtitle: Text(
+                        '${userTasks.length} task${userTasks.length == 1 ? '' : 's'}',
+                      ),
+                      leading: CircleAvatar(
+                        child: Text(userTasks.length.toString()),
+                      ),
                       children: userTasks.map((task) {
                         return ListTile(
-                          leading: Icon(task.isCompleted ? Icons.check_circle : Icons.radio_button_unchecked, color: task.isCompleted ? Colors.green : Colors.grey),
+                          leading: Icon(
+                            task.isCompleted
+                                ? Icons.check_circle
+                                : Icons.radio_button_unchecked,
+                            color: task.isCompleted
+                                ? Colors.green
+                                : Colors.grey,
+                          ),
                           title: Text(task.title),
                           subtitle: Text(task.description ?? 'No description'),
                           trailing: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              IconButton(icon: Icon(task.isCompleted ? Icons.undo : Icons.check), onPressed: () => _toggleCompletion(task)),
                               IconButton(
-                                icon: const Icon(Icons.delete, color: Colors.red),
+                                icon: Icon(
+                                  task.isCompleted ? Icons.undo : Icons.check,
+                                ),
+                                onPressed: () => _toggleCompletion(task),
+                              ),
+                              IconButton(
+                                icon: const Icon(
+                                  Icons.delete,
+                                  color: Colors.red,
+                                ),
                                 onPressed: () => _deleteTask(task),
                               ),
                             ],
@@ -579,16 +752,30 @@ class _TasksManagementWidgetState extends State<TasksManagementWidget> {
 
       // Track analytics
       if (_currentAdmin != null) {
-        await _analyticsService.logAdminTaskUpdated(taskId: task.id, adminId: _currentAdmin!.id);
+        await _analyticsService.logAdminTaskUpdated(
+          taskId: task.id,
+          adminId: _currentAdmin!.id,
+        );
       }
 
       await _loadData(); // Refresh list
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('${task.title} ${updatedTask.isCompleted ? 'completed' : 'marked incomplete'}')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              '${task.title} ${updatedTask.isCompleted ? 'completed' : 'marked incomplete'}',
+            ),
+          ),
+        );
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Error updating task: $e'), backgroundColor: Colors.red));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Error updating task: $e'),
+            backgroundColor: Colors.red,
+          ),
+        );
       }
     }
   }
@@ -600,7 +787,10 @@ class _TasksManagementWidgetState extends State<TasksManagementWidget> {
         title: const Text('Delete Task'),
         content: Text('Are you sure you want to delete "${task.title}"?'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
             style: TextButton.styleFrom(foregroundColor: Colors.red),
@@ -624,14 +814,19 @@ class _TasksManagementWidgetState extends State<TasksManagementWidget> {
 
       // Track analytics
       if (_currentAdmin != null) {
-        await _analyticsService.logAdminTaskDeleted(taskId: task.id, adminId: _currentAdmin!.id);
+        await _analyticsService.logAdminTaskDeleted(
+          taskId: task.id,
+          adminId: _currentAdmin!.id,
+        );
       }
 
       await _loadData(); // Refresh list
 
       if (mounted) {
         Navigator.pop(context); // Close loading dialog
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('${task.title} deleted successfully')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('${task.title} deleted successfully')),
+        );
       }
     } catch (e) {
       if (mounted) {
@@ -640,7 +835,10 @@ class _TasksManagementWidgetState extends State<TasksManagementWidget> {
           SnackBar(
             content: Text('Error deleting task: $e'),
             backgroundColor: Colors.red,
-            action: SnackBarAction(label: 'Retry', onPressed: () => _deleteTask(task)),
+            action: SnackBarAction(
+              label: 'Retry',
+              onPressed: () => _deleteTask(task),
+            ),
           ),
         );
       }
@@ -665,7 +863,12 @@ class _TasksManagementWidgetState extends State<TasksManagementWidget> {
             Text('Updated: ${task.updatedAt}'),
           ],
         ),
-        actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('Close'))],
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Close'),
+          ),
+        ],
       ),
     );
   }
@@ -675,10 +878,12 @@ class CategoriesManagementWidget extends StatefulWidget {
   const CategoriesManagementWidget({super.key});
 
   @override
-  State<CategoriesManagementWidget> createState() => _CategoriesManagementWidgetState();
+  State<CategoriesManagementWidget> createState() =>
+      _CategoriesManagementWidgetState();
 }
 
-class _CategoriesManagementWidgetState extends State<CategoriesManagementWidget> {
+class _CategoriesManagementWidgetState
+    extends State<CategoriesManagementWidget> {
   final AdminService _adminService = AdminService();
   late AnalyticsService _analyticsService;
   User? _currentAdmin;
@@ -714,7 +919,13 @@ class _CategoriesManagementWidgetState extends State<CategoriesManagementWidget>
     if (_searchQuery.isEmpty) {
       _filteredCategories = _categories;
     } else {
-      _filteredCategories = _categories.where((category) => category.name.toLowerCase().contains(_searchQuery.toLowerCase())).toList();
+      _filteredCategories = _categories
+          .where(
+            (category) => category.name.toLowerCase().contains(
+              _searchQuery.toLowerCase(),
+            ),
+          )
+          .toList();
     }
   }
 
@@ -728,7 +939,11 @@ class _CategoriesManagementWidgetState extends State<CategoriesManagementWidget>
             children: [
               Expanded(
                 child: TextField(
-                  decoration: const InputDecoration(labelText: 'Search Categories', prefixIcon: Icon(Icons.search), border: OutlineInputBorder()),
+                  decoration: const InputDecoration(
+                    labelText: 'Search Categories',
+                    prefixIcon: Icon(Icons.search),
+                    border: OutlineInputBorder(),
+                  ),
                   onChanged: (value) {
                     setState(() {
                       _searchQuery = value;
@@ -738,7 +953,11 @@ class _CategoriesManagementWidgetState extends State<CategoriesManagementWidget>
                 ),
               ),
               const SizedBox(width: 16),
-              ElevatedButton.icon(onPressed: _showAddCategoryDialog, icon: const Icon(Icons.add), label: const Text('Add Category')),
+              ElevatedButton.icon(
+                onPressed: _showAddCategoryDialog,
+                icon: const Icon(Icons.add),
+                label: const Text('Add Category'),
+              ),
             ],
           ),
         ),
@@ -754,7 +973,10 @@ class _CategoriesManagementWidgetState extends State<CategoriesManagementWidget>
                     return ListTile(
                       leading: CircleAvatar(
                         backgroundColor: category.color,
-                        child: Text(category.icon, style: const TextStyle(color: Colors.white)),
+                        child: Text(
+                          category.icon,
+                          style: const TextStyle(color: Colors.white),
+                        ),
                       ),
                       title: Text(category.name),
                       subtitle: Text('Tasks: ${category.tasksCount}'),
@@ -791,7 +1013,9 @@ class _CategoriesManagementWidgetState extends State<CategoriesManagementWidget>
   void _showCategoryDialog(Category? category) {
     final isEditing = category != null;
     final nameController = TextEditingController(text: category?.name ?? '');
-    final iconController = TextEditingController(text: category?.icon ?? 'folder');
+    final iconController = TextEditingController(
+      text: category?.icon ?? 'folder',
+    );
     Color selectedColor = category?.color ?? Colors.blue;
 
     showDialog(
@@ -809,14 +1033,22 @@ class _CategoriesManagementWidgetState extends State<CategoriesManagementWidget>
               const SizedBox(height: 16),
               TextField(
                 controller: iconController,
-                decoration: const InputDecoration(labelText: 'Icon (emoji or text)'),
+                decoration: const InputDecoration(
+                  labelText: 'Icon (emoji or text)',
+                ),
               ),
               const SizedBox(height: 16),
               Row(
                 children: [
                   const Text('Color: '),
                   const SizedBox(width: 16),
-                  ...[Colors.red, Colors.blue, Colors.green, Colors.orange, Colors.purple].map(
+                  ...[
+                    Colors.red,
+                    Colors.blue,
+                    Colors.green,
+                    Colors.orange,
+                    Colors.purple,
+                  ].map(
                     (color) => GestureDetector(
                       onTap: () => setState(() => selectedColor = color),
                       child: Container(
@@ -826,7 +1058,9 @@ class _CategoriesManagementWidgetState extends State<CategoriesManagementWidget>
                         decoration: BoxDecoration(
                           color: color,
                           shape: BoxShape.circle,
-                          border: selectedColor == color ? Border.all(color: Colors.black, width: 2) : null,
+                          border: selectedColor == color
+                              ? Border.all(color: Colors.black, width: 2)
+                              : null,
                         ),
                       ),
                     ),
@@ -836,7 +1070,10 @@ class _CategoriesManagementWidgetState extends State<CategoriesManagementWidget>
             ],
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Cancel'),
+            ),
             TextButton(
               onPressed: () async {
                 final name = nameController.text.trim();
@@ -856,19 +1093,31 @@ class _CategoriesManagementWidgetState extends State<CategoriesManagementWidget>
                     await _adminService.updateCategory(newCategory);
                     // Track analytics for update
                     if (_currentAdmin != null) {
-                      await _analyticsService.logAdminCategoryUpdated(categoryId: newCategory.id, adminId: _currentAdmin!.id);
+                      await _analyticsService.logAdminCategoryUpdated(
+                        categoryId: newCategory.id,
+                        adminId: _currentAdmin!.id,
+                      );
                     }
                   } else {
                     await _adminService.createCategory(newCategory);
                     // Track analytics for creation
                     if (_currentAdmin != null) {
-                      await _analyticsService.logAdminCategoryCreated(categoryId: newCategory.id, adminId: _currentAdmin!.id);
+                      await _analyticsService.logAdminCategoryCreated(
+                        categoryId: newCategory.id,
+                        adminId: _currentAdmin!.id,
+                      );
                     }
                   }
 
                   await _loadCategories();
                   Navigator.pop(context);
-                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('${isEditing ? 'Updated' : 'Added'} category: $name')));
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        '${isEditing ? 'Updated' : 'Added'} category: $name',
+                      ),
+                    ),
+                  );
                 }
               },
               child: Text(isEditing ? 'Update' : 'Add'),
@@ -884,9 +1133,14 @@ class _CategoriesManagementWidgetState extends State<CategoriesManagementWidget>
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Delete Category'),
-        content: Text('Are you sure you want to delete "${category.name}"?\n\nNote: If this category is being used by any tasks, deletion will fail. Please reassign those tasks first.'),
+        content: Text(
+          'Are you sure you want to delete "${category.name}"?\n\nNote: If this category is being used by any tasks, deletion will fail. Please reassign those tasks first.',
+        ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
             style: TextButton.styleFrom(foregroundColor: Colors.red),
@@ -910,21 +1164,30 @@ class _CategoriesManagementWidgetState extends State<CategoriesManagementWidget>
 
       // Track analytics
       if (_currentAdmin != null) {
-        await _analyticsService.logAdminCategoryDeleted(categoryId: category.id, adminId: _currentAdmin!.id);
+        await _analyticsService.logAdminCategoryDeleted(
+          categoryId: category.id,
+          adminId: _currentAdmin!.id,
+        );
       }
 
       await _loadCategories();
 
       if (mounted) {
         Navigator.pop(context); // Close loading dialog
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Category "${category.name}" deleted successfully')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Category "${category.name}" deleted successfully'),
+          ),
+        );
       }
     } catch (e) {
       if (mounted) {
         Navigator.pop(context); // Close loading dialog
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Error deleting category: ${e.toString().replaceAll('Exception: ', '')}'),
+            content: Text(
+              'Error deleting category: ${e.toString().replaceAll('Exception: ', '')}',
+            ),
             backgroundColor: Colors.red,
             duration: const Duration(seconds: 5),
             action: SnackBarAction(label: 'OK', onPressed: () {}),
@@ -942,9 +1205,19 @@ class _CategoriesManagementWidgetState extends State<CategoriesManagementWidget>
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: [Text('Icon: ${category.icon}'), Text('Tasks Count: ${category.tasksCount}'), Text('Default: ${category.isDefault ? 'Yes' : 'No'}'), Text('Created: ${category.createdAt}')],
+          children: [
+            Text('Icon: ${category.icon}'),
+            Text('Tasks Count: ${category.tasksCount}'),
+            Text('Default: ${category.isDefault ? 'Yes' : 'No'}'),
+            Text('Created: ${category.createdAt}'),
+          ],
         ),
-        actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('Close'))],
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Close'),
+          ),
+        ],
       ),
     );
   }
@@ -954,7 +1227,8 @@ class SettingsManagementWidget extends StatefulWidget {
   const SettingsManagementWidget({super.key});
 
   @override
-  State<SettingsManagementWidget> createState() => _SettingsManagementWidgetState();
+  State<SettingsManagementWidget> createState() =>
+      _SettingsManagementWidgetState();
 }
 
 class _SettingsManagementWidgetState extends State<SettingsManagementWidget> {
@@ -1024,7 +1298,10 @@ class _SettingsManagementWidgetState extends State<SettingsManagementWidget> {
             children: [
               Icon(Icons.settings, size: 32, color: theme.colorScheme.primary),
               const SizedBox(width: 12),
-              const Text('App Settings', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+              const Text(
+                'App Settings',
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+              ),
             ],
           ),
           const SizedBox(height: 24),
@@ -1035,7 +1312,10 @@ class _SettingsManagementWidgetState extends State<SettingsManagementWidget> {
           const SizedBox(height: 24),
 
           // General Settings
-          const Text('General Settings', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+          const Text(
+            'General Settings',
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          ),
           const SizedBox(height: 16),
           Card(
             elevation: 2,
@@ -1044,10 +1324,24 @@ class _SettingsManagementWidgetState extends State<SettingsManagementWidget> {
               child: Column(
                 children: [
                   SwitchListTile(
-                    title: const Text('User Registration', style: TextStyle(fontWeight: FontWeight.w500)),
-                    subtitle: Text(_settings!.registrationEnabled ? 'New users can register' : 'Registration is disabled'),
+                    title: const Text(
+                      'User Registration',
+                      style: TextStyle(fontWeight: FontWeight.w500),
+                    ),
+                    subtitle: Text(
+                      _settings!.registrationEnabled
+                          ? 'New users can register'
+                          : 'Registration is disabled',
+                    ),
                     value: _settings!.registrationEnabled,
-                    secondary: Icon(_settings!.registrationEnabled ? Icons.person_add : Icons.person_off, color: _settings!.registrationEnabled ? Colors.green : Colors.grey),
+                    secondary: Icon(
+                      _settings!.registrationEnabled
+                          ? Icons.person_add
+                          : Icons.person_off,
+                      color: _settings!.registrationEnabled
+                          ? Colors.green
+                          : Colors.grey,
+                    ),
                     onChanged: (value) => _toggleRegistration(value),
                   ),
                 ],
@@ -1058,7 +1352,10 @@ class _SettingsManagementWidgetState extends State<SettingsManagementWidget> {
           const SizedBox(height: 24),
 
           // App Information
-          const Text('App Information', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+          const Text(
+            'App Information',
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          ),
           const SizedBox(height: 16),
           Card(
             elevation: 2,
@@ -1068,21 +1365,39 @@ class _SettingsManagementWidgetState extends State<SettingsManagementWidget> {
                 children: [
                   ListTile(
                     leading: const Icon(Icons.info, color: Colors.blue),
-                    title: const Text('App Version', style: TextStyle(fontWeight: FontWeight.w500)),
+                    title: const Text(
+                      'App Version',
+                      style: TextStyle(fontWeight: FontWeight.w500),
+                    ),
                     subtitle: Text(_appVersion),
-                    trailing: const Icon(Icons.check_circle, color: Colors.green),
+                    trailing: const Icon(
+                      Icons.check_circle,
+                      color: Colors.green,
+                    ),
                   ),
                   const Divider(height: 1),
                   ListTile(
                     leading: const Icon(Icons.email, color: Colors.orange),
-                    title: const Text('Support Email', style: TextStyle(fontWeight: FontWeight.w500)),
+                    title: const Text(
+                      'Support Email',
+                      style: TextStyle(fontWeight: FontWeight.w500),
+                    ),
                     subtitle: Text(_settings!.supportEmail),
-                    trailing: IconButton(icon: const Icon(Icons.edit), onPressed: () => _editSupportEmail()),
+                    trailing: IconButton(
+                      icon: const Icon(Icons.edit),
+                      onPressed: () => _editSupportEmail(),
+                    ),
                   ),
                   const Divider(height: 1),
                   ListTile(
-                    leading: const Icon(Icons.access_time, color: Colors.purple),
-                    title: const Text('Last Updated', style: TextStyle(fontWeight: FontWeight.w500)),
+                    leading: const Icon(
+                      Icons.access_time,
+                      color: Colors.purple,
+                    ),
+                    title: const Text(
+                      'Last Updated',
+                      style: TextStyle(fontWeight: FontWeight.w500),
+                    ),
                     subtitle: Text(_formatDateTime(_settings!.lastUpdated)),
                   ),
                 ],
@@ -1107,8 +1422,19 @@ class _SettingsManagementWidgetState extends State<SettingsManagementWidget> {
               children: [
                 Container(
                   padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(color: isActive ? Colors.red.shade100 : Colors.green.shade100, borderRadius: BorderRadius.circular(12)),
-                  child: Icon(isActive ? Icons.construction : Icons.check_circle, color: isActive ? Colors.red.shade700 : Colors.green.shade700, size: 32),
+                  decoration: BoxDecoration(
+                    color: isActive
+                        ? Colors.red.shade100
+                        : Colors.green.shade100,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Icon(
+                    isActive ? Icons.construction : Icons.check_circle,
+                    color: isActive
+                        ? Colors.red.shade700
+                        : Colors.green.shade700,
+                    size: 32,
+                  ),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
@@ -1117,17 +1443,38 @@ class _SettingsManagementWidgetState extends State<SettingsManagementWidget> {
                     children: [
                       Text(
                         'Maintenance Mode',
-                        style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: isActive ? Colors.red.shade900 : Colors.green.shade900),
+                        style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                          color: isActive
+                              ? Colors.red.shade900
+                              : Colors.green.shade900,
+                        ),
                       ),
                       const SizedBox(height: 4),
-                      Text(isActive ? 'App is in maintenance mode' : 'App is running normally', style: TextStyle(color: isActive ? Colors.red.shade700 : Colors.green.shade700, fontSize: 13)),
+                      Text(
+                        isActive
+                            ? 'App is in maintenance mode'
+                            : 'App is running normally',
+                        style: TextStyle(
+                          color: isActive
+                              ? Colors.red.shade700
+                              : Colors.green.shade700,
+                          fontSize: 13,
+                        ),
+                      ),
                     ],
                   ),
                 ),
                 // زر تبديل كبير وواضح
                 Transform.scale(
                   scale: 1.3,
-                  child: Switch(value: isActive, onChanged: (value) => _toggleMaintenanceMode(value), activeColor: Colors.red.shade700, inactiveThumbColor: Colors.green.shade700),
+                  child: Switch(
+                    value: isActive,
+                    onChanged: (value) => _toggleMaintenanceMode(value),
+                    activeColor: Colors.red.shade700,
+                    inactiveThumbColor: Colors.green.shade700,
+                  ),
                 ),
               ],
             ),
@@ -1147,7 +1494,10 @@ class _SettingsManagementWidgetState extends State<SettingsManagementWidget> {
                     Expanded(
                       child: Text(
                         '⚠️ Only admins can access the app',
-                        style: TextStyle(color: Colors.red.shade900, fontWeight: FontWeight.w500),
+                        style: TextStyle(
+                          color: Colors.red.shade900,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                     ),
                   ],
@@ -1195,9 +1545,18 @@ class _SettingsManagementWidgetState extends State<SettingsManagementWidget> {
       builder: (context) => AlertDialog(
         title: Row(
           children: [
-            Icon(value ? Icons.construction : Icons.check_circle, color: value ? Colors.red : Colors.green),
+            Icon(
+              value ? Icons.construction : Icons.check_circle,
+              color: value ? Colors.red : Colors.green,
+            ),
             const SizedBox(width: 8),
-            Expanded(child: Text(value ? 'Enable Maintenance Mode' : 'Disable Maintenance Mode', overflow: TextOverflow.ellipsis, maxLines: 2)),
+            Expanded(
+              child: Text(
+                value ? 'Enable Maintenance Mode' : 'Disable Maintenance Mode',
+                overflow: TextOverflow.ellipsis,
+                maxLines: 2,
+              ),
+            ),
           ],
         ),
         content: Column(
@@ -1205,7 +1564,9 @@ class _SettingsManagementWidgetState extends State<SettingsManagementWidget> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              value ? 'Are you sure you want to put the app in maintenance mode?\n\n⚠️ This will:' : 'Are you sure you want to disable maintenance mode?\n\nThis will:',
+              value
+                  ? 'Are you sure you want to put the app in maintenance mode?\n\n⚠️ This will:'
+                  : 'Are you sure you want to disable maintenance mode?\n\nThis will:',
               style: const TextStyle(fontWeight: FontWeight.w500),
             ),
             const SizedBox(height: 12),
@@ -1220,10 +1581,15 @@ class _SettingsManagementWidgetState extends State<SettingsManagementWidget> {
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
           ElevatedButton(
             onPressed: () => Navigator.pop(context, true),
-            style: ElevatedButton.styleFrom(backgroundColor: value ? Colors.red : Colors.green),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: value ? Colors.red : Colors.green,
+            ),
             child: Text(value ? 'Enable' : 'Disable'),
           ),
         ],
@@ -1241,9 +1607,13 @@ class _SettingsManagementWidgetState extends State<SettingsManagementWidget> {
 
     try {
       if (value) {
-        await _maintenanceService.enableMaintenanceMode(adminId: _currentAdmin!.id);
+        await _maintenanceService.enableMaintenanceMode(
+          adminId: _currentAdmin!.id,
+        );
       } else {
-        await _maintenanceService.disableMaintenanceMode(adminId: _currentAdmin!.id);
+        await _maintenanceService.disableMaintenanceMode(
+          adminId: _currentAdmin!.id,
+        );
       }
 
       // Track analytics
@@ -1259,12 +1629,23 @@ class _SettingsManagementWidgetState extends State<SettingsManagementWidget> {
 
       if (mounted) {
         Navigator.pop(context); // Close loading
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(value ? '✅ Maintenance mode enabled' : '✅ Maintenance mode disabled'), backgroundColor: value ? Colors.orange : Colors.green));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              value
+                  ? '✅ Maintenance mode enabled'
+                  : '✅ Maintenance mode disabled',
+            ),
+            backgroundColor: value ? Colors.orange : Colors.green,
+          ),
+        );
       }
     } catch (e) {
       if (mounted) {
         Navigator.pop(context); // Close loading
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red),
+        );
       }
     }
   }
@@ -1273,7 +1654,9 @@ class _SettingsManagementWidgetState extends State<SettingsManagementWidget> {
   void _editMaintenanceMessage() async {
     if (_currentAdmin == null || _settings == null) return;
 
-    final controller = TextEditingController(text: _settings!.maintenanceMessage);
+    final controller = TextEditingController(
+      text: _settings!.maintenanceMessage,
+    );
 
     final newMessage = await showDialog<String>(
       context: context,
@@ -1282,10 +1665,17 @@ class _SettingsManagementWidgetState extends State<SettingsManagementWidget> {
         content: TextField(
           controller: controller,
           maxLines: 3,
-          decoration: const InputDecoration(labelText: 'Message', hintText: 'Enter the message users will see...', border: OutlineInputBorder()),
+          decoration: const InputDecoration(
+            labelText: 'Message',
+            hintText: 'Enter the message users will see...',
+            border: OutlineInputBorder(),
+          ),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel'),
+          ),
           ElevatedButton(
             onPressed: () {
               final text = controller.text.trim();
@@ -1299,19 +1689,27 @@ class _SettingsManagementWidgetState extends State<SettingsManagementWidget> {
       ),
     );
 
-    if (newMessage == null || newMessage == _settings!.maintenanceMessage) return;
+    if (newMessage == null || newMessage == _settings!.maintenanceMessage)
+      return;
 
     try {
-      await _maintenanceService.updateMaintenanceMessage(adminId: _currentAdmin!.id, message: newMessage);
+      await _maintenanceService.updateMaintenanceMessage(
+        adminId: _currentAdmin!.id,
+        message: newMessage,
+      );
 
       await _loadSettings();
 
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('✅ Maintenance message updated')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('✅ Maintenance message updated')),
+        );
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red),
+        );
       }
     }
   }
@@ -1321,16 +1719,27 @@ class _SettingsManagementWidgetState extends State<SettingsManagementWidget> {
     if (_currentAdmin == null) return;
 
     try {
-      await _maintenanceService.updateSetting(adminId: _currentAdmin!.id, registrationEnabled: value);
+      await _maintenanceService.updateSetting(
+        adminId: _currentAdmin!.id,
+        registrationEnabled: value,
+      );
 
       await _loadSettings();
 
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(value ? '✅ Registration enabled' : '⚠️ Registration disabled')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              value ? '✅ Registration enabled' : '⚠️ Registration disabled',
+            ),
+          ),
+        );
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red),
+        );
       }
     }
   }
@@ -1348,10 +1757,17 @@ class _SettingsManagementWidgetState extends State<SettingsManagementWidget> {
         content: TextField(
           controller: controller,
           keyboardType: TextInputType.emailAddress,
-          decoration: const InputDecoration(labelText: 'Email', hintText: 'support@example.com', border: OutlineInputBorder()),
+          decoration: const InputDecoration(
+            labelText: 'Email',
+            hintText: 'support@example.com',
+            border: OutlineInputBorder(),
+          ),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel'),
+          ),
           ElevatedButton(
             onPressed: () {
               final text = controller.text.trim();
@@ -1368,16 +1784,23 @@ class _SettingsManagementWidgetState extends State<SettingsManagementWidget> {
     if (newEmail == null || newEmail == _settings!.supportEmail) return;
 
     try {
-      await _maintenanceService.updateSetting(adminId: _currentAdmin!.id, supportEmail: newEmail);
+      await _maintenanceService.updateSetting(
+        adminId: _currentAdmin!.id,
+        supportEmail: newEmail,
+      );
 
       await _loadSettings();
 
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('✅ Support email updated')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('✅ Support email updated')),
+        );
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red),
+        );
       }
     }
   }

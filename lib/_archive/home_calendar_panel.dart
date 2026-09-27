@@ -12,13 +12,19 @@ class HomeCalendarPanel extends StatefulWidget {
   final HomeScreenController controller;
   final void Function(DateTime date, List<Task> dayTasks)? onDayLongPress;
   final void Function(Task task, DateTime newDate)? onTaskReschedule;
-  const HomeCalendarPanel({super.key, required this.controller, this.onDayLongPress, this.onTaskReschedule});
+  const HomeCalendarPanel({
+    super.key,
+    required this.controller,
+    this.onDayLongPress,
+    this.onTaskReschedule,
+  });
 
   @override
   State<HomeCalendarPanel> createState() => _HomeCalendarPanelState();
 }
 
-class _HomeCalendarPanelState extends State<HomeCalendarPanel> with AutomaticKeepAliveClientMixin {
+class _HomeCalendarPanelState extends State<HomeCalendarPanel>
+    with AutomaticKeepAliveClientMixin {
   @override
   bool get wantKeepAlive => true;
 
@@ -38,10 +44,13 @@ class _HomeCalendarPanelState extends State<HomeCalendarPanel> with AutomaticKee
             }
 
             // Filter by selected category
-            final selectedCategoryId = widget.controller.selectedCategoryId.value;
+            final selectedCategoryId =
+                widget.controller.selectedCategoryId.value;
             List<Task> calendarTasks = state.tasks;
             if (selectedCategoryId != null) {
-              calendarTasks = state.tasks.where((t) => t.categoryId == selectedCategoryId).toList();
+              calendarTasks = state.tasks
+                  .where((t) => t.categoryId == selectedCategoryId)
+                  .toList();
             }
 
             return CalendarSection(

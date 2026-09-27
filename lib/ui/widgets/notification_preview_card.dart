@@ -6,7 +6,11 @@ class NotificationPreviewCard extends StatelessWidget {
   final NotificationItem notification;
   final VoidCallback? onTest;
 
-  const NotificationPreviewCard({super.key, required this.notification, this.onTest});
+  const NotificationPreviewCard({
+    super.key,
+    required this.notification,
+    this.onTest,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -23,18 +27,32 @@ class NotificationPreviewCard extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: theme.colorScheme.primaryContainer,
-              borderRadius: const BorderRadius.only(topLeft: Radius.circular(12), topRight: Radius.circular(12)),
+              borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(12),
+                topRight: Radius.circular(12),
+              ),
             ),
             child: Row(
               children: [
-                Icon(_getTypeIcon(notification.type), color: _getTypeColor(notification.type)),
+                Icon(
+                  _getTypeIcon(notification.type),
+                  color: _getTypeColor(notification.type),
+                ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Notification Preview', style: theme.textTheme.labelSmall),
-                      Text(_getTypeLabel(notification.type), style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold)),
+                      Text(
+                        'Notification Preview',
+                        style: theme.textTheme.labelSmall,
+                      ),
+                      Text(
+                        _getTypeLabel(notification.type),
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -49,7 +67,9 @@ class NotificationPreviewCard extends StatelessWidget {
             width: double.infinity,
             decoration: BoxDecoration(
               color: theme.colorScheme.surface,
-              border: Border.all(color: theme.colorScheme.outline.withOpacity(0.2)),
+              border: Border.all(
+                color: theme.colorScheme.outline.withOpacity(0.2),
+              ),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -59,8 +79,15 @@ class NotificationPreviewCard extends StatelessWidget {
                   children: [
                     Container(
                       padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(color: theme.colorScheme.primary, borderRadius: BorderRadius.circular(8)),
-                      child: const Icon(Icons.check_circle, color: Colors.white, size: 16),
+                      decoration: BoxDecoration(
+                        color: theme.colorScheme.primary,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: const Icon(
+                        Icons.check_circle,
+                        color: Colors.white,
+                        size: 16,
+                      ),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
@@ -68,11 +95,21 @@ class NotificationPreviewCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text('Tazbeet', style: theme.textTheme.labelSmall),
-                          Text(notification.title, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+                          Text(
+                            notification.title,
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
                         ],
                       ),
                     ),
-                    Text('now', style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.outline)),
+                    Text(
+                      'now',
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: theme.colorScheme.outline,
+                      ),
+                    ),
                   ],
                 ),
 
@@ -89,8 +126,17 @@ class NotificationPreviewCard extends StatelessWidget {
                     children: notification.actionButtons.map((action) {
                       return OutlinedButton(
                         onPressed: () {},
-                        style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8), minimumSize: Size.zero),
-                        child: Text(action, style: const TextStyle(fontSize: 12)),
+                        style: OutlinedButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 8,
+                          ),
+                          minimumSize: Size.zero,
+                        ),
+                        child: Text(
+                          action,
+                          style: const TextStyle(fontSize: 12),
+                        ),
                       );
                     }).toList(),
                   ),
@@ -109,7 +155,10 @@ class NotificationPreviewCard extends StatelessWidget {
                   onPressed: onTest,
                   icon: const Icon(Icons.send),
                   label: const Text('Send Test Notification'),
-                  style: ElevatedButton.styleFrom(backgroundColor: theme.colorScheme.primary, foregroundColor: theme.colorScheme.onPrimary),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: theme.colorScheme.primary,
+                    foregroundColor: theme.colorScheme.onPrimary,
+                  ),
                 ),
               ),
             ),
@@ -150,7 +199,11 @@ class NotificationPreviewCard extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: TextStyle(color: color, fontSize: 10, fontWeight: FontWeight.bold),
+        style: TextStyle(
+          color: color,
+          fontSize: 10,
+          fontWeight: FontWeight.bold,
+        ),
       ),
     );
   }

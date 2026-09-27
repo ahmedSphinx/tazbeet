@@ -32,13 +32,19 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   }
 
   void _onAuthStarted(AuthStarted event, Emitter<AuthState> emit) async {
-    AppLogging.logInfo('Auth started - initializing authentication state monitoring', name: 'AuthBloc');
+    AppLogging.logInfo(
+      'Auth started - initializing authentication state monitoring',
+      name: 'AuthBloc',
+    );
     emit(AuthLoading());
 
     try {
       _authSubscription = _authService.authStateChanges!.listen(
         (user) {
-          AppLogging.logInfo('Auth state changed - user: ${user?.uid ?? 'null'}', name: 'AuthBloc');
+          AppLogging.logInfo(
+            'Auth state changed - user: ${user?.uid ?? 'null'}',
+            name: 'AuthBloc',
+          );
           if (user != null) {
             add(AuthLoggedIn());
           } else {
@@ -46,7 +52,11 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
           }
         },
         onError: (error) {
-          AppLogging.logError('Error in auth state changes stream', name: 'AuthBloc', error: error);
+          AppLogging.logError(
+            'Error in auth state changes stream',
+            name: 'AuthBloc',
+            error: error,
+          );
           emit(AuthError('Authentication state monitoring failed: $error'));
         },
       );
@@ -54,17 +64,27 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       // Fallback: if no state change after 3 seconds, emit Unauthenticated
       await Future.delayed(const Duration(seconds: 3));
       if (state is AuthLoading) {
-        AppLogging.logWarning('Auth timeout - no state change received, emitting AuthUnauthenticated', name: 'AuthBloc');
+        AppLogging.logWarning(
+          'Auth timeout - no state change received, emitting AuthUnauthenticated',
+          name: 'AuthBloc',
+        );
         emit(AuthUnauthenticated());
       }
     } catch (e) {
-      AppLogging.logError('Error initializing auth state monitoring', name: 'AuthBloc', error: e);
+      AppLogging.logError(
+        'Error initializing auth state monitoring',
+        name: 'AuthBloc',
+        error: e,
+      );
       emit(AuthUnauthenticated());
     }
   }
 
   /// Common post-sign-in handling: save user, sync data, setup first-time user
-  Future<void> _handlePostSignIn({required firebase_auth.User firebaseUser, required bool useDisplayName}) async {
+  Future<void> _handlePostSignIn({
+    required firebase_auth.User firebaseUser,
+    required bool useDisplayName,
+  }) async {
     // Save user data to Firestore after successful sign-in
     try {
       final isAdmin = await _determineAdminStatus();
@@ -79,9 +99,16 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         isAdmin: isAdmin,
       );
       await _dataSyncService.saveUserData(userModel);
-      AppLogging.logInfo('User data saved to Firestore successfully (isAdmin: $isAdmin)', name: 'AuthBloc');
+      AppLogging.logInfo(
+        'User data saved to Firestore successfully (isAdmin: $isAdmin)',
+        name: 'AuthBloc',
+      );
     } catch (saveError) {
-      AppLogging.logError('Failed to save user data to Firestore', name: 'AuthBloc', error: saveError);
+      AppLogging.logError(
+        'Failed to save user data to Firestore',
+        name: 'AuthBloc',
+        error: saveError,
+      );
     }
 
     // Sync data from Firestore
@@ -89,26 +116,46 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       await _dataSyncService.syncFromFirestore(firebaseUser.uid);
       AppLogging.logInfo('Data sync completed successfully', name: 'AuthBloc');
     } catch (syncError) {
-      AppLogging.logError('Data sync failed, but continuing with authentication', name: 'AuthBloc', error: syncError);
+      AppLogging.logError(
+        'Data sync failed, but continuing with authentication',
+        name: 'AuthBloc',
+        error: syncError,
+      );
     }
 
     // Create default categories for first-time users
     try {
       await _handleFirstTimeUserSetup(firebaseUser.uid);
     } catch (setupError) {
-      AppLogging.logError('First-time user setup failed, but continuing with authentication', name: 'AuthBloc', error: setupError);
+      AppLogging.logError(
+        'First-time user setup failed, but continuing with authentication',
+        name: 'AuthBloc',
+        error: setupError,
+      );
     }
   }
 
-  void _onSignInRequested(AuthSignInRequested event, Emitter<AuthState> emit) async {
+  void _onSignInRequested(
+    AuthSignInRequested event,
+    Emitter<AuthState> emit,
+  ) async {
     AppLogging.logInfo('Sign-in requested', name: 'AuthBloc');
     emit(AuthLoading());
     try {
-      AppLogging.logInfo('Calling AuthService.signInWithGoogle()', name: 'AuthBloc');
+      AppLogging.logInfo(
+        'Calling AuthService.signInWithGoogle()',
+        name: 'AuthBloc',
+      );
       final userCredential = await _authService.signInWithGoogle();
       if (userCredential != null) {
-        AppLogging.logInfo('Sign-in successful for user: ${userCredential.user!.uid}', name: 'AuthBloc');
-        await _handlePostSignIn(firebaseUser: userCredential.user!, useDisplayName: true);
+        AppLogging.logInfo(
+          'Sign-in successful for user: ${userCredential.user!.uid}',
+          name: 'AuthBloc',
+        );
+        await _handlePostSignIn(
+          firebaseUser: userCredential.user!,
+          useDisplayName: true,
+        );
         emit(AuthAuthenticated(userCredential.user!));
       } else {
         AppLogging.logInfo('Sign-in cancelled by user', name: 'AuthBloc');
@@ -120,15 +167,27 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     }
   }
 
-  void _onAppleSignInRequested(AuthAppleSignInRequested event, Emitter<AuthState> emit) async {
+  void _onAppleSignInRequested(
+    AuthAppleSignInRequested event,
+    Emitter<AuthState> emit,
+  ) async {
     AppLogging.logInfo('Apple sign-in requested', name: 'AuthBloc');
     emit(AuthLoading());
     try {
-      AppLogging.logInfo('Calling AuthService.signInWithApple()', name: 'AuthBloc');
+      AppLogging.logInfo(
+        'Calling AuthService.signInWithApple()',
+        name: 'AuthBloc',
+      );
       final userCredential = await _authService.signInWithApple();
       if (userCredential != null) {
-        AppLogging.logInfo('Apple sign-in successful for user: ${userCredential.user!.uid}', name: 'AuthBloc');
-        await _handlePostSignIn(firebaseUser: userCredential.user!, useDisplayName: true);
+        AppLogging.logInfo(
+          'Apple sign-in successful for user: ${userCredential.user!.uid}',
+          name: 'AuthBloc',
+        );
+        await _handlePostSignIn(
+          firebaseUser: userCredential.user!,
+          useDisplayName: true,
+        );
         emit(AuthAuthenticated(userCredential.user!));
       } else {
         AppLogging.logInfo('Apple sign-in cancelled by user', name: 'AuthBloc');
@@ -142,18 +201,38 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
   // Facebook sign-in handler removed
 
-  void _onEmailSignInRequested(AuthEmailSignInRequested event, Emitter<AuthState> emit) async {
-    AppLogging.logInfo('Email sign-in requested for: ${event.email}', name: 'AuthBloc');
+  void _onEmailSignInRequested(
+    AuthEmailSignInRequested event,
+    Emitter<AuthState> emit,
+  ) async {
+    AppLogging.logInfo(
+      'Email sign-in requested for: ${event.email}',
+      name: 'AuthBloc',
+    );
     emit(AuthLoading());
     try {
-      AppLogging.logInfo('Calling AuthService.signInWithEmailAndPassword()', name: 'AuthBloc');
-      final userCredential = await _authService.signInWithEmailAndPassword(event.email, event.password);
+      AppLogging.logInfo(
+        'Calling AuthService.signInWithEmailAndPassword()',
+        name: 'AuthBloc',
+      );
+      final userCredential = await _authService.signInWithEmailAndPassword(
+        event.email,
+        event.password,
+      );
       if (userCredential != null) {
-        AppLogging.logInfo('Email sign-in successful for user: ${userCredential.user!.uid}', name: 'AuthBloc');
-        await _handlePostSignIn(firebaseUser: userCredential.user!, useDisplayName: false);
+        AppLogging.logInfo(
+          'Email sign-in successful for user: ${userCredential.user!.uid}',
+          name: 'AuthBloc',
+        );
+        await _handlePostSignIn(
+          firebaseUser: userCredential.user!,
+          useDisplayName: false,
+        );
 
         // Check if profile is complete for email login
-        final isProfileComplete = await _isProfileComplete(userCredential.user!.uid);
+        final isProfileComplete = await _isProfileComplete(
+          userCredential.user!.uid,
+        );
         if (isProfileComplete) {
           emit(AuthAuthenticated(userCredential.user!));
         } else {
@@ -169,15 +248,33 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     }
   }
 
-  void _onEmailSignUpRequested(AuthEmailSignUpRequested event, Emitter<AuthState> emit) async {
-    AppLogging.logInfo('Email sign-up requested for: ${event.email}', name: 'AuthBloc');
+  void _onEmailSignUpRequested(
+    AuthEmailSignUpRequested event,
+    Emitter<AuthState> emit,
+  ) async {
+    AppLogging.logInfo(
+      'Email sign-up requested for: ${event.email}',
+      name: 'AuthBloc',
+    );
     emit(AuthLoading());
     try {
-      AppLogging.logInfo('Calling AuthService.signUpWithEmailAndPassword()', name: 'AuthBloc');
-      final userCredential = await _authService.signUpWithEmailAndPassword(event.email, event.password);
+      AppLogging.logInfo(
+        'Calling AuthService.signUpWithEmailAndPassword()',
+        name: 'AuthBloc',
+      );
+      final userCredential = await _authService.signUpWithEmailAndPassword(
+        event.email,
+        event.password,
+      );
       if (userCredential != null) {
-        AppLogging.logInfo('Email sign-up successful for user: ${userCredential.user!.uid}', name: 'AuthBloc');
-        await _handlePostSignIn(firebaseUser: userCredential.user!, useDisplayName: false);
+        AppLogging.logInfo(
+          'Email sign-up successful for user: ${userCredential.user!.uid}',
+          name: 'AuthBloc',
+        );
+        await _handlePostSignIn(
+          firebaseUser: userCredential.user!,
+          useDisplayName: false,
+        );
 
         // For email sign-up, always require profile completion since we don't auto-populate name/birthday
         emit(AuthProfileIncomplete(userCredential.user!));
@@ -192,7 +289,10 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   }
 
   Future<void> _handleFirstTimeUserSetup(String userId) async {
-    AppLogging.logInfo('Checking if user is first-time user: $userId', name: 'AuthBloc');
+    AppLogging.logInfo(
+      'Checking if user is first-time user: $userId',
+      name: 'AuthBloc',
+    );
 
     // Check if user exists locally (indicates first-time login)
     final userRepository = UserRepository();
@@ -201,15 +301,24 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     final existingUser = await userRepository.getUser(userId);
 
     if (existingUser == null) {
-      AppLogging.logInfo('First-time user detected, creating default categories', name: 'AuthBloc');
+      AppLogging.logInfo(
+        'First-time user detected, creating default categories',
+        name: 'AuthBloc',
+      );
 
       // Initialize category repository and create default categories
       await _categoryRepository.init();
       await _categoryRepository.createDefaultCategories();
 
-      AppLogging.logInfo('Default categories created successfully for first-time user', name: 'AuthBloc');
+      AppLogging.logInfo(
+        'Default categories created successfully for first-time user',
+        name: 'AuthBloc',
+      );
     } else {
-      AppLogging.logInfo('Returning user detected, skipping default categories creation', name: 'AuthBloc');
+      AppLogging.logInfo(
+        'Returning user detected, skipping default categories creation',
+        name: 'AuthBloc',
+      );
     }
   }
 
@@ -218,17 +327,27 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     try {
       final isFirst = await _adminService.isFirstUser();
       if (isFirst) {
-        AppLogging.logInfo('First user detected - granting admin privileges', name: 'AuthBloc');
+        AppLogging.logInfo(
+          'First user detected - granting admin privileges',
+          name: 'AuthBloc',
+        );
       }
       return isFirst;
     } catch (e) {
-      AppLogging.logError('Error determining admin status: $e', name: 'AuthBloc', error: e);
+      AppLogging.logError(
+        'Error determining admin status: $e',
+        name: 'AuthBloc',
+        error: e,
+      );
       return false;
     }
   }
 
   Future<bool> _isProfileComplete(String userId) async {
-    AppLogging.logInfo('Checking if profile is complete for user: $userId', name: 'AuthBloc');
+    AppLogging.logInfo(
+      'Checking if profile is complete for user: $userId',
+      name: 'AuthBloc',
+    );
 
     try {
       final userRepository = UserRepository();
@@ -243,16 +362,26 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
       // Profile is complete if name is not empty/null and birthday is set
       final isComplete = user.name.isNotEmpty && user.birthday != null;
-      AppLogging.logInfo('Profile completeness check: name="${user.name}", birthday=${user.birthday}, complete=$isComplete', name: 'AuthBloc');
+      AppLogging.logInfo(
+        'Profile completeness check: name="${user.name}", birthday=${user.birthday}, complete=$isComplete',
+        name: 'AuthBloc',
+      );
 
       return isComplete;
     } catch (e) {
-      AppLogging.logError('Error checking profile completeness: $e', name: 'AuthBloc', error: e);
+      AppLogging.logError(
+        'Error checking profile completeness: $e',
+        name: 'AuthBloc',
+        error: e,
+      );
       return false;
     }
   }
 
-  void _onSignOutRequested(AuthSignOutRequested event, Emitter<AuthState> emit) async {
+  void _onSignOutRequested(
+    AuthSignOutRequested event,
+    Emitter<AuthState> emit,
+  ) async {
     emit(AuthLoading());
     try {
       await _authService.signOut();
@@ -262,7 +391,10 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     }
   }
 
-  void _onProfileCompleted(AuthProfileCompleted event, Emitter<AuthState> emit) {
+  void _onProfileCompleted(
+    AuthProfileCompleted event,
+    Emitter<AuthState> emit,
+  ) {
     final user = _authService.currentUser;
     if (user != null) {
       emit(AuthAuthenticated(user));

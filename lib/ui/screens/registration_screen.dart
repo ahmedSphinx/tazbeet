@@ -14,7 +14,8 @@ class RegistrationScreen extends StatefulWidget {
   State<RegistrationScreen> createState() => _RegistrationScreenState();
 }
 
-class _RegistrationScreenState extends State<RegistrationScreen> with SingleTickerProviderStateMixin {
+class _RegistrationScreenState extends State<RegistrationScreen>
+    with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
   late Animation<double> _scaleAnimation;
 
@@ -29,8 +30,13 @@ class _RegistrationScreenState extends State<RegistrationScreen> with SingleTick
   @override
   void initState() {
     super.initState();
-    _animationController = AnimationController(duration: const Duration(milliseconds: 2000), vsync: this);
-    _scaleAnimation = Tween<double>(begin: 0.8, end: 1.0).animate(CurvedAnimation(parent: _animationController, curve: Curves.elasticOut));
+    _animationController = AnimationController(
+      duration: const Duration(milliseconds: 2000),
+      vsync: this,
+    );
+    _scaleAnimation = Tween<double>(begin: 0.8, end: 1.0).animate(
+      CurvedAnimation(parent: _animationController, curve: Curves.elasticOut),
+    );
     _animationController.forward();
   }
 
@@ -54,7 +60,17 @@ class _RegistrationScreenState extends State<RegistrationScreen> with SingleTick
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: isDark ? [const Color(0xFF0F172A), const Color(0xFF1E293B), const Color(0xFF334155)] : [const Color(0xFFF8FAFC), const Color(0xFFE2E8F0), const Color(0xFFCBD5E1)],
+            colors: isDark
+                ? [
+                    const Color(0xFF0F172A),
+                    const Color(0xFF1E293B),
+                    const Color(0xFF334155),
+                  ]
+                : [
+                    const Color(0xFFF8FAFC),
+                    const Color(0xFFE2E8F0),
+                    const Color(0xFFCBD5E1),
+                  ],
           ),
         ),
         child: BlocBuilder<AuthBloc, AuthState>(
@@ -62,7 +78,10 @@ class _RegistrationScreenState extends State<RegistrationScreen> with SingleTick
             // Handle successful authentication
             if (state is AuthAuthenticated) {
               WidgetsBinding.instance.addPostFrameCallback((_) {
-                Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(builder: (context) => const MainScreen()), (Route<dynamic> route) => false);
+                Navigator.of(context).pushAndRemoveUntil(
+                  MaterialPageRoute(builder: (context) => const MainScreen()),
+                  (Route<dynamic> route) => false,
+                );
               });
               return _buildLoadingScreen(context);
             }
@@ -86,7 +105,11 @@ class _RegistrationScreenState extends State<RegistrationScreen> with SingleTick
 
   Widget _buildLoadingScreen(BuildContext context) {
     return Container(
-      decoration: BoxDecoration(gradient: AppThemes.getPrimaryGradient(Theme.of(context).brightness == Brightness.dark)),
+      decoration: BoxDecoration(
+        gradient: AppThemes.getPrimaryGradient(
+          Theme.of(context).brightness == Brightness.dark,
+        ),
+      ),
       child: Center(
         child: AnimationConfiguration.staggeredList(
           position: 0,
@@ -102,18 +125,42 @@ class _RegistrationScreenState extends State<RegistrationScreen> with SingleTick
                     height: 80,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      gradient: AppThemes.getAccentGradient(Theme.of(context).brightness == Brightness.dark),
-                      boxShadow: [BoxShadow(color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.3), blurRadius: 20, spreadRadius: 5)],
+                      gradient: AppThemes.getAccentGradient(
+                        Theme.of(context).brightness == Brightness.dark,
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Theme.of(
+                            context,
+                          ).colorScheme.primary.withValues(alpha: 0.3),
+                          blurRadius: 20,
+                          spreadRadius: 5,
+                        ),
+                      ],
                     ),
-                    child: const Icon(Icons.task_alt, size: 40, color: Colors.white),
+                    child: const Icon(
+                      Icons.task_alt,
+                      size: 40,
+                      color: Colors.white,
+                    ),
                   ),
                   const SizedBox(height: 24),
                   Text(
                     'Creating your account..',
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(color: Colors.white, fontWeight: FontWeight.w500),
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
                   const SizedBox(height: 32),
-                  SizedBox(width: 40, height: 40, child: CircularProgressIndicator(valueColor: AlwaysStoppedAnimation<Color>(Colors.white), strokeWidth: 3)),
+                  SizedBox(
+                    width: 40,
+                    height: 40,
+                    child: CircularProgressIndicator(
+                      valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                      strokeWidth: 3,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -128,7 +175,11 @@ class _RegistrationScreenState extends State<RegistrationScreen> with SingleTick
       child: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
         child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: MediaQuery.of(context).size.height - MediaQuery.of(context).padding.top),
+          constraints: BoxConstraints(
+            minHeight:
+                MediaQuery.of(context).size.height -
+                MediaQuery.of(context).padding.top,
+          ),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24.0),
             child: Column(
@@ -139,7 +190,10 @@ class _RegistrationScreenState extends State<RegistrationScreen> with SingleTick
                   alignment: Alignment.centerLeft,
                   child: IconButton(
                     onPressed: () => Navigator.of(context).pop(),
-                    icon: Icon(Icons.arrow_back, color: Theme.of(context).colorScheme.onSurface),
+                    icon: Icon(
+                      Icons.arrow_back,
+                      color: Theme.of(context).colorScheme.onSurface,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 20),
@@ -157,11 +211,23 @@ class _RegistrationScreenState extends State<RegistrationScreen> with SingleTick
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           gradient: AppThemes.getPrimaryGradient(isDark),
-                          boxShadow: [BoxShadow(color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.3), blurRadius: 25, spreadRadius: 5)],
+                          boxShadow: [
+                            BoxShadow(
+                              color: Theme.of(
+                                context,
+                              ).colorScheme.primary.withValues(alpha: 0.3),
+                              blurRadius: 25,
+                              spreadRadius: 5,
+                            ),
+                          ],
                         ),
                         child: ScaleTransition(
                           scale: _scaleAnimation,
-                          child: const Icon(Icons.person_add, size: 50, color: Colors.white),
+                          child: const Icon(
+                            Icons.person_add,
+                            size: 50,
+                            color: Colors.white,
+                          ),
                         ),
                       ),
                     ),
@@ -180,15 +246,32 @@ class _RegistrationScreenState extends State<RegistrationScreen> with SingleTick
                         children: [
                           Text(
                             'Create Account',
-                            style: Theme.of(
-                              context,
-                            ).textTheme.displaySmall?.copyWith(fontWeight: FontWeight.bold, foreground: Paint()..shader = AppThemes.getPrimaryGradient(isDark).createShader(const Rect.fromLTWH(0.0, 0.0, 200.0, 70.0))),
+                            style: Theme.of(context).textTheme.displaySmall
+                                ?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  foreground: Paint()
+                                    ..shader =
+                                        AppThemes.getPrimaryGradient(
+                                          isDark,
+                                        ).createShader(
+                                          const Rect.fromLTWH(
+                                            0.0,
+                                            0.0,
+                                            200.0,
+                                            70.0,
+                                          ),
+                                        ),
+                                ),
                             textAlign: TextAlign.center,
                           ),
                           const SizedBox(height: 8),
                           Text(
                             'Join us and start managing your tasks',
-                            style: Theme.of(context).textTheme.titleMedium?.copyWith(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7)),
+                            style: Theme.of(context).textTheme.titleMedium
+                                ?.copyWith(
+                                  color: Theme.of(context).colorScheme.onSurface
+                                      .withValues(alpha: 0.7),
+                                ),
                             textAlign: TextAlign.center,
                           ),
                         ],
@@ -208,7 +291,15 @@ class _RegistrationScreenState extends State<RegistrationScreen> with SingleTick
                       child: Form(
                         key: _formKey,
                         child: Column(
-                          children: [_buildEmailField(), const SizedBox(height: 20), _buildPasswordField(), const SizedBox(height: 20), _buildConfirmPasswordField(), const SizedBox(height: 32), _buildRegisterButton()],
+                          children: [
+                            _buildEmailField(),
+                            const SizedBox(height: 20),
+                            _buildPasswordField(),
+                            const SizedBox(height: 20),
+                            _buildConfirmPasswordField(),
+                            const SizedBox(height: 32),
+                            _buildRegisterButton(),
+                          ],
                         ),
                       ),
                     ),
@@ -225,7 +316,12 @@ class _RegistrationScreenState extends State<RegistrationScreen> with SingleTick
                     child: FadeInAnimation(
                       child: Text(
                         'By creating an account, you agree to our Terms of Service and Privacy Policy',
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6), height: 1.4),
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: Theme.of(
+                            context,
+                          ).colorScheme.onSurface.withValues(alpha: 0.6),
+                          height: 1.4,
+                        ),
                         textAlign: TextAlign.center,
                       ),
                     ),
@@ -272,7 +368,12 @@ class _RegistrationScreenState extends State<RegistrationScreen> with SingleTick
         labelText: 'Password',
         hintText: 'Create a strong password',
         prefixIcon: const Icon(Icons.lock_outline),
-        suffixIcon: IconButton(icon: Icon(_obscurePassword ? Icons.visibility_off : Icons.visibility), onPressed: () => setState(() => _obscurePassword = !_obscurePassword)),
+        suffixIcon: IconButton(
+          icon: Icon(
+            _obscurePassword ? Icons.visibility_off : Icons.visibility,
+          ),
+          onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
+        ),
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
         filled: true,
         fillColor: Theme.of(context).colorScheme.surface.withValues(alpha: 0.8),
@@ -297,7 +398,14 @@ class _RegistrationScreenState extends State<RegistrationScreen> with SingleTick
         labelText: 'Confirm Password',
         hintText: 'Re-enter your password',
         prefixIcon: const Icon(Icons.lock_outline),
-        suffixIcon: IconButton(icon: Icon(_obscureConfirmPassword ? Icons.visibility_off : Icons.visibility), onPressed: () => setState(() => _obscureConfirmPassword = !_obscureConfirmPassword)),
+        suffixIcon: IconButton(
+          icon: Icon(
+            _obscureConfirmPassword ? Icons.visibility_off : Icons.visibility,
+          ),
+          onPressed: () => setState(
+            () => _obscureConfirmPassword = !_obscureConfirmPassword,
+          ),
+        ),
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
         filled: true,
         fillColor: Theme.of(context).colorScheme.surface.withValues(alpha: 0.8),
@@ -320,25 +428,43 @@ class _RegistrationScreenState extends State<RegistrationScreen> with SingleTick
       height: 56,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
-        boxShadow: [BoxShadow(color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.3), blurRadius: 15, offset: const Offset(0, 5))],
+        boxShadow: [
+          BoxShadow(
+            color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.3),
+            blurRadius: 15,
+            offset: const Offset(0, 5),
+          ),
+        ],
       ),
       child: ElevatedButton(
         onPressed: _handleRegistration,
         style: ElevatedButton.styleFrom(
           backgroundColor: Theme.of(context).colorScheme.primary,
           foregroundColor: Theme.of(context).colorScheme.onPrimary,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
           elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
         ),
-        child: Text('Create Account', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600)),
+        child: Text(
+          'Create Account',
+          style: Theme.of(
+            context,
+          ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
+        ),
       ),
     );
   }
 
   void _handleRegistration() {
     if (_formKey.currentState?.validate() ?? false) {
-      context.read<AuthBloc>().add(AuthEmailSignUpRequested(_emailController.text.trim(), _passwordController.text));
+      context.read<AuthBloc>().add(
+        AuthEmailSignUpRequested(
+          _emailController.text.trim(),
+          _passwordController.text,
+        ),
+      );
     }
   }
 

@@ -58,7 +58,9 @@ class TaskItem extends StatelessWidget {
     HapticFeedback.mediumImpact();
     if (!task.isCompleted) {
       // Show confetti when marking as completed
-      final controller = ConfettiController(duration: const Duration(milliseconds: 600));
+      final controller = ConfettiController(
+        duration: const Duration(milliseconds: 600),
+      );
       controller.play();
       showDialog(
         context: context,
@@ -97,24 +99,37 @@ class TaskItem extends StatelessWidget {
       tag: 'task-${task.id}',
       child: Semantics(
         label: 'Task: ${task.title}',
-        hint: task.isCompleted ? 'Completed task, swipe to mark incomplete' : 'Incomplete task, swipe to mark complete',
+        hint: task.isCompleted
+            ? 'Completed task, swipe to mark incomplete'
+            : 'Incomplete task, swipe to mark complete',
         child: Slidable(
           startActionPane: ActionPane(
             motion: const BehindMotion(),
             children: [
               CustomSlidableAction(
                 onPressed: (_) => onToggle(),
-                backgroundColor: task.isCompleted ? Colors.orange : Colors.green,
+                backgroundColor: task.isCompleted
+                    ? Colors.orange
+                    : Colors.green,
                 foregroundColor: Colors.white,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     AnimatedSwitcher(
                       duration: const Duration(milliseconds: 200),
-                      child: Icon(task.isCompleted ? Icons.undo : Icons.check, key: ValueKey(task.isCompleted), size: 28),
+                      child: Icon(
+                        task.isCompleted ? Icons.undo : Icons.check,
+                        key: ValueKey(task.isCompleted),
+                        size: 28,
+                      ),
                     ),
                     const SizedBox(height: 4),
-                    Text(task.isCompleted ? 'Mark Incomplete' : AppLocalizations.of(context)!.completedLabel, style: const TextStyle(fontSize: 12)),
+                    Text(
+                      task.isCompleted
+                          ? 'Mark Incomplete'
+                          : AppLocalizations.of(context)!.completedLabel,
+                      style: const TextStyle(fontSize: 12),
+                    ),
                   ],
                 ),
               ),
@@ -126,26 +141,35 @@ class TaskItem extends StatelessWidget {
               CustomSlidableAction(
                 onPressed: (_) => onEdit(),
                 backgroundColor: Colors.blue,
-                foregroundColor: Colors.white, // L10n: Methods can't be invoked in constant expressions.
+                foregroundColor: Colors
+                    .white, // L10n: Methods can't be invoked in constant expressions.
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center, // L10n: Methods can't be invoked in constant expressions.
+                  mainAxisAlignment: MainAxisAlignment
+                      .center, // L10n: Methods can't be invoked in constant expressions.
                   children: [
                     const Icon(Icons.edit, size: 28),
                     const SizedBox(height: 4),
-                    Text(AppLocalizations.of(context)!.editButton, style: const TextStyle(fontSize: 12)),
+                    Text(
+                      AppLocalizations.of(context)!.editButton,
+                      style: const TextStyle(fontSize: 12),
+                    ),
                   ],
                 ),
               ),
               CustomSlidableAction(
                 onPressed: (_) => onDelete(),
                 backgroundColor: Colors.red,
-                foregroundColor: Colors.white, // L10n: Methods can't be invoked in constant expressions.
+                foregroundColor: Colors
+                    .white, // L10n: Methods can't be invoked in constant expressions.
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     const Icon(Icons.delete, size: 28),
                     const SizedBox(height: 4),
-                    Text(AppLocalizations.of(context)!.deleteButton, style: const TextStyle(fontSize: 12)),
+                    Text(
+                      AppLocalizations.of(context)!.deleteButton,
+                      style: const TextStyle(fontSize: 12),
+                    ),
                   ],
                 ),
               ),
@@ -158,11 +182,14 @@ class TaskItem extends StatelessWidget {
                 opacity: batchSelectionMode ? 0.6 : 1.0,
                 child: ListTile(
                   leading: Tooltip(
-                    message: task.isCompleted ? 'Mark as incomplete' : 'Mark as complete',
+                    message: task.isCompleted
+                        ? 'Mark as incomplete'
+                        : 'Mark as complete',
                     child: AnimatedContainer(
                       duration: AppAnimations.normal,
                       curve: AppAnimations.standard,
-                      transform: Matrix4.identity()..scale(task.isCompleted ? 1.1 : 1.0),
+                      transform: Matrix4.identity()
+                        ..scale(task.isCompleted ? 1.1 : 1.0),
                       child: AnimatedOpacity(
                         duration: AppAnimations.fast,
                         opacity: task.isCompleted ? 0.7 : 1.0,
@@ -172,7 +199,9 @@ class TaskItem extends StatelessWidget {
                           child: Checkbox(
                             value: task.isCompleted,
                             onChanged: (_) => _handleToggle(context),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.xs)),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(AppRadius.xs),
+                            ),
                             activeColor: AppColors.completed,
                             checkColor: Colors.white,
                           ),
@@ -184,9 +213,17 @@ class TaskItem extends StatelessWidget {
                     duration: AppAnimations.normal,
                     curve: AppAnimations.standard,
                     style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                      decoration: task.isCompleted ? TextDecoration.lineThrough : TextDecoration.none,
-                      color: task.isCompleted ? Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6) : Theme.of(context).colorScheme.onSurface,
-                      fontWeight: task.isCompleted ? FontWeight.normal : FontWeight.w500,
+                      decoration: task.isCompleted
+                          ? TextDecoration.lineThrough
+                          : TextDecoration.none,
+                      color: task.isCompleted
+                          ? Theme.of(
+                              context,
+                            ).colorScheme.onSurface.withValues(alpha: 0.6)
+                          : Theme.of(context).colorScheme.onSurface,
+                      fontWeight: task.isCompleted
+                          ? FontWeight.normal
+                          : FontWeight.w500,
                     ),
                     child: Text(task.title),
                   ),
@@ -200,7 +237,11 @@ class TaskItem extends StatelessWidget {
                             task.description!,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
-                            style: context.bodySmall.copyWith(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7)),
+                            style: context.bodySmall.copyWith(
+                              color: Theme.of(
+                                context,
+                              ).colorScheme.onSurface.withValues(alpha: 0.7),
+                            ),
                           ),
                         ),
                       if (task.dueDate != null)
@@ -209,8 +250,13 @@ class TaskItem extends StatelessWidget {
                           child: Text(
                             DateFormatter.formatDate(task.dueDate!, context),
                             style: context.bodySmall.copyWith(
-                              color: DateFormatter.isOverdue(task.dueDate!) ? AppColors.overdue : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.63),
-                              fontWeight: DateFormatter.isOverdue(task.dueDate!) ? FontWeight.bold : FontWeight.normal,
+                              color: DateFormatter.isOverdue(task.dueDate!)
+                                  ? AppColors.overdue
+                                  : Theme.of(context).colorScheme.onSurface
+                                        .withValues(alpha: 0.63),
+                              fontWeight: DateFormatter.isOverdue(task.dueDate!)
+                                  ? FontWeight.bold
+                                  : FontWeight.normal,
                             ),
                           ),
                         ),
@@ -220,15 +266,24 @@ class TaskItem extends StatelessWidget {
                           child: BlocBuilder<CategoryBloc, CategoryState>(
                             builder: (context, state) {
                               if (state is CategoryLoaded) {
-                                final category = state.categories.where((cat) => cat.id == task.categoryId).firstOrNull;
+                                final category = state.categories
+                                    .where((cat) => cat.id == task.categoryId)
+                                    .firstOrNull;
                                 if (category != null) {
                                   return Row(
                                     children: [
-                                      Icon(Icons.folder, size: AppSizes.iconSmall, color: category.color),
+                                      Icon(
+                                        Icons.folder,
+                                        size: AppSizes.iconSmall,
+                                        color: category.color,
+                                      ),
                                       const SizedBox(width: AppSpacing.xs),
                                       Text(
                                         category.name,
-                                        style: context.bodySmall.copyWith(color: category.color, fontWeight: FontWeight.w500),
+                                        style: context.bodySmall.copyWith(
+                                          color: category.color,
+                                          fontWeight: FontWeight.w500,
+                                        ),
                                       ),
                                     ],
                                   );
@@ -240,9 +295,21 @@ class TaskItem extends StatelessWidget {
                         ),
                       if (task.subtasks.isNotEmpty) ...[
                         const SizedBox(height: 8),
-                        LinearProgressIndicator(value: progress, backgroundColor: Colors.red.withValues(alpha: 0.2), valueColor: AlwaysStoppedAnimation<Color>(progress == 1.0 ? Colors.green : Colors.blue)),
+                        LinearProgressIndicator(
+                          value: progress,
+                          backgroundColor: Colors.red.withValues(alpha: 0.2),
+                          valueColor: AlwaysStoppedAnimation<Color>(
+                            progress == 1.0 ? Colors.green : Colors.blue,
+                          ),
+                        ),
                         const SizedBox(height: 4),
-                        Text('${(progress * 100).round()}% ${AppLocalizations.of(context)!.completedLabel}', style: TextStyle(fontSize: 12, color: Colors.grey[600])),
+                        Text(
+                          '${(progress * 100).round()}% ${AppLocalizations.of(context)!.completedLabel}',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: Colors.grey[600],
+                          ),
+                        ),
                       ],
                     ],
                   ),
@@ -250,8 +317,12 @@ class TaskItem extends StatelessWidget {
                     message: 'Priority: ${task.priority.name}',
                     child: PriorityIndicator(priority: task.priority),
                   ),
-                  onTap: batchSelectionMode ? () => onTaskSelected?.call(task.id) : (onTap ?? () => _handleToggle(context)),
-                  onLongPress: batchSelectionMode ? () => onTaskSelected?.call(task.id) : (onLongTap ?? () => _handleToggle(context)),
+                  onTap: batchSelectionMode
+                      ? () => onTaskSelected?.call(task.id)
+                      : (onTap ?? () => _handleToggle(context)),
+                  onLongPress: batchSelectionMode
+                      ? () => onTaskSelected?.call(task.id)
+                      : (onLongTap ?? () => _handleToggle(context)),
                 ),
               ),
               if (batchSelectionMode)
@@ -261,7 +332,9 @@ class TaskItem extends StatelessWidget {
                   child: Checkbox(
                     value: selected,
                     onChanged: (_) => onTaskSelected?.call(task.id),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(4),
+                    ),
                   ),
                 ),
             ],

@@ -38,8 +38,16 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(AppLocalizations.of(context)!.addTaskTitle),
-        leading: IconButton(icon: const Icon(Icons.close), onPressed: () => Navigator.of(context).pop()),
-        actions: [TextButton(onPressed: _handleAddTask, child: Text(AppLocalizations.of(context)!.addTaskButton))],
+        leading: IconButton(
+          icon: const Icon(Icons.close),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+        actions: [
+          TextButton(
+            onPressed: _handleAddTask,
+            child: Text(AppLocalizations.of(context)!.addTaskButton),
+          ),
+        ],
       ),
       body: BlocBuilder<CategoryBloc, CategoryState>(
         builder: (context, state) {
@@ -55,7 +63,9 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                     decoration: InputDecoration(
                       labelText: AppLocalizations.of(context)!.taskTitleLabel,
                       hintText: AppLocalizations.of(context)!.taskTitleLabel,
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                     ),
                     autofocus: true,
                     inputFormatters: [LengthLimitingTextInputFormatter(100)],
@@ -64,9 +74,15 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                   TextField(
                     controller: _descriptionController,
                     decoration: InputDecoration(
-                      labelText: AppLocalizations.of(context)!.taskDescriptionLabel,
-                      hintText: AppLocalizations.of(context)!.taskDescriptionLabel,
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                      labelText: AppLocalizations.of(
+                        context,
+                      )!.taskDescriptionLabel,
+                      hintText: AppLocalizations.of(
+                        context,
+                      )!.taskDescriptionLabel,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                     ),
                     maxLines: 3,
                     inputFormatters: [LengthLimitingTextInputFormatter(500)],
@@ -76,14 +92,19 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                     value: selectedPriority,
                     decoration: InputDecoration(
                       labelText: AppLocalizations.of(context)!.priorityLabel,
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                     ),
                     items: TaskPriority.values.map((priority) {
                       return DropdownMenuItem(
                         value: priority,
                         child: Text(
                           _getPriorityLabel(priority, context),
-                          style: TextStyle(color: _getPriorityColor(priority), fontWeight: FontWeight.w600),
+                          style: TextStyle(
+                            color: _getPriorityColor(priority),
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       );
                     }).toList(),
@@ -96,7 +117,12 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                   const SizedBox(height: 16),
                   InkWell(
                     onTap: () async {
-                      final pickedDate = await showDatePicker(context: context, initialDate: DateTime.now(), firstDate: DateTime.now(), lastDate: DateTime.now().add(const Duration(days: 365)));
+                      final pickedDate = await showDatePicker(
+                        context: context,
+                        initialDate: DateTime.now(),
+                        firstDate: DateTime.now(),
+                        lastDate: DateTime.now().add(const Duration(days: 365)),
+                      );
                       if (pickedDate != null) {
                         setState(() => selectedDueDate = pickedDate);
                       }
@@ -105,11 +131,21 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                       decoration: InputDecoration(
                         labelText: AppLocalizations.of(context)!.dueDateLabel,
                         suffixIcon: const Icon(Icons.calendar_today),
-                        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
                       ),
                       child: Text(
-                        selectedDueDate != null ? '${selectedDueDate!.day}/${selectedDueDate!.month}/${selectedDueDate!.year}' : AppLocalizations.of(context)!.selectDueDate,
-                        style: TextStyle(color: selectedDueDate != null ? Theme.of(context).colorScheme.onSurface : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6)),
+                        selectedDueDate != null
+                            ? '${selectedDueDate!.day}/${selectedDueDate!.month}/${selectedDueDate!.year}'
+                            : AppLocalizations.of(context)!.selectDueDate,
+                        style: TextStyle(
+                          color: selectedDueDate != null
+                              ? Theme.of(context).colorScheme.onSurface
+                              : Theme.of(
+                                  context,
+                                ).colorScheme.onSurface.withValues(alpha: 0.6),
+                        ),
                       ),
                     ),
                   ),
@@ -118,10 +154,20 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                   if (state is CategoryLoaded && state.categories.isNotEmpty)
                     DropdownButtonFormField<String?>(
                       value: selectedCategoryId,
-                      decoration: InputDecoration(labelText: AppLocalizations.of(context)!.categoryLabel),
+                      decoration: InputDecoration(
+                        labelText: AppLocalizations.of(context)!.categoryLabel,
+                      ),
                       items: [
-                        DropdownMenuItem<String?>(value: null, child: Text(AppLocalizations.of(context)!.noCategory)),
-                        ...state.categories.map((category) => DropdownMenuItem<String?>(value: category.id, child: Text(category.name))),
+                        DropdownMenuItem<String?>(
+                          value: null,
+                          child: Text(AppLocalizations.of(context)!.noCategory),
+                        ),
+                        ...state.categories.map(
+                          (category) => DropdownMenuItem<String?>(
+                            value: category.id,
+                            child: Text(category.name),
+                          ),
+                        ),
                       ],
                       onChanged: (value) {
                         selectedCategoryId = value;
@@ -135,12 +181,19 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(AppLocalizations.of(context)!.repeatSettings, style: Theme.of(context).textTheme.titleMedium),
+                      Text(
+                        AppLocalizations.of(context)!.repeatSettings,
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
                       IconButton(
                         onPressed: () => setState(() {
                           _showRepeatSettings = !_showRepeatSettings;
                         }),
-                        icon: Icon(_showRepeatSettings ? Icons.expand_less : Icons.expand_more),
+                        icon: Icon(
+                          _showRepeatSettings
+                              ? Icons.expand_less
+                              : Icons.expand_more,
+                        ),
                       ),
                     ],
                   ),
@@ -168,17 +221,25 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
 
   void _handleAddTask() {
     if (_titleController.text.trim().isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.nameRequired), backgroundColor: Colors.red));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.nameRequired),
+          backgroundColor: Colors.red,
+        ),
+      );
       return;
     }
 
     final now = DateTime.now();
     // Use timestamp + microseconds + random to avoid ID collisions
-    final newId = '${now.millisecondsSinceEpoch}_${now.microsecond}_${now.hashCode.abs() % 10000}';
+    final newId =
+        '${now.millisecondsSinceEpoch}_${now.microsecond}_${now.hashCode.abs() % 10000}';
     final task = Task(
       id: newId,
       title: _titleController.text.trim(),
-      description: _descriptionController.text.trim().isEmpty ? null : _descriptionController.text.trim(),
+      description: _descriptionController.text.trim().isEmpty
+          ? null
+          : _descriptionController.text.trim(),
       priority: selectedPriority,
       dueDate: selectedDueDate,
       categoryId: selectedCategoryId,

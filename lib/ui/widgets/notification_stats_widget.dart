@@ -6,7 +6,11 @@ class NotificationStatsWidget extends StatelessWidget {
   final Map<String, dynamic> analytics;
   final int days;
 
-  const NotificationStatsWidget({super.key, required this.analytics, this.days = 7});
+  const NotificationStatsWidget({
+    super.key,
+    required this.analytics,
+    this.days = 7,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +24,12 @@ class NotificationStatsWidget extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Notification Analytics (Last $days Days)', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+            Text(
+              'Notification Analytics (Last $days Days)',
+              style: theme.textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
+            ),
             const SizedBox(height: 24),
 
             // Overview Statistics
@@ -39,7 +48,11 @@ class NotificationStatsWidget extends StatelessWidget {
             const SizedBox(height: 16),
 
             // Response Time
-            if (analytics['averageResponseTime'] != null) _buildResponseTime(analytics['averageResponseTime'] as Duration, theme),
+            if (analytics['averageResponseTime'] != null)
+              _buildResponseTime(
+                analytics['averageResponseTime'] as Duration,
+                theme,
+              ),
           ],
         ),
       ),
@@ -54,18 +67,56 @@ class NotificationStatsWidget extends StatelessWidget {
 
     return Row(
       children: [
-        Expanded(child: _buildStatCard('Sent', totalSent.toString(), Icons.send, Colors.blue, theme)),
+        Expanded(
+          child: _buildStatCard(
+            'Sent',
+            totalSent.toString(),
+            Icons.send,
+            Colors.blue,
+            theme,
+          ),
+        ),
         const SizedBox(width: 12),
-        Expanded(child: _buildStatCard('Delivered', totalDelivered.toString(), Icons.check_circle, Colors.green, theme)),
+        Expanded(
+          child: _buildStatCard(
+            'Delivered',
+            totalDelivered.toString(),
+            Icons.check_circle,
+            Colors.green,
+            theme,
+          ),
+        ),
         const SizedBox(width: 12),
-        Expanded(child: _buildStatCard('Opened', totalOpened.toString(), Icons.open_in_new, Colors.orange, theme)),
+        Expanded(
+          child: _buildStatCard(
+            'Opened',
+            totalOpened.toString(),
+            Icons.open_in_new,
+            Colors.orange,
+            theme,
+          ),
+        ),
         const SizedBox(width: 12),
-        Expanded(child: _buildStatCard('Failed', totalFailed.toString(), Icons.error, Colors.red, theme)),
+        Expanded(
+          child: _buildStatCard(
+            'Failed',
+            totalFailed.toString(),
+            Icons.error,
+            Colors.red,
+            theme,
+          ),
+        ),
       ],
     );
   }
 
-  Widget _buildStatCard(String label, String value, IconData icon, Color color, ThemeData theme) {
+  Widget _buildStatCard(
+    String label,
+    String value,
+    IconData icon,
+    Color color,
+    ThemeData theme,
+  ) {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -79,7 +130,10 @@ class NotificationStatsWidget extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             value,
-            style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold, color: color),
+            style: theme.textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.bold,
+              color: color,
+            ),
           ),
           Text(label, style: theme.textTheme.bodySmall?.copyWith(color: color)),
         ],
@@ -87,7 +141,10 @@ class NotificationStatsWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildEngagementChart(Map<String, dynamic> analytics, ThemeData theme) {
+  Widget _buildEngagementChart(
+    Map<String, dynamic> analytics,
+    ThemeData theme,
+  ) {
     final deliveryRate = (analytics['deliveryRate'] ?? 0.0) as double;
     final openRate = (analytics['openRate'] ?? 0.0) as double;
     final actionRate = (analytics['actionRate'] ?? 0.0) as double;
@@ -95,11 +152,19 @@ class NotificationStatsWidget extends StatelessWidget {
     return Container(
       height: 200,
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(color: theme.colorScheme.surfaceVariant.withOpacity(0.3), borderRadius: BorderRadius.circular(12)),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surfaceVariant.withOpacity(0.3),
+        borderRadius: BorderRadius.circular(12),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Engagement Rates', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+          Text(
+            'Engagement Rates',
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
+          ),
           const SizedBox(height: 16),
           Expanded(
             child: BarChart(
@@ -115,11 +180,20 @@ class NotificationStatsWidget extends StatelessWidget {
                       getTitlesWidget: (value, meta) {
                         switch (value.toInt()) {
                           case 0:
-                            return const Text('Delivery', style: TextStyle(fontSize: 10));
+                            return const Text(
+                              'Delivery',
+                              style: TextStyle(fontSize: 10),
+                            );
                           case 1:
-                            return const Text('Open', style: TextStyle(fontSize: 10));
+                            return const Text(
+                              'Open',
+                              style: TextStyle(fontSize: 10),
+                            );
                           case 2:
-                            return const Text('Action', style: TextStyle(fontSize: 10));
+                            return const Text(
+                              'Action',
+                              style: TextStyle(fontSize: 10),
+                            );
                           default:
                             return const Text('');
                         }
@@ -131,27 +205,52 @@ class NotificationStatsWidget extends StatelessWidget {
                       showTitles: true,
                       reservedSize: 40,
                       getTitlesWidget: (value, meta) {
-                        return Text('${(value * 100).toInt()}%', style: const TextStyle(fontSize: 10));
+                        return Text(
+                          '${(value * 100).toInt()}%',
+                          style: const TextStyle(fontSize: 10),
+                        );
                       },
                     ),
                   ),
-                  topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                  rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                  topTitles: const AxisTitles(
+                    sideTitles: SideTitles(showTitles: false),
+                  ),
+                  rightTitles: const AxisTitles(
+                    sideTitles: SideTitles(showTitles: false),
+                  ),
                 ),
                 gridData: FlGridData(show: true, drawVerticalLine: false),
                 borderData: FlBorderData(show: false),
                 barGroups: [
                   BarChartGroupData(
                     x: 0,
-                    barRods: [BarChartRodData(toY: deliveryRate, color: Colors.green, width: 20)],
+                    barRods: [
+                      BarChartRodData(
+                        toY: deliveryRate,
+                        color: Colors.green,
+                        width: 20,
+                      ),
+                    ],
                   ),
                   BarChartGroupData(
                     x: 1,
-                    barRods: [BarChartRodData(toY: openRate, color: Colors.blue, width: 20)],
+                    barRods: [
+                      BarChartRodData(
+                        toY: openRate,
+                        color: Colors.blue,
+                        width: 20,
+                      ),
+                    ],
                   ),
                   BarChartGroupData(
                     x: 2,
-                    barRods: [BarChartRodData(toY: actionRate, color: Colors.orange, width: 20)],
+                    barRods: [
+                      BarChartRodData(
+                        toY: actionRate,
+                        color: Colors.orange,
+                        width: 20,
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -172,26 +271,51 @@ class NotificationStatsWidget extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Breakdown by Type', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+        Text(
+          'Breakdown by Type',
+          style: theme.textTheme.titleMedium?.copyWith(
+            fontWeight: FontWeight.bold,
+          ),
+        ),
         const SizedBox(height: 12),
         ...byType.entries.map((entry) {
           final typeData = entry.value as Map<String, dynamic>;
           final sent = typeData['sent'] ?? 0;
-          final deliveryRate = ((typeData['deliveryRate'] ?? 0.0) * 100).toStringAsFixed(0);
+          final deliveryRate = ((typeData['deliveryRate'] ?? 0.0) * 100)
+              .toStringAsFixed(0);
 
           return Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: Row(
               children: [
-                Expanded(flex: 2, child: Text(_formatTypeName(entry.key), style: theme.textTheme.bodyMedium)),
-                Expanded(child: Text('$sent sent', style: theme.textTheme.bodySmall)),
                 Expanded(
-                  child: LinearProgressIndicator(value: (typeData['deliveryRate'] ?? 0.0) as double, backgroundColor: Colors.grey.withOpacity(0.2), valueColor: AlwaysStoppedAnimation<Color>(_getTypeColor(entry.key))),
+                  flex: 2,
+                  child: Text(
+                    _formatTypeName(entry.key),
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                ),
+                Expanded(
+                  child: Text('$sent sent', style: theme.textTheme.bodySmall),
+                ),
+                Expanded(
+                  child: LinearProgressIndicator(
+                    value: (typeData['deliveryRate'] ?? 0.0) as double,
+                    backgroundColor: Colors.grey.withOpacity(0.2),
+                    valueColor: AlwaysStoppedAnimation<Color>(
+                      _getTypeColor(entry.key),
+                    ),
+                  ),
                 ),
                 const SizedBox(width: 8),
                 SizedBox(
                   width: 40,
-                  child: Text('$deliveryRate%', style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold)),
+                  child: Text(
+                    '$deliveryRate%',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -208,7 +332,10 @@ class NotificationStatsWidget extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(color: theme.colorScheme.primaryContainer.withOpacity(0.3), borderRadius: BorderRadius.circular(12)),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.primaryContainer.withOpacity(0.3),
+        borderRadius: BorderRadius.circular(12),
+      ),
       child: Row(
         children: [
           Icon(Icons.timer, color: theme.colorScheme.primary),
@@ -216,8 +343,18 @@ class NotificationStatsWidget extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('Average Response Time', style: TextStyle(fontSize: 12)),
-              Text(minutes > 0 ? '${minutes}m ${remainingSeconds}s' : '${seconds}s', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+              const Text(
+                'Average Response Time',
+                style: TextStyle(fontSize: 12),
+              ),
+              Text(
+                minutes > 0
+                    ? '${minutes}m ${remainingSeconds}s'
+                    : '${seconds}s',
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
             ],
           ),
         ],
@@ -231,7 +368,10 @@ class NotificationStatsWidget extends StatelessWidget {
     if (parts.length > 1) {
       final name = parts[1];
       // Insert spaces before capital letters
-      final formatted = name.replaceAllMapped(RegExp(r'([A-Z])'), (match) => ' ${match.group(1)}');
+      final formatted = name.replaceAllMapped(
+        RegExp(r'([A-Z])'),
+        (match) => ' ${match.group(1)}',
+      );
       return formatted.trim();
     }
     return typeString;
